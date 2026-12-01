@@ -5,11 +5,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "npm run validate:mdx && astro check && astro build",
-    "postbuild": "node scripts/seal-build-id.mjs && node scripts/audit-dist.mjs",
+    "postbuild": "node scripts/seal-build-id.mjs && node scripts/audit-dist.mjs && node scripts/check-codigo.mjs",
     "preview": "astro preview",
     "validate:mdx": "node scripts/validate-mdx.mjs",
     "install:hooks": "bash scripts/install-hooks.sh",
-    "check": "astro check"
+    "check": "astro check",
+    "check:codigo": "node scripts/check-codigo.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

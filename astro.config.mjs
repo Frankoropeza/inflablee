@@ -36,6 +36,13 @@ const blogLastmod = new Map(
 );
 
 export default defineConfig({
+  // COD-05: ningún <script> ejecutable se incrusta en el HTML: los .js salen a
+  // /_astro/ (caché de un año) y la CSP puede exigir script-src 'self'.
+  vite: {
+    build: {
+      assetsInlineLimit: (file) => (file.endsWith('.js') ? false : undefined),
+    },
+  },
   site: "https://inflablee.com",
   integrations: [
     mdx(),

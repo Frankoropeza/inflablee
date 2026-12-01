@@ -23,7 +23,7 @@ const {
       <span class="lead-capture__bullet">Supervisión adulta requerida</span>
     </div>
 
-    <form class="lead-capture__form" id="cotizar-form" aria-label="Formulario de cotización">
+    <form class="lead-capture__form" id="cotizar-form" data-whatsapp={whatsapp} aria-label="Formulario de cotización">
       <input
         type="text" class="lead-capture__input"
         name="nombre" placeholder="Tu nombre"
@@ -68,17 +68,19 @@ const {
   </div>
 </section>
 
-<script define:vars={{ whatsapp }}>
+<script>
+  // COD-05: script procesado (sale a /_astro/); el número viaja en data-whatsapp del form.
   document.getElementById("cotizar-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const form = e.target;
-    const nombre = form.querySelector('[name="nombre"]')?.value.trim();
-    const contacto = form.querySelector('[name="contacto"]')?.value.trim();
-    const tipo = form.querySelector('[name="tipo"]')?.value;
-    const evento = form.querySelector('[name="evento"]')?.value;
+    const form = e.currentTarget as HTMLFormElement;
+    const campo = (n: string) => (form.querySelector(`[name="${n}"]`) as HTMLInputElement | HTMLSelectElement | null)?.value ?? "";
+    const nombre = campo("nombre").trim();
+    const contacto = campo("contacto").trim();
+    const tipo = campo("tipo");
+    const evento = campo("evento");
     const msg = encodeURIComponent(
       `Hola INFLABLEE, soy ${nombre}.\nQuiero cotizar: ${tipo}\nTipo de evento: ${evento}\nContacto: ${contacto}`
     );
-    window.open(`https://wa.me/${whatsapp}?text=${msg}`, "_blank");
+    window.open(`https://wa.me/${form.dataset.whatsapp ?? ""}?text=${msg}`, "_blank", "noopener");
   });
 </script>
