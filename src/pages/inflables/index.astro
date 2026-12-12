@@ -42,7 +42,7 @@ const schema = inflables.map(i => ({
       desc="Consulta medidas, edades, altura libre e instalación de cada modelo antes de cotizar."
       ctas={[
         { href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero cotizar inflables para mi evento.")}`, label: "Cotizar ahora", variant: "primary" },
-        { href: "#categorias", label: "Ver categorías", variant: "outline" },
+        { href: "#categorias", label: "Categorías de inflables", variant: "outline" },
       ]}
       stats={[
         { value: "4", label: "Categorías" },
@@ -125,7 +125,7 @@ const schema = inflables.map(i => ({
               <span class="cat-link-card__emoji">{c.emoji}</span>
               <div>
                 <strong class="cat-link-card__title">{c.label}</strong>
-                <p class="cat-link-card__sub">Ver todos los modelos →</p>
+                <p class="cat-link-card__sub">Modelos de la categoría →</p>
               </div>
             </a>
           ))}

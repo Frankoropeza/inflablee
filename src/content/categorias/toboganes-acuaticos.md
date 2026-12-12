@@ -7,7 +7,7 @@ heroDescription: "El Barco Pirata integra un tobogán en su diseño. Revisa medi
 quoteLabel: "Catálogo"
 catalogTitle: "Modelos publicados"
 catalogDescription: "Consulta medidas, edades, altura libre e instalación de cada ficha."
-primaryCta: "Ver disponibilidad"
+primaryCta: "Disponibilidad y fechas"
 ctaTitle: "¿Buscas un modelo específico?"
 ctaDescription: "Escríbenos para confirmar disponibilidad y las condiciones del lugar."
 ---

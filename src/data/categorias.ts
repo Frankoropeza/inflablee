@@ -7,7 +7,7 @@ export const CATEGORIAS = [
   {
     key: "castillos",
     slug: "castillos-inflables",
-    label: "Castillos",
+    label: "Castillos inflables",
     labelSingular: "Castillo Inflable",
     badge: "Castillo",
     emoji: "🏰",

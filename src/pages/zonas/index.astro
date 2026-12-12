@@ -43,7 +43,7 @@ const zonasEdomex = [
       desc="Entregamos en CDMX y Estado de México. Consulta tu zona y cotiza sin compromiso."
       ctas={[
         { href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero verificar si tienen cobertura en mi zona.")}`, label: "Verificar mi zona", variant: "primary" },
-        { href: "#cdmx", label: "Ver zonas", variant: "outline" },
+        { href: "#cdmx", label: "Zonas de cobertura", variant: "outline" },
       ]}
       stats={[
         { value: "16", label: "Alcaldías CDMX" },
@@ -57,7 +57,7 @@ const zonasEdomex = [
         <SectionHeader
           title="🏙️ Ciudad de México"
           subtitle="Consulta la cobertura disponible en las alcaldías de la Ciudad de México."
-          link={{ text: "Ver detalle CDMX →", href: "/zonas/cdmx/" }}
+          link={{ text: "Detalle CDMX →", href: "/zonas/cdmx/" }}
         />
         <div class="zonas-grid">
           {zonasCDMX.map(z => (
@@ -78,7 +78,7 @@ const zonasEdomex = [
         <SectionHeader
           title="🏘️ Estado de México"
           subtitle="Consulta la cobertura disponible en la zona metropolitana del Valle de México."
-          link={{ text: "Ver detalle Edomex →", href: "/zonas/estado-de-mexico/" }}
+          link={{ text: "Detalle Edomex →", href: "/zonas/estado-de-mexico/" }}
         />
         <div class="zonas-grid">
           {zonasEdomex.map(z => (

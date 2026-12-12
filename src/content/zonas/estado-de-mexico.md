@@ -7,9 +7,9 @@ heroDescription: "Consulta la cobertura disponible en la zona metropolitana del 
 sectionTitle: "Municipios con cobertura en Edomex"
 sectionDescription: "Consulta la cobertura y el costo de envío de tu municipio al cotizar."
 primaryCta: "Cotizar en Edomex"
-secondaryCta: "Ver catálogo"
+secondaryCta: "Catálogo de inflables"
 secondaryHref: "/inflables/"
-ctaSecondaryCta: "Ver catálogo completo"
+ctaSecondaryCta: "Catálogo de inflables"
 ctaSecondaryHref: "/inflables/"
 heroStats:
   - value: "Cobertura"
