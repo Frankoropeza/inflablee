@@ -59,11 +59,19 @@ const atributo = (tag, nombre) => {
   return m ? limpiar(m[1]) : '';
 };
 
+// Texto del encabezado (o elemento) que lleva ese id en el mismo documento.
+const tituloDeFragmento = (html, id) => {
+  const escapado = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const m = html.match(new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\sid="${escapado}"[^>]*>([\\s\\S]*?)</\\1>`, 'i'));
+  return m ? limpiar(m[2]) : '';
+};
+
 const fallos = [];
 let enlaces = 0;
 let nombres = 0;
 let citas = 0;
 let redirecciones = 0;
+let indices = 0;
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
@@ -93,6 +101,12 @@ let redirecciones = 0;
         if (mot) fallos.push({ pagina: path.relative('dist', p), texto: `${attr}="${valor}"`, mot });
       }
       const texto = limpiar(m[2]);
+      // Excepción: el ÍNDICE de un artículo cita el encabezado al que salta. Ese
+      // texto no es relleno —es la cita exacta del destino dentro de la misma
+      // página—, y reescribirlo rompería la correspondencia entre índice y
+      // encabezado. Se reconoce solo cuando el destino existe y su texto coincide.
+      const fragmento = (tag.match(/\shref="#([^"]+)"/i) ?? [])[1];
+      if (fragmento && texto && texto === tituloDeFragmento(html, fragmento)) { indices++; continue; }
       const mot = texto && motivo(texto);
       if (mot) fallos.push({ pagina: path.relative('dist', p), texto, mot });
     }
@@ -113,6 +127,7 @@ if (fallos.length) {
   const nota = [
     citas ? `${citas} cita(s) de fuente exentas (data-fuente)` : '',
     redirecciones ? `${redirecciones} documento(s) de redirección omitido(s)` : '',
+    indices ? `${indices} enlace(s) de índice que citan su encabezado` : '',
   ].filter(Boolean).map((t) => ` · ${t}`).join('');
   console.log(`✓ check-anclas — ${enlaces} enlaces y ${nombres} nombres accesibles (aria-label/title) revisados: todos nombran su destino con palabra clave${nota}.`);
 }

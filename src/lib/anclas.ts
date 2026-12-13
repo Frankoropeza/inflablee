@@ -73,6 +73,7 @@ export function anclaDe(titulo: string): string {
  */
 export const INICIOS_SUSTANTIVOS = [
   'visita técnica', 'visita tecnica', 'visita guiada', 'visita de obra',
+  'visita gratis', 'visita sin costo', 'visita de diagnóstico', 'visita de diagnostico',
 ] as const;
 
 /** Normaliza un texto visible para compararlo con las listas. */
