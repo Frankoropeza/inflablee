@@ -24,6 +24,7 @@ const lista = (nombre) => {
 const INICIOS = lista('INICIOS_PROHIBIDOS');
 const GENERICAS = lista('ANCLAS_GENERICAS');
 const CANALES = lista('CANALES_CONTACTO');
+const SUSTANTIVOS = lista('INICIOS_SUSTANTIVOS');
 
 const limpiar = (t) => t
   .replace(/<span class="sr-only"[^>]*>[\s\S]*?<\/span>/g, '')
@@ -32,7 +33,7 @@ const limpiar = (t) => t
   .replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&[a-z]+;|&#\d+;/g, '')
   .toLocaleLowerCase('es-MX')
-  .replace(/[→←›‹»«…:.!¡¿?"“”]/g, '')
+  .replace(/[→←›‹»«…:.,;!¡¿?"“”]/g, '')
   .replace(/\s+/g, ' ').trim();
 
 const motivo = (t) => {
@@ -41,6 +42,9 @@ const motivo = (t) => {
   // WhatsApp», «Llamar al 55 0000 0000»), y ahí el verbo va dentro del ancla a
   // propósito. Se reconoce por el canal, no por el verbo.
   if ([...CANALES].some((canal) => t.includes(canal))) return null;
+  // Grupo sustantivo que arranca con una palabra de la lista pero no es verbo:
+  // «visita técnica» nombra un servicio. «Visita nuestra tienda» sigue fallando.
+  if ([...SUSTANTIVOS].some((grupo) => t === grupo || t.startsWith(`${grupo} `))) return null;
   const primera = t.split(' ')[0];
   return INICIOS.has(primera) ? `abre con «${primera}»` : null;
 };

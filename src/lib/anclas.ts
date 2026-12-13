@@ -58,7 +58,7 @@ export const ANCLAS_GENERICAS = [
  * «Sitio web base · negocio local» → «Sitio web base».
  */
 export function keywordDe(titulo: string): string {
-  return titulo.split(/\s+[·—|]\s+|:\s+/)[0].trim();
+  return (titulo.split(/\s+[·—|]\s+|:\s+/)[0] ?? titulo).trim();
 }
 
 /** Ancla de un destino: su palabra clave, sin verbo delante. */
@@ -66,9 +66,18 @@ export function anclaDe(titulo: string): string {
   return keywordDe(titulo);
 }
 
+/**
+ * Grupos SUSTANTIVOS que empiezan por una palabra de la lista de inicios pero no son
+ * un verbo: «visita técnica» es el nombre de un servicio, no la orden «visita…». Solo
+ * valen cuando el ancla ARRANCA con el grupo; «Visita nuestra tienda» sigue incumpliendo.
+ */
+export const INICIOS_SUSTANTIVOS = [
+  'visita técnica', 'visita tecnica', 'visita guiada', 'visita de obra',
+] as const;
+
 /** Normaliza un texto visible para compararlo con las listas. */
 export function normalizarAncla(texto: string): string {
-  return texto.toLocaleLowerCase('es-MX').replace(/[→←›‹»«…:.!¡¿?"“”]/g, '').replace(/\s+/g, ' ').trim();
+  return texto.toLocaleLowerCase('es-MX').replace(/[→←›‹»«…:.,;!¡¿?"“”]/g, '').replace(/\s+/g, ' ').trim();
 }
 
 /** ¿El ancla es genérica o abre con una palabra prohibida? Devuelve el motivo o null. */
@@ -76,7 +85,8 @@ export function motivoAnclaGenerica(texto: string): string | null {
   const t = normalizarAncla(texto);
   if (!t) return null;
   if ((ANCLAS_GENERICAS as readonly string[]).includes(t)) return `«${t}» es genérico`;
-  const primera = t.split(' ')[0];
+  if ((INICIOS_SUSTANTIVOS as readonly string[]).some((grupo) => t === grupo || t.startsWith(`${grupo} `))) return null;
+  const primera = t.split(' ')[0] ?? '';
   if ((INICIOS_PROHIBIDOS as readonly string[]).includes(primera)) return `abre con «${primera}»`;
   return null;
 }
