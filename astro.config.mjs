@@ -36,6 +36,9 @@ const blogLastmod = new Map(
 );
 
 export default defineConfig({
+  // Astro 7 cambió el default a 'jsx' (quita espacios entre texto y elementos en
+  // línea, como React). true conserva el comportamiento de Astro 6.
+  compressHTML: true,
   // COD-05: ningún <script> ejecutable se incrusta en el HTML: los .js salen a
   // /_astro/ (caché de un año) y la CSP puede exigir script-src 'self'.
   vite: {
