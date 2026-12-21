@@ -1,0 +1,65 @@
+---
+import { SITE, CONTACT, telUrl, waUrl } from "@/config/site";
+---
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__inner">
+      <span class="topbar__text">{SITE.topbarClaim}</span>
+      <div class="topbar__actions">
+        {CONTACT.email && <a href={`mailto:${CONTACT.email}`} class="topbar__link">{CONTACT.email}</a>}
+        <a href={telUrl()} class="topbar__link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          {SITE.tel}
+        </a>
+        <a href={waUrl()} class="topbar__link topbar__link--wa" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.topbar {
+  --c-primary: var(--color-primary);
+  border-bottom: 2px solid var(--c-primary);
+  background: var(--color-secondary);
+  color: rgba(255,255,255,0.85);
+  font-size: var(--font-size-xs);
+  padding: 0.5rem 0;
+}
+.topbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.topbar a { color: rgba(255,255,255,0.85); transition: color var(--transition-fast); }
+.topbar a:hover { color: var(--color-primary-light); }
+
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+.topbar__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; }
+.topbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.topbar__link--wa { color: var(--color-primary-light) !important; }
+@media (max-width: 767px) {
+  .topbar__text { display: none; }
+  .topbar__inner { justify-content: center; }
+  .topbar__actions { gap: 1.25rem; }
+}
+</style>

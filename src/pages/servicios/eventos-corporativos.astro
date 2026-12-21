@@ -30,7 +30,7 @@ import { SITE } from "@/data/site";
           title="Actividades para equipos de trabajo"
           subtitle="Los inflables interactivos son perfectos para romper el hielo y fomentar el trabajo en equipo."
         />
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:var(--spacing-xl);">
+        <div class="reticula" style="margin-top:var(--spacing-xl);">
           {[
             { icon: "🎈", title: "Catálogo publicado", desc: "Consulta los ocho modelos, sus medidas, edades y altura libre." },
             { icon: "🏃", title: "Pista Extremo", desc: "Modelo de obstáculos para edades de 3 a 12 años; revisa su ficha antes de cotizar." },
@@ -48,9 +48,9 @@ import { SITE } from "@/data/site";
     </section>
 
     <section style="background:var(--color-accent);padding:var(--spacing-3xl) 0;">
-      <div class="container" style="max-width:860px;">
+      <div class="container" style="max-width:860px;container:contenido / inline-size;">
         <h2 style="font-size:var(--font-size-2xl);font-weight:800;color:var(--color-secondary);margin-bottom:var(--spacing-lg);">Lo que incluye nuestro servicio corporativo</h2>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-md);">
+        <div class="reticula" style="margin-top:var(--spacing-xl);">
           {[
             "Entrega a domicilio e instalación de 15 a 30 minutos",
             "Motor inflador y extensión eléctrica",

@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { readFileSync, readdirSync } from "node:fs";
@@ -44,6 +44,19 @@ export default defineConfig({
     },
   },
   site: "https://inflablee.com",
+  trailingSlash: "always",
+  image: { layout: "constrained", breakpoints: [320, 480, 720, 960] },
+  // Pareja festiva del catálogo DIS-31. Dos archivos variables latinos locales.
+  fonts: [
+    {
+      name: "Gabarito", cssVariable: "--font-display", provider: fontProviders.local(),
+      options: { variants: [{ src: ["@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2"] }] },
+    },
+    {
+      name: "Onest", cssVariable: "--font-body", provider: fontProviders.local(),
+      options: { variants: [{ src: ["@fontsource-variable/onest/files/onest-latin-wght-normal.woff2"] }] },
+    },
+  ],
   integrations: [
     mdx(),
     sitemap({

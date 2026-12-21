@@ -1,4 +1,5 @@
 ---
+import Prosa from "@/components/Prosa.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
@@ -6,7 +7,7 @@ import SectionHeader from "@/components/SectionHeader.astro";
 import InflableCard from "@/components/InflableCard.astro";
 import { SITE } from "@/data/site";
 import { getCollection, render, type CollectionEntry } from "astro:content";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { categoriaColorDeep, categoriaLabel } from "@/data/categorias";
 import "@/styles/inflable-detail.css";
 export async function getStaticPaths() {
@@ -29,8 +30,13 @@ const waText = encodeURIComponent(`Hola INFLABLEE, me interesa rentar: ${inflabl
 const catColor = categoriaColorDeep(inflable.data.categoria);
 const catLabel = categoriaLabel(inflable.data.categoria);
 const imagenes = inflable.data.imagenes ?? [];
-const mainImage = inflable.data.imagen ?? (imagenes.length > 0 ? imagenes[0] : null);
+const mainImage = imagenes[0] ?? inflable.data.imagen;
+const anchos = [360, 540, 720, 960, 1200];
+const tamanos = "(min-width: 1280px) 600px, (min-width: 968px) 50vw, calc(100vw - 2rem)";
 const galleryImages = imagenes.length > 0 ? imagenes : (mainImage ? [mainImage] : []);
+const vistas = await Promise.all(galleryImages.map(src =>
+  getImage({ src, fit: "cover", position: "center", format: "avif", widths: anchos, sizes: tamanos })
+));
 const descBase = `Renta de ${inflable.data.title} en CDMX desde $${inflable.data.precio_desde.toLocaleString()} MXN.`;
 const descPrimera = inflable.data.descripcion.split(/(?<=\.)\s/)[0];
 const metaDescription = `${descBase} ${descPrimera}`.length <= 155 ? `${descBase} ${descPrimera}` : `${descBase} Cotiza hoy por WhatsApp.`;
@@ -70,8 +76,9 @@ const schema = {
                 <Image
                   src={mainImage}
                   alt={`Renta de ${inflable.data.title} en CDMX`}
-                  widths={[240, 400]}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  format="avif"
+                  widths={anchos}
+                  sizes={tamanos}
                   loading="eager"
                   fetchpriority="high"
                   class="idetail__main-img"
@@ -94,14 +101,18 @@ const schema = {
                   <button
                     type="button"
                     class="idetail__thumb"
-                    data-gallery-src={img.src}
+                    data-gallery-src={vistas[i].src}
+                    data-gallery-srcset={vistas[i].srcSet.attribute}
                     aria-label={`${inflable.data.title}, vista ${i + 1}`}
                     aria-pressed={i === 0 ? "true" : "false"}
                   >
                     <Image
                       src={img}
                       alt={`${inflable.data.title} vista ${i + 1}`}
-                      width={100}
+                      format="avif"
+                      width={80}
+                      widths={[80, 160]}
+                      sizes="80px"
                       loading="lazy"
                       decoding="async"
                     />
@@ -192,7 +203,7 @@ const schema = {
         </div>
         {Content && (
           <div class="idetail__prose">
-            <Content />
+            <Prosa contenido={Content} />
           </div>
         )}
       </div>
@@ -204,7 +215,7 @@ const schema = {
             title="También te puede interesar"
             subtitle="Más inflables para complementar tu evento."
           />
-          <div class="inflables-grid" style="margin-top:var(--spacing-xl);">
+          <div class="reticula" style="margin-top:var(--spacing-xl);">
             {relacionados.map(i => (
               <InflableCard
                 title={i.data.title}
@@ -242,8 +253,9 @@ const schema = {
     button.addEventListener("click", () => {
       const imageSource = button.dataset.gallerySrc;
       if (!mainImage || !imageSource) return;
+      mainImage.srcset = button.dataset.gallerySrcset ?? "";
       mainImage.src = imageSource;
-      mainImage.srcset = imageSource;
+      mainImage.alt = button.getAttribute("aria-label") ?? mainImage.alt;
       galleryButtons.forEach((candidate) => candidate.setAttribute("aria-pressed", String(candidate === button)));
     });
   });

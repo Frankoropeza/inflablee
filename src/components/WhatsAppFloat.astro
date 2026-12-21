@@ -1,22 +1,20 @@
 ---
-import { SITE } from "@/data/site";
+import { waUrl } from "@/config/site";
 
 export interface Props {
-  whatsapp?: string;
   message?: string;
   tooltip?: string;
 }
 
 const {
-  whatsapp = SITE.whatsapp,
-  message = "Hola INFLABLEE, me interesa rentar inflables para mi evento.",
+  message = "Hola INFLABLEE, quiero cotizar la renta de un inflable para mi evento. ¿Qué datos necesitan para confirmar disponibilidad y envío?",
   tooltip = "Cotizar por WhatsApp",
 } = Astro.props;
 
-const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+const href = waUrl(message);
 ---
 
-<div class="wa-bubble">
+<div class="wa-float">
   <span class="wa-bubble__tooltip">{tooltip}</span>
   <a class="wa-bubble__btn" href={href}
     target="_blank" rel="noopener noreferrer"
@@ -38,22 +36,22 @@ const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
   50%       { transform: translateY(-4px); }
 }
 
-.wa-bubble {
+.wa-float {
   position: fixed;
   bottom: 1.5rem;
   right: 1.5rem;
-  z-index: 9999;
+  z-index: 900;
+  pointer-events: none;
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
-.wa-bubble:hover .wa-bubble__tooltip {
+.wa-float:hover .wa-bubble__tooltip {
   opacity: 1;
   transform: translateX(0);
-  pointer-events: auto;
 }
 .wa-bubble__tooltip {
-  background: #1A1A2E;
+  background: var(--color-secondary);
   color: #fff;
   font-size: 0.8rem;
   font-weight: 700;
@@ -73,10 +71,11 @@ const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
   top: 50%;
   transform: translateY(-50%);
   border: 6px solid transparent;
-  border-left-color: #1A1A2E;
+  border-left-color: var(--color-secondary);
   border-right: 0;
 }
 .wa-bubble__btn {
+  pointer-events: auto;
   position: relative;
   width: 60px; height: 60px;
   background: var(--color-wa);
@@ -84,7 +83,7 @@ const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--color-wa-text);
   box-shadow: 0 4px 20px rgba(37,211,102,0.4);
   animation: wa-bounce 3s ease-in-out infinite;
   transition: background 0.2s, box-shadow 0.2s;
@@ -100,6 +99,11 @@ const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
   inset: 0;
   border-radius: 50%;
   background: var(--color-wa);
+  z-index: -1;
   animation: wa-pulse-ring 2s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-bubble__btn, .wa-bubble__pulse { animation: none; }
+  .wa-bubble__pulse { display: none; }
 }
 </style>

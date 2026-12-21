@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+const eventos = (await getCollection("tiposEvento")).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="seccion seccion--alt">
+  <div class="container">
+    <h2 class="section-title">Inflables para fiestas infantiles, escuelas y empresas</h2>
+    <div class="reticula">
+      {eventos.map(({ data }) => (
+        <div class="razon">
+          <div class="razon__content">
+            <h3><a href={data.href}>{data.title}</a></h3>
+            <p>{data.tags.join(" · ")}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

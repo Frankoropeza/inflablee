@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { page } = Astro.props as Props;
-const pageTitle = `Blog — Página ${page.currentPage} | INFLABLEE`;
+const pageTitle = `Fiestas e inflables | Blog, página ${page.currentPage} | INFLABLEE`;
 const pageUrl = (url?: string) => url ? `${url.replace(/\/$/, "")}/` : undefined;
 const prev = pageUrl(page.url.prev);
 const next = pageUrl(page.url.next);
@@ -27,20 +27,20 @@ const next = pageUrl(page.url.next);
 
 <PageLayout
   title={pageTitle}
-  description="Artículos, consejos y guías sobre fiestas infantiles, renta de inflables y organización de eventos."
+  description={`Guías sobre fiestas infantiles y renta de inflables en el blog de INFLABLEE. Página ${page.currentPage}. ${page.data[0].data.title}.`}
   breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Blog", href: "/blog/" }, { name: `Página ${page.currentPage}` }]}
   pagination={{ prev, next }}
 >
   <main id="contenido-principal">
     <PageHero
       eyebrow="Blog INFLABLEE"
-      title="Consejos para fiestas y eventos"
+      title={`Consejos para fiestas infantiles con inflables · Página ${page.currentPage}`}
       desc="Guías, tips y todo lo que necesitas saber para organizar el mejor evento con inflables."
     />
 
     <section style="padding:var(--spacing-4xl) 0;">
       <div class="container">
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--spacing-xl);">
+        <div class="reticula">
           {page.data.map(post => (
             <BlogCard
               title={post.data.title}

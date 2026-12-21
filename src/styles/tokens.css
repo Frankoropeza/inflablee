@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  /* Colores */
+  /* Naranja de marca. No se oscurece por contraste: donde el naranja se usa
+     como TEXTO sobre fondo claro va --color-primary-text, que si llega a AA. */
+  --color-primary:       #FF4B1F;
+  --color-primary-text:  #C43D1A; /* naranja como texto sobre blanco: 5.21:1 */
+  --color-primary-deep:  #C43D1A; /* relleno con texto blanco encima: 5.21:1 */
+  /* El verde de WhatsApp es su marca y no se oscurece: lo que cambia es que el
+     texto encima va oscuro (6.25:1 contra blanco encima, que daba 1.98:1). */
+  --color-wa:            #25D366;
+  --color-wa-text:       #0B3B36;
+  /* Naranja legible sobre el durazno tenue de las pildoras: 6.12:1. */
+  --color-primary-on-soft: #9E3115;
+  --color-primary-dark:  #CC3A16;
+  --color-primary-light: #FF7B57;
+  --color-secondary:     #1A1A2E;
+  --color-secondary-light: #2D2D4A;
+  --color-accent:        #FFF8F5;
+  --color-accent-warm:   #FFE8E0;
+  --color-accent-gold:   #FFD700;
+  --color-white:         #FFFFFF;
+  --color-text:          #1A1A2E;
+  --color-text-light:    #666680;
+  --color-border:        #E2E8F0;
+  --color-success:       #16803E;
+
+  /* Tipografía */
+  --font-family:         var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-size-xs:        0.75rem;
+  --font-size-sm:        0.875rem;
+  --font-size-base:      1rem;
+  --font-size-lg:        1.125rem;
+  --font-size-xl:        1.375rem;
+  --font-size-2xl:       1.75rem;
+  --font-size-3xl:       2.25rem;
+  --font-size-4xl:       2.75rem;
+
+  /* Line Heights */
+  --line-height-tight:   1.2;
+  --line-height-base:    1.6;
+  --line-height-relaxed: 1.75;
+
+  /* Espaciado */
+  --spacing-xs:   0.5rem;
+  --spacing-sm:   0.75rem;
+  --spacing-md:   1rem;
+  --spacing-lg:   1.5rem;
+  --spacing-xl:   2rem;
+  --spacing-2xl:  3rem;
+  --spacing-3xl:  4rem;
+  --spacing-4xl:  6rem;
+
+  /* Border Radius */
+  --border-radius:    6px;
+  --border-radius-lg: 12px;
+
+  /* Sombras */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.12);
+
+  /* Transiciones */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+
+  /* Layout */
+  --container-max:   1400px;
+  --container-pad:   1.25rem;
+  /* ---------- ESPACIO FLUIDO (generado: scripts/escala-fluida.mjs) ----------
+     Cada token va de su mínimo (a 768 px de ancho) a su máximo (a 1440 px) en
+     línea recta. El nombre es el rango en px. NO editar a mano: cambia RANGOS
+     en el script y vuelve a emitir (node scripts/escala-fluida.mjs --emit). */
+  --space-fluid-16-32: clamp(1rem, -0.1429rem + 2.381vi, 2rem);
+  --space-fluid-32-64: clamp(2rem, -0.2857rem + 4.7619vi, 4rem);
+  --space-fluid-48-80: clamp(3rem, 0.7143rem + 4.7619vi, 5rem);
+
+  /* ---------- TIPO FLUIDO (generado: scripts/escala-fluida.mjs) -------------
+     Seis tamaños y nada más: del h1 del hero al h3 de un artículo. Misma curva
+     que el espacio, mismo criterio de nombre. Un titular que no entre en uno de
+     estos seis no necesita un tamaño nuevo: necesita otra jerarquía. */
+  --text-fluid-36-56: clamp(2.25rem, 0.8214rem + 2.9762vi, 3.5rem);
+  --text-fluid-28-48: clamp(1.75rem, 0.3214rem + 2.9762vi, 3rem);
+  --text-fluid-24-32: clamp(1.5rem, 0.9286rem + 1.1905vi, 2rem);
+  --text-fluid-22-30: clamp(1.375rem, 0.8036rem + 1.1905vi, 1.875rem);
+  --text-fluid-20-26: clamp(1.25rem, 0.8214rem + 0.8929vi, 1.625rem);
+  --text-fluid-16-18: clamp(1rem, 0.8571rem + 0.2976vi, 1.125rem);
+}
+html { scrollbar-gutter: stable; }
+a, button, summary, input, select, textarea { touch-action: manipulation; }

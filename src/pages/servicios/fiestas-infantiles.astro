@@ -34,9 +34,9 @@ const paquetes = await getPackageCards("fiestas");
           title="Hacemos la fiesta de tu hijo perfecta"
           subtitle="No solo rentamos inflables — creamos experiencias que los niños recordarán siempre."
         />
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;margin-top:var(--spacing-xl);">
+        <div class="reticula" style="margin-top:var(--spacing-xl);">
           {[
-            { icon: "🎂", title: "Temáticas favoritas", desc: "Princesas, dragones, piratas, superhéroes y más. El castillo que tu hijo eligió para su fiesta." },
+            { icon: "🎂", title: "Temáticas favoritas", desc: "Compara el Castillo de Princesas, Dragones Rojos y el Barco Pirata según la edad de los invitados." },
             { icon: "👤", title: "Supervisión adulta", desc: "Una persona adulta debe supervisar durante todo el evento." },
             { icon: "🧼", title: "Sanitización", desc: "Sanitización antes de cada evento." },
             { icon: "📏", title: "Datos para elegir", desc: "Revisa medidas, edades y altura libre antes de reservar." },
@@ -58,7 +58,7 @@ const paquetes = await getPackageCards("fiestas");
           title="Paquetes para cumpleaños"
           subtitle="Consulta los componentes, el IVA y el envío por zona antes de reservar."
         />
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-xl);margin-top:var(--spacing-xl);">
+        <div class="reticula" style="margin-top:var(--spacing-xl);">
           {paquetes.map(p => (
             <PricingCard
               title={p.title}

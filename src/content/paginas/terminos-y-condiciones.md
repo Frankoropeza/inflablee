@@ -55,4 +55,4 @@ La instalación se realiza antes de la hora de inicio acordada y el retiro al t�
 
 ## 9. Contacto
 
-Para cualquier aclaración sobre estas condiciones: [contacto@inflablee.com](mailto:contacto@inflablee.com) o [55 3904 8634](tel:+525539048634). Consulta también el [aviso de privacidad](/aviso-de-privacidad/).
+Para cualquier aclaración sobre estas condiciones llama al [55 3904 8634](tel:+525539048634). Consulta también el [aviso de privacidad](/aviso-de-privacidad/).

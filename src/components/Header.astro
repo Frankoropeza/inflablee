@@ -1,188 +1,347 @@
 ---
-import { SITE } from "@/data/site";
+import { NAV, SITE, telUrl, waUrl } from "@/config/site";
 import { CATEGORIAS } from "@/data/categorias";
 import { ALCALDIAS_DESTACADAS, MUNICIPIOS_DESTACADOS } from "@/data/zonas";
 
 export interface Props {
-  whatsapp?: string;
   currentPath?: string;
 }
 
-const {
-  whatsapp = SITE.whatsapp,
-  currentPath = Astro.url.pathname,
-} = Astro.props;
-
-const matchesPath = (path: string) =>
-  path === "/" ? currentPath === "/" : currentPath === path || currentPath === `${path}/`;
-const isActive = (path: string) =>
-  matchesPath(path) ? "nav-desktop__link--active" : "";
-const isSection = (prefix: string) =>
-  currentPath.startsWith(prefix) ? "nav-desktop__link--active" : "";
-const isSectionCurrent = (prefix: string) => currentPath.startsWith(prefix);
+const { currentPath = Astro.url.pathname } = Astro.props;
+const quoteUrl = waUrl("Hola INFLABLEE, quiero cotizar inflables para mi evento.");
+const hasPanel = (href: string) => href === "/inflables/" || href === "/zonas/";
 ---
 
 <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
-
-<header class="header" id="header" role="banner">
+<header class="header" id="header">
   <div class="container">
     <a href="/" class="header__logo" aria-label="INFLABLEE — Renta de Inflables — Inicio">
-      <span class="header__logo-text">INFLABLEE</span>
+      <span class="header__logo-text" translate="no">{SITE.name}</span>
     </a>
-
-    <nav class="nav-desktop" role="navigation" aria-label="Navegación principal">
+    <nav class="nav-desktop" aria-label="Navegación principal">
       <ul class="nav-desktop__list">
-        <li class="nav-desktop__item">
-          <a href="/" class={`nav-desktop__link ${isActive("/")}`} aria-current={matchesPath("/") ? "page" : undefined}>Inicio</a>
-        </li>
-        <li class="nav-desktop__item">
-          <a href="/inflables/" class={`nav-desktop__link ${isSection("/inflables")}`} aria-current={isSectionCurrent("/inflables") ? "page" : undefined}>Inflables</a>
-          <div class="mega-menu">
-            <div class="mega-menu__category">
-              <p class="mega-menu__title">Por categoría</p>
-              <ul class="mega-menu__list">
-                {CATEGORIAS.map(c => (
-                  <li><a href={`/inflables/${c.slug}/`} class="mega-menu__link">{c.emoji} {c.label}</a></li>
-                ))}
-                <li><a href="/inflables/inflables-gigantes/" class="mega-menu__link">🎪 Inflables gigantes</a></li>
-              </ul>
-              <a href="/inflables/" class="mega-menu__view-all">Catálogo de inflables &rarr;</a>
-            </div>
-            <div class="mega-menu__category">
-              <p class="mega-menu__title">Por tipo de evento</p>
-              <ul class="mega-menu__list">
-                <li><a href="/servicios/fiestas-infantiles/" class="mega-menu__link">Fiestas infantiles</a></li>
-                <li><a href="/servicios/eventos-escolares/" class="mega-menu__link">Eventos escolares</a></li>
-                <li><a href="/servicios/eventos-corporativos/" class="mega-menu__link">Eventos corporativos</a></li>
-                <li><a href="/servicios/paquetes/" class="mega-menu__link">Paquetes</a></li>
-              </ul>
-              <a href="/servicios/" class="mega-menu__view-all">Todos los servicios &rarr;</a>
-            </div>
-            <div class="mega-menu__category mega-menu__category--cta">
-              <p class="mega-menu__title">¿No sabes cuál elegir?</p>
-              <p class="mega-menu__desc">Dinos el espacio que tienes y la edad de los niños; te decimos cuál cabe y cuánto cuesta.</p>
-              <a href="/cotizar/" class="btn btn--primary btn--sm">Cotizar mi evento</a>
-              <a href={`https://wa.me/${whatsapp}`} class="mega-menu__whatsapp" target="_blank" rel="noopener">o escríbenos por WhatsApp</a>
-            </div>
-          </div>
-        </li>
-        <li class="nav-desktop__item">
-          <a href="/servicios/paquetes/" class={`nav-desktop__link ${isActive("/servicios/paquetes")}`} aria-current={matchesPath("/servicios/paquetes") ? "page" : undefined}>Paquetes</a>
-        </li>
-        <li class="nav-desktop__item">
-          <a href="/zonas/" class={`nav-desktop__link ${isSection("/zonas")}`} aria-current={isSectionCurrent("/zonas") ? "page" : undefined}>Zonas</a>
-          <div class="mega-menu">
-            <div class="mega-menu__category">
-              <p class="mega-menu__title">Ciudad de México</p>
-              <ul class="mega-menu__list">
-                {ALCALDIAS_DESTACADAS.map(a => (
-                  <li><a href="/zonas/cdmx/" class="mega-menu__link">{a}</a></li>
-                ))}
-              </ul>
-              <a href="/zonas/cdmx/" class="mega-menu__view-all">Cobertura en CDMX &rarr;</a>
-            </div>
-            <div class="mega-menu__category">
-              <p class="mega-menu__title">Estado de México</p>
-              <ul class="mega-menu__list">
-                {MUNICIPIOS_DESTACADOS.map(m => (
-                  <li><a href="/zonas/estado-de-mexico/" class="mega-menu__link">{m}</a></li>
-                ))}
-              </ul>
-              <a href="/zonas/estado-de-mexico/" class="mega-menu__view-all">Municipios atendidos &rarr;</a>
-            </div>
-            <div class="mega-menu__category mega-menu__category--cta">
-              <p class="mega-menu__title">¿Entregamos en tu zona?</p>
-              <p class="mega-menu__desc">Consulta el costo de envío por zona antes de reservar.</p>
-              <a href="/zonas/" class="btn btn--outline btn--sm">Cobertura por zona</a>
-            </div>
-          </div>
-        </li>
-        <li class="nav-desktop__item">
-          <a href="/galeria/" class={`nav-desktop__link ${isActive("/galeria")}`} aria-current={matchesPath("/galeria") ? "page" : undefined}>Galería</a>
-        </li>
-        <li class="nav-desktop__item">
-          <a href="/blog/" class={`nav-desktop__link ${isSection("/blog")}`} aria-current={isSectionCurrent("/blog") ? "page" : undefined}>Blog</a>
-        </li>
-        <li class="nav-desktop__item">
-          <a href="/contacto/" class={`nav-desktop__link ${isActive("/contacto")}`} aria-current={matchesPath("/contacto") ? "page" : undefined}>Contacto</a>
-        </li>
+        {NAV.filter(item => !item.mobileOnly).map(({ href, label }) => (
+          <li class="nav-desktop__item">
+            <a href={href} class:list={["nav-desktop__link", {
+              "nav-desktop__link--active": href === "/" ? currentPath === "/" : currentPath.startsWith(href),
+            }]} aria-current={href === currentPath ? "page" : undefined}>{label}</a>
+            {hasPanel(href) && (
+              <Fragment>
+                <button class="panel-toggle" aria-label={`Mostrar opciones de ${label}`}
+                  aria-expanded="false" aria-controls={`panel-${label}`}>
+                  <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </button>
+                <div id={`panel-${label}`} class="mega-menu" hidden>
+                  {href === "/inflables/" ? (<Fragment>
+                    <div class="mega-menu__category">
+                      <p class="mega-menu__title">Por categoría</p>
+                      <ul class="mega-menu__list">
+                        {CATEGORIAS.map(c => (
+                          <li><a href={`/inflables/${c.slug}/`} class="mega-menu__link">{c.emoji} {c.label}</a></li>
+                        ))}
+                        <li><a href="/inflables/inflables-gigantes/" class="mega-menu__link">🎪 Inflables gigantes</a></li>
+                      </ul>
+                      <a href="/inflables/" class="mega-menu__view-all">Catálogo de inflables &rarr;</a>
+                    </div>
+                    <div class="mega-menu__category">
+                      <p class="mega-menu__title">Por tipo de evento</p>
+                      <ul class="mega-menu__list">
+                        <li><a href="/servicios/fiestas-infantiles/" class="mega-menu__link">Fiestas infantiles</a></li>
+                        <li><a href="/servicios/eventos-escolares/" class="mega-menu__link">Eventos escolares</a></li>
+                        <li><a href="/servicios/eventos-corporativos/" class="mega-menu__link">Eventos corporativos</a></li>
+                        <li><a href="/servicios/paquetes/" class="mega-menu__link">Paquetes</a></li>
+                      </ul>
+                      <a href="/servicios/" class="mega-menu__view-all">Todos los servicios &rarr;</a>
+                    </div>
+                    <div class="mega-menu__category mega-menu__category--cta">
+                      <p class="mega-menu__title">¿No sabes cuál elegir?</p>
+                      <p class="mega-menu__desc">Dinos el espacio que tienes y la edad de los niños. Te decimos cuál cabe y cuánto cuesta.</p>
+                      <a href="/cotizar/" class="btn btn--primary btn--sm">Cotizar mi evento</a>
+                      <a href={waUrl()} class="mega-menu__whatsapp" target="_blank" rel="noopener">o escríbenos por WhatsApp</a>
+                    </div>
+                  </Fragment>) : (<Fragment>
+                    <div class="mega-menu__category">
+                      <p class="mega-menu__title">Ciudad de México</p>
+                      <ul class="mega-menu__list">
+                        {ALCALDIAS_DESTACADAS.map(a => (
+                          <li><a href="/zonas/cdmx/" class="mega-menu__link">{a}</a></li>
+                        ))}
+                      </ul>
+                      <a href="/zonas/cdmx/" class="mega-menu__view-all">Cobertura en CDMX &rarr;</a>
+                    </div>
+                    <div class="mega-menu__category">
+                      <p class="mega-menu__title">Estado de México</p>
+                      <ul class="mega-menu__list">
+                        {MUNICIPIOS_DESTACADOS.map(m => (
+                          <li><a href="/zonas/estado-de-mexico/" class="mega-menu__link">{m}</a></li>
+                        ))}
+                      </ul>
+                      <a href="/zonas/estado-de-mexico/" class="mega-menu__view-all">Municipios atendidos &rarr;</a>
+                    </div>
+                    <div class="mega-menu__category mega-menu__category--cta">
+                      <p class="mega-menu__title">¿Entregamos en tu zona?</p>
+                      <p class="mega-menu__desc">Consulta el costo de envío por zona antes de reservar.</p>
+                      <a href="/zonas/" class="btn btn--outline btn--sm">Cobertura por zona</a>
+                    </div>
+                  </Fragment>)}
+                </div>
+              </Fragment>
+            )}
+          </li>
+        ))}
       </ul>
     </nav>
-
-    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero cotizar inflables para mi evento.")}`}
-      class="btn btn--primary btn--sm header__cta"
-      target="_blank" rel="noopener"
-      aria-label="Cotiza tu evento por WhatsApp">
-      Cotiza tu evento
-    </a>
-
-    <button class="hamburger" id="hamburger"
-      aria-label="Menú" aria-expanded="false" aria-controls="mobile-nav">
-      <span class="hamburger__line"></span>
-      <span class="hamburger__line"></span>
-      <span class="hamburger__line"></span>
+    <a href={quoteUrl} class="btn btn--primary btn--sm header__cta" target="_blank" rel="noopener"
+      aria-label="Cotiza tu evento por WhatsApp">Cotiza tu evento</a>
+    <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-nav">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <path d="M1 4h20M1 11h20M1 18h20" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span class="hdr-burger__txt">Menú</span>
     </button>
   </div>
 </header>
 
-<div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
-<nav class="mobile-nav" id="mobile-nav"
-  role="navigation" aria-label="Navegación móvil" aria-hidden="true">
-  <ul>
-    <li class="mobile-nav__item"><a href="/" class="mobile-nav__link" aria-current={matchesPath("/") ? "page" : undefined}>Inicio</a></li>
-    <li class="mobile-nav__item"><a href="/inflables/" class="mobile-nav__link" aria-current={isSectionCurrent("/inflables") ? "page" : undefined}>Inflables</a></li>
-    <li class="mobile-nav__item"><a href="/servicios/paquetes/" class="mobile-nav__link" aria-current={matchesPath("/servicios/paquetes") ? "page" : undefined}>Paquetes</a></li>
-    <li class="mobile-nav__item"><a href="/zonas/" class="mobile-nav__link" aria-current={isSectionCurrent("/zonas") ? "page" : undefined}>Zonas de entrega</a></li>
-    <li class="mobile-nav__item"><a href="/galeria/" class="mobile-nav__link" aria-current={matchesPath("/galeria") ? "page" : undefined}>Galería</a></li>
-    <li class="mobile-nav__item"><a href="/precios/" class="mobile-nav__link" aria-current={matchesPath("/precios") ? "page" : undefined}>Precios</a></li>
-    <li class="mobile-nav__item"><a href="/preguntas-frecuentes/" class="mobile-nav__link" aria-current={matchesPath("/preguntas-frecuentes") ? "page" : undefined}>Preguntas frecuentes</a></li>
-    <li class="mobile-nav__item"><a href="/blog/" class="mobile-nav__link" aria-current={isSectionCurrent("/blog") ? "page" : undefined}>Blog</a></li>
-    <li class="mobile-nav__item"><a href="/nosotros/" class="mobile-nav__link" aria-current={matchesPath("/nosotros") ? "page" : undefined}>Nosotros</a></li>
-    <li class="mobile-nav__item"><a href="/contacto/" class="mobile-nav__link" aria-current={matchesPath("/contacto") ? "page" : undefined}>Contacto</a></li>
-  </ul>
-  <div class="mobile-nav__cta">
-    <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero cotizar inflables para mi evento.")}`}
-      class="btn btn--primary" target="_blank" rel="noopener">
-      Cotiza tu evento
-    </a>
-    <a href={`tel:${SITE.telHref}`} class="btn btn--outline" aria-label={`Llamar al ${SITE.tel}`}>
-      Llamar {SITE.tel}
-    </a>
-  </div>
-</nav>
+<dialog class="mobile-nav" id="mobile-nav" aria-label="Menú principal">
+  <button class="mobile-close">Cerrar menú ×</button>
+  <nav aria-label="Navegación móvil">
+    <ul>
+      {NAV.map(({ href, label }) => (
+        <li class="mobile-nav__item">
+          <a href={href} class="mobile-nav__link" aria-current={href === currentPath ? "page" : undefined}>{label}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="mobile-nav__cta">
+      <a href={quoteUrl} class="btn btn--primary" target="_blank" rel="noopener">Cotiza tu evento</a>
+      <a href={telUrl()} class="btn btn--outline">Llamar {SITE.tel}</a>
+    </div>
+  </nav>
+</dialog>
 
 <script>
-  const hamburger = document.getElementById("hamburger");
-  const mobileNav = document.getElementById("mobile-nav");
-  const overlay = document.getElementById("mobile-overlay");
+  const OPEN_DELAY = 180;
+  const desktop = document.querySelector<HTMLElement>(".nav-desktop");
+  let active: HTMLButtonElement | undefined;
+  let timer: number | undefined;
 
-  function setNavState(open: boolean) {
-    mobileNav?.classList.toggle("mobile-nav--open", open);
-    overlay?.classList.toggle("mobile-overlay--open", open);
-    mobileNav?.setAttribute("aria-hidden", String(!open));
-    overlay?.setAttribute("aria-hidden", String(!open));
-    if (mobileNav) (mobileNav as HTMLElement).inert = !open;
-    hamburger?.setAttribute("aria-expanded", String(open));
-    hamburger?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-    document.body.style.overflow = open ? "hidden" : "";
+  function closePanel() {
+    window.clearTimeout(timer);
+    if (!active) return;
+    active.setAttribute("aria-expanded", "false");
+    active.nextElementSibling?.setAttribute("hidden", "");
+    active = undefined;
   }
 
-  function closeNav() {
-    setNavState(false);
-    hamburger?.focus();
-  }
+  desktop?.querySelectorAll<HTMLButtonElement>(".panel-toggle").forEach((button) => {
+    const item = button.closest("li")!;
+    function openPanel() {
+      closePanel();
+      active = button;
+      button.setAttribute("aria-expanded", "true");
+      button.nextElementSibling?.removeAttribute("hidden");
+    }
+    button.addEventListener("click", () => active === button ? closePanel() : openPanel());
+    item.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(openPanel, OPEN_DELAY);
+    });
+    item.addEventListener("pointerleave", () => {
+      window.clearTimeout(timer);
+      if (!item.matches(":focus-within")) timer = window.setTimeout(closePanel, 140);
+    });
+    item.addEventListener("focusout", (event) => {
+      if (!item.contains(event.relatedTarget as Node)) closePanel();
+    });
+  });
+  document.addEventListener("click", (event) => {
+    if (!desktop?.contains(event.target as Node)) closePanel();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && active) {
+      active.focus();
+      closePanel();
+    }
+  });
 
+  const hamburger = document.querySelector<HTMLButtonElement>("#hamburger");
+  const mobileNav = document.querySelector<HTMLDialogElement>("#mobile-nav");
   if (hamburger && mobileNav) {
-    setNavState(false);
     hamburger.addEventListener("click", () => {
-      mobileNav.classList.contains("mobile-nav--open") ? closeNav() : setNavState(true);
+      mobileNav.showModal();
+      hamburger.setAttribute("aria-expanded", "true");
     });
-    overlay?.addEventListener("click", closeNav);
+    mobileNav.addEventListener("close", () => {
+      hamburger.setAttribute("aria-expanded", "false");
+      hamburger.focus();
+    });
     mobileNav.addEventListener("click", (event) => {
-      if ((event.target as HTMLElement).closest("a")) setNavState(false);
+      if ((event.target as HTMLElement).closest("a, button") ||
+          event.clientX < mobileNav.getBoundingClientRect().left) mobileNav.close();
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && mobileNav.classList.contains("mobile-nav--open")) closeNav();
+    mobileNav.addEventListener("keydown", (event) => {
+      if (event.key !== 'Tab') return;
+      const links = mobileNav.querySelectorAll<HTMLElement>("button, a[href]");
+      const first = links[0];
+      const last = links[links.length - 1];
+      if (document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", () => {
+      closePanel();
+      mobileNav.close();
     });
   }
 </script>
+
+<style>
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.header .container {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 72px;
+}
+.header__logo-text {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--color-secondary);
+  letter-spacing: -0.02em;
+}
+.header__logo-text span { color: var(--color-primary-text); }
+.header__cta { margin-left: auto; }
+@media (max-width: 520px) { .header .header__cta { display: none; } }
+
+/* Nav Desktop */
+.nav-desktop { display: none; }
+@media (min-width: 1024px) {
+  .nav-desktop { display: block; }
+}
+.nav-desktop__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.nav-desktop__link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.625rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+  border-radius: var(--border-radius);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+.nav-desktop__link:hover,
+.nav-desktop__link--active { color: var(--color-primary-text); background: var(--color-accent); }
+.nav-desktop { height: 100%; }
+.nav-desktop__list, .nav-desktop__item { height: 100%; }
+.nav-desktop__item { display: flex; align-items: center; }
+.panel-toggle { display: grid; place-items: center; min-width: 1.75rem; min-height: 44px; }
+.panel-toggle[aria-expanded="true"] { transform: rotate(180deg); }
+.mega-menu:not([hidden]) {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  background: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  padding: 1.5rem max(var(--container-pad), (100% - var(--container-max)) / 2);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-height: calc(100dvh - 8rem);
+  overflow-y: auto;
+}
+.mega-menu__title {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-light);
+  margin-bottom: 0.75rem;
+}
+.mega-menu__list { display: flex; flex-direction: column; gap: 0.25rem; }
+.mega-menu__link {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+.mega-menu__link:hover { color: var(--color-primary-text); background: var(--color-accent); }
+.mega-menu__view-all {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+.mega-menu__desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  line-height: var(--line-height-base);
+  margin-bottom: 1rem;
+}
+.mega-menu__category--cta {
+  background: var(--color-accent);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+}
+.mega-menu__whatsapp {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.hamburger, .mobile-close {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+@media (min-width: 1024px) { .hamburger { display: none; } }
+.mobile-nav {
+  margin: 0 0 0 auto;
+  width: min(90vi, 22rem);
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  padding: 1rem 1.5rem 2rem;
+  overscroll-behavior: contain;
+}
+.mobile-nav::backdrop { background: rgb(0 0 0 / 50%); }
+.mobile-close { margin-left: auto; }
+.mobile-nav__item { border-bottom: 1px solid var(--color-border); }
+.mobile-nav__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 0;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-secondary);
+  text-align: left;
+}
+.mobile-nav__cta { margin-top: 1.5rem; display: grid; gap: 0.75rem; }
+.mobile-nav__cta .btn { width: 100%; justify-content: center; }
+</style>

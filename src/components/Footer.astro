@@ -1,21 +1,9 @@
 ---
-import { SITE } from "@/data/site";
+import { SITE, SOCIAL, LEGAL, waUrl, telUrl } from "@/config/site";
 import { CATEGORIAS } from "@/data/categorias";
 import { ZONAS_PRINCIPALES } from "@/data/zonas";
 
-export interface Props {
-  phone?: string;
-  whatsapp?: string;
-  email?: string;
-  schedule?: string;
-}
-
-const {
-  phone = SITE.tel,
-  whatsapp = SITE.whatsapp,
-  email = SITE.email,
-  schedule = "Lun–Dom: 8:00 – 20:00 (con cita)",
-} = Astro.props;
+const { email, schedule } = SITE;
 ---
 
 <footer class="footer" role="contentinfo">
@@ -25,14 +13,14 @@ const {
         <div class="footer__cta-content">
           <p class="footer__cta-eyebrow">Inflables para toda ocasión</p>
           <p class="footer__cta-text">¿Organizas una fiesta o evento?</p>
-          <p class="footer__cta-sub">Cotización sin compromiso. Consulta requisitos y envío por zona.</p>
+          <p class="footer__cta-sub">Cotización sin compromiso. Comparte tu fecha y colonia para consultar disponibilidad, requisitos y costo del envío.</p>
         </div>
         <div class="footer__cta-actions">
           <a href="/cotizar/" class="footer__cta-btn footer__cta-btn--primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
             Solicitar cotización
           </a>
-          <a href={`https://wa.me/${whatsapp}`}
+          <a href={waUrl()}
             class="footer__cta-btn footer__cta-btn--ghost"
             target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -50,22 +38,22 @@ const {
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="/" class="footer__logo-link" aria-label="INFLABLEE — Inicio">
-            <span style="font-weight:800;font-size:1.5rem;color: var(--color-primary-text);">INFLABLEE</span>
+            <span translate="no">{SITE.name}</span>
           </a>
           <p class="footer__brand-desc">
-            Renta de inflables, brincalines, castillos y toboganes inflables para fiestas infantiles,
-            cumpleaños, eventos corporativos y más. Servicio en toda la República Mexicana.
+            Renta de inflables, brincolines, castillos y toboganes inflables para fiestas infantiles,
+            cumpleaños, eventos corporativos y más. Servicio en {SITE.address}.
           </p>
           <ul class="footer__contact-list">
             <li>
-              <a href={`tel:${SITE.telHref}`} class="footer__contact-item">
+              <a href={telUrl()} class="footer__contact-item">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
-                <span>{phone}</span>
+                <span>{SITE.tel}</span>
               </a>
             </li>
-            <li>
+            {email && <li>
               <a href={`mailto:${email}`} class="footer__contact-item">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
@@ -73,14 +61,19 @@ const {
                 </svg>
                 <span>{email}</span>
               </a>
-            </li>
-            <li class="footer__schedule-item">
+            </li>}
+            {schedule && <li class="footer__schedule-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
               </svg>
               <span>{schedule}</span>
-            </li>
+            </li>}
           </ul>
+          {SOCIAL.length > 0 && (
+            <ul class="footer__list">
+              {SOCIAL.map(({ href, label }) => <li><a class="footer__link" href={href}>{label}</a></li>)}
+            </ul>
+          )}
         </div>
 
         <div class="footer__col">
@@ -126,14 +119,215 @@ const {
   <div class="footer__bottom">
     <div class="container">
       <div class="footer__bottom-inner">
-        <p class="footer__copy">&copy; {new Date().getFullYear()} INFLABLEE. Todos los derechos reservados.</p>
+        <p class="footer__copy">&copy; {new Date().getFullYear()} <span translate="no">{SITE.name}</span>. Todos los derechos reservados.</p>
         <nav class="footer__legal" aria-label="Legal">
-          <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
-          <a href="/terminos-y-condiciones/">Términos y condiciones</a>
-          <a href="/contacto/">Contacto</a>
-          <a href="/rss.xml">RSS del blog</a>
+          {LEGAL.map(({ href, label }) => <a href={href}>{label}</a>)}
         </nav>
       </div>
     </div>
   </div>
 </footer>
+
+<style>
+.footer {
+  background: #0D1625;
+  color: rgba(255,255,255,0.7);
+}
+
+/* CTA Band */
+.footer__cta-band {
+  background: linear-gradient(135deg, var(--color-primary-deep) 0%, var(--color-primary-on-soft) 100%);
+  padding: var(--spacing-2xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+.footer__cta-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.footer__cta-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+.footer__cta-eyebrow {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+  margin-bottom: 0.35rem;
+}
+.footer__cta-text {
+  font-size: var(--text-fluid-20-26);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+.footer__cta-sub {
+  font-size: var(--font-size-sm);
+  color: #fff;
+  margin-top: 0.4rem;
+}
+.footer__cta-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.footer__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--border-radius);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.footer__cta-btn--primary {
+  background: #fff;
+  color: var(--color-primary-text);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+.footer__cta-btn--primary:hover {
+  background: #fff3ec;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+.footer__cta-btn--ghost {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(4px);
+}
+.footer__cta-btn--ghost:hover {
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* Main */
+.footer__main {
+  padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+}
+@media (min-width: 640px)  { .footer__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .footer__grid { grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: var(--spacing-3xl); } }
+
+/* Brand col */
+.footer__logo-link { font-size: 1.5rem; font-weight: 800; color: var(--color-primary-light); display: inline-block; margin-bottom: var(--spacing-md); }
+.footer__brand-desc {
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: var(--spacing-md);
+  max-width: 28ch;
+}
+.footer__contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-md);
+}
+.footer__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.65);
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+.footer__contact-item:hover { color: var(--color-primary-light); }
+.footer__contact-item svg   { flex-shrink: 0; opacity: 0.6; }
+.footer__schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.5);
+}
+.footer__schedule-item svg { flex-shrink: 0; opacity: 0.5; }
+
+
+/* Nav cols */
+.footer__col-title {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.9);
+  margin: 0 0 var(--spacing-md);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer__link {
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+}
+.footer__link:hover { color: rgba(255,255,255,0.95); }
+.footer__link--cta {
+  color: var(--color-primary-light);
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+.footer__link--cta:hover { color: #fff; }
+
+
+/* Bottom */
+.footer__bottom {
+  padding: 1rem 0 7.5rem;
+}
+.footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer__copy {
+  font-size: var(--font-size-xs);
+  color: rgba(255,255,255,0.62);
+}
+.footer__legal {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.footer__legal a {
+  font-size: var(--font-size-xs);
+  color: rgba(255,255,255,0.62);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.footer__legal a:hover { color: rgba(255,255,255,0.75); }
+</style>

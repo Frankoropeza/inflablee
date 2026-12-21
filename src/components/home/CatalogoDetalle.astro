@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import { CATEGORIAS } from "@/data/categorias";
+
+const modelos = await getCollection("inflables");
+---
+<section class="seccion">
+  <div class="container">
+    <h2 class="section-title">Castillos, toboganes y pistas de obstáculos</h2>
+    <div class="reticula">
+      {CATEGORIAS.map(({ key, slug, label }) => {
+        const familia = modelos.filter(({ data }) => data.categoria === key);
+        return (
+          <div class="razon">
+            <div class="razon__content">
+              <h3><a href={`/inflables/${slug}/`}>{label}</a></h3>
+              <p>{familia.length ? familia.map(({ data }) => data.title).join(" · ") : "Disponibilidad por confirmar. No hay modelos publicados en esta categoría."}</p>
+              {key === "toboganes" && <p>El catálogo actual no incluye toboganes acuáticos.</p>}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

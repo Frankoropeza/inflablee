@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata | string;
+  alt?: string;
+  title?: string;
+  width?: number;
+  height?: number;
+}
+
+const { src, alt = "", title, width, height } = Astro.props;
+// Astro calcula las dimensiones de los recursos de src/assets en Markdown.
+// En MDX exigimos las dimensiones si el autor usa directamente una ruta pública.
+if (typeof src === "string" && (!width || !height)) {
+  throw new Error(`La imagen de prosa ${src} necesita ancho y alto o una importación local.`);
+}
+---
+
+{typeof src === "string" ? (
+  <img src={src} alt={alt} title={title} width={width} height={height} loading="lazy" decoding="async" />
+) : (
+  <Image src={src} alt={alt} title={title} format="avif" loading="lazy"
+    widths={[360, 540, 720, 960, src.width]} sizes="(min-width: 1024px) 60vw, 100vw" />
+)}

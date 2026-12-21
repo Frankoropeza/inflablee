@@ -7,25 +7,81 @@ import SectionHeader from "@/components/SectionHeader.astro";
 import PricingCard from "@/components/PricingCard.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
-import { SITE } from "@/data/site";
+import { SITE } from "@/config/site";
 
 const tiposEvento = (await getCollection("tiposEvento")).sort((a, b) => a.data.order - b.data.order);
 const paquetes = await getPackageCards("servicios");
+const pasos = [
+  { title: "Cotización", desc: "Comparte la fecha, la zona y los detalles de tu evento por WhatsApp." },
+  { title: "Reservación", desc: SITE.comercial.anticipo },
+  { title: "Instalación", desc: SITE.comercial.incluye[0] },
+  { title: "Supervisión y recolección", desc: `${SITE.comercial.requisitos[2]} ${SITE.comercial.incluye[3]}` },
+];
 ---
 
-<PageLayout title="Servicios de renta de inflables | INFLABLEE" description="Renta de inflables para fiestas, escuelas y empresas en CDMX. Consulta paquetes y envío por zona." breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Servicios" }]}>
+<PageLayout
+  title="Inflables para eventos | CDMX y Edomex | INFLABLEE"
+  description="INFLABLEE renta inflables para eventos escolares, fiestas infantiles y empresas en CDMX y Edomex. Consulta paquetes, sanitización e instalación a domicilio."
+  breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Servicios" }]}
+>
   <main id="contenido-principal">
-    <PageHero eyebrow="Nuestros servicios" title="Renta de inflables para\n<span>tu evento</span>" desc="Fiestas infantiles, eventos escolares y corporativos. Consulta el catálogo publicado y los paquetes disponibles." ctas={[{ href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero cotizar un servicio para mi evento.")}`, label: "Cotizar servicio", variant: "primary" }, { href: "/inflables/", label: "Catálogo de inflables", variant: "outline" }]} />
-    <section class="svc-list"><div class="container"><SectionHeader title="¿Para qué tipo de evento buscas inflables?" subtitle="Tenemos soluciones para cada celebración. Desde cumpleaños íntimos hasta kermeses masivas." />
-      <div class="svc-list__grid">{tiposEvento.map((tipo) => <div class="svc-card"><div class="svc-card__header"><span class="svc-card__icon">{tipo.data.icon}</span></div><h3 class="svc-card__title">{tipo.data.title}</h3><p class="svc-card__desc">{tipo.data.description}</p><div class="svc-card__tags">{tipo.data.tags.map((tag) => <span class="svc-card__tag">{tag}</span>)}</div><a href={tipo.data.href} class="svc-card__link">Detalle del servicio →</a></div>)}</div>
-    </div></section>
-    <section style="background:var(--color-accent);padding:var(--spacing-4xl) 0;" id="paquetes"><div class="container"><SectionHeader title="Paquetes disponibles" subtitle="Compara sus componentes antes de reservar." /><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--spacing-xl);margin-top:var(--spacing-2xl);">{paquetes.map((paquete) => <PricingCard title={paquete.title} price={paquete.price} description={paquete.description} includes={paquete.includes} featured={paquete.featured} badge={paquete.badge} />)}</div><p style="text-align:center;margin-top:var(--spacing-xl);"><a href="/servicios/paquetes/" class="btn btn--outline">Paquetes de inflables</a></p></div></section>
-    <section style="padding:var(--spacing-4xl) 0;background:var(--color-secondary);"><div class="container"><SectionHeader title="¿Cómo funciona nuestra renta?" subtitle="Proceso simple en 4 pasos. Nosotros nos encargamos de todo." onDark /><div class="process__grid" style="margin-top:var(--spacing-2xl);">{[
-      { num: "1", title: "Cotiza", desc: "Escríbenos por WhatsApp o llena el formulario con los detalles de tu evento." },
-      { num: "2", title: "Confirma", desc: `Elige tu inflable o paquete. ${SITE.comercial.anticipo}` },
-      { num: "3", title: "Instalamos", desc: "La instalación toma de 15 a 30 minutos según el modelo. Una persona adulta debe supervisar el evento." },
-      { num: "4", title: "Recolección", desc: "Al terminar, realizamos la recolección del inflable." },
-    ].map((step) => <div class="process-step"><div class="process-step__num">{step.num}</div><h3 class="process-step__title" style="color:#fff;">{step.title}</h3><p class="process-step__desc">{step.desc}</p></div>)}</div></div></section>
-    <CTABanner /><LeadCapture />
+    <PageHero
+      eyebrow="Servicios para fiestas"
+      title="Renta de inflables para\n<span>tu evento</span>"
+      desc="Para una fiesta infantil, escolar o de empresa, compara las medidas y edades recomendadas de cada modelo."
+      ctas={[
+        { href: "#paquetes", label: "Paquetes para fiestas", variant: "primary" },
+        { href: "/inflables/", label: "Catálogo de inflables", variant: "outline" },
+      ]}
+    />
+    <section class="svc-list">
+      <div class="container">
+        <SectionHeader
+          title="Inflables para cumpleaños, kermeses y eventos corporativos"
+          subtitle="Elige el tipo de evento para revisar modelos y requisitos de instalación."
+        />
+        <div class="reticula">
+          {tiposEvento.map(({ data }) => (
+            <div class="svc-card">
+              <div class="svc-card__header"><span class="svc-card__icon" aria-hidden="true">{data.icon}</span></div>
+              <h3 class="svc-card__title">{data.title}</h3>
+              <p class="svc-card__desc">{data.description}</p>
+              <div class="svc-card__tags">{data.tags.map(tag => <span class="svc-card__tag">{tag}</span>)}</div>
+              <a href={data.href} class="svc-card__link">{data.title} →</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="seccion seccion--alt" id="paquetes">
+      <div class="container">
+        <SectionHeader title="Paquetes de inflables para fiestas infantiles" subtitle="Revisa qué incluye cada opción y compara el espacio que ocupará el inflable con el que necesitas para las mesas y sillas." />
+        <div class="reticula">
+          {paquetes.map(paquete => (
+            <PricingCard title={paquete.title} price={paquete.price} description={paquete.description}
+              includes={paquete.includes} featured={paquete.featured} badge={paquete.badge} />
+          ))}
+        </div>
+        <p style="text-align:center;margin-top:var(--spacing-xl);">
+          <a href="/servicios/paquetes/" class="btn btn--outline">Paquetes de inflables</a>
+        </p>
+      </div>
+    </section>
+    <section class="seccion proceso">
+      <div class="container">
+        <SectionHeader title="Cómo rentar un inflable con instalación a domicilio" subtitle="La renta incluye sanitización antes de cada evento. Para el motor necesitas una toma de corriente de 110 V a menos de 20 m." onDark />
+        <p class="supervision">Durante la fiesta, una persona adulta debe supervisar el juego. Si necesitas un supervisor del proveedor, pregunta por las condiciones al cotizar.</p>
+        <div class="reticula">
+          {pasos.map(({ title, desc }) => <div><h3>{title}</h3><p>{desc}</p></div>)}
+        </div>
+      </div>
+    </section>
+    <CTABanner />
+    <LeadCapture />
   </main>
 </PageLayout>
+<style>
+  .supervision { margin-bottom: var(--spacing-xl); text-align: center; }
+  .proceso { background: var(--color-secondary); }
+  .proceso :is(h3, p) { color: var(--color-white); }
+</style>

@@ -1,0 +1,24 @@
+---
+import { CONTENIDO_PORTADA, SITE } from "@/config/site";
+---
+<section class="seccion">
+  <div class="container section-header-split">
+    <div>
+      <h2 class="section-title">{CONTENIDO_PORTADA.title}</h2>
+      <p class="section-subtitle">
+        Para elegir un brincolín, mide el largo, el ancho y la altura libre del lugar.
+        Compara esas medidas con las del <a href="/inflables/">catálogo de inflables</a>
+        y revisa las edades recomendadas para cada modelo.
+      </p>
+    </div>
+    <div class="section-header-split__right">
+      <h3>¿Qué incluye la renta a domicilio?</h3>
+      <ul>{SITE.comercial.incluye.map(item => <li>{item}</li>)}</ul>
+      <p class="section__seo-text">
+        Si también necesitas mobiliario infantil y pintacaritas, compara los
+        <a href="/servicios/paquetes/">paquetes de inflables para fiestas</a>.
+        {SITE.comercial.iva}
+      </p>
+    </div>
+  </div>
+</section>

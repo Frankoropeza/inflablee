@@ -1,6 +1,8 @@
 ---
 import { serializeJsonLd } from '../lib/jsonld';
+import { Font } from "astro:assets";
 import "@/styles/global.css";
+import "@/styles/typography.css";
 import { SITE } from "@/data/site";
 
 export interface Props {
@@ -33,7 +35,6 @@ const schemaOrg = {
   "url": SITE.url,
   "description": SITE.description,
   "telephone": SITE.telHref,
-  "email": SITE.email,
   "address": {
     "@type": "PostalAddress",
     "addressCountry": "MX"
@@ -57,10 +58,8 @@ const schemaLocal = {
   "image": `${SITE.url}/img/og-inflablee.jpg`,
   "description": SITE.description,
   "telephone": SITE.telHref,
-  "email": SITE.email,
   "priceRange": "$$",
   "currenciesAccepted": "MXN",
-  "paymentAccepted": "Transferencia, Tarjeta, Efectivo",
   "geo": { "@type": "GeoCoordinates", "latitude": SITE.coords.lat, "longitude": SITE.coords.lng },
   "address": {
     "@type": "PostalAddress",
@@ -80,6 +79,9 @@ const schemaWebSite = {
 
 const allSchemas: object[] = [schemaOrg, schemaLocal, schemaWebSite];
 allSchemas.push(...schemas);
+const graph = allSchemas.map(node => Object.fromEntries(
+  Object.entries(node).filter(([key]) => key !== "@context")
+));
 
 const ogType = pageType === "article" ? "article" : "website";
 ---
@@ -90,7 +92,8 @@ const ogType = pageType === "article" ? "article" : "website";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <style>html,body{overflow-x:hidden;max-width:100%}*,*::before,*::after{box-sizing:border-box}</style>
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -114,11 +117,11 @@ const ogType = pageType === "article" ? "article" : "website";
     <meta name="twitter:image" content={`${SITE.url}${ogImage}`} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#FF4B1F" />
+    <meta name="theme-color" content={SITE.themeColor} />
 
-    {allSchemas.map(s => (
-      <script type="application/ld+json" set:html={serializeJsonLd(s)} />
-    ))}
+    <script type="application/ld+json" set:html={serializeJsonLd({
+      "@context": "https://schema.org", "@graph": graph
+    })} />
   </head>
   <body>
     <slot />

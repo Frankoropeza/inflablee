@@ -1,0 +1,40 @@
+.prosa {
+  min-width: 0;
+  color: var(--color-text);
+  font-size: var(--text-fluid-16-18);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.prosa--medida { max-width: 76ch; margin-inline: auto; }
+.prosa > * + * { margin-top: var(--spacing-md); }
+.prosa :is(h2, h3, h4) {
+  color: var(--color-secondary);
+  line-height: 1.2;
+  text-wrap: balance;
+  scroll-margin-top: 7rem;
+}
+.prosa > :is(h2, h3, h4):not(:first-child) { margin-top: var(--spacing-xl); }
+.prosa h2 { font-size: var(--text-fluid-24-32); }
+.prosa h3 { font-size: var(--text-fluid-20-26); }
+.prosa :is(ul, ol) { padding-inline-start: 1.4em; }
+.prosa ul { list-style: disc; }
+.prosa ol { list-style: decimal; }
+.prosa li + li { margin-top: 0.4rem; }
+.prosa a { color: var(--color-primary-text); text-decoration: underline; text-underline-offset: 0.15em; }
+.prosa img { height: auto; max-width: 100%; border-radius: var(--border-radius-lg); }
+.prosa table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.94em;
+  font-variant-numeric: tabular-nums;
+}
+.prosa :is(th, td) {
+  min-width: 7rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+.prosa th { background: var(--color-accent); }

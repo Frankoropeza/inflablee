@@ -1,10 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import InflableCard from "@/components/InflableCard.astro";
-import { SITE } from "@/data/site";
 
 const inflables = (await getCollection("inflables")).filter((inflable) => inflable.data.disponible).sort((a, b) => a.data.order - b.data.order);
-const waCatalogo = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, me gustaría ver el catálogo completo de inflables.")}`;
 ---
 
     <section class="seccion seccion--alt" id="catalogo">
@@ -15,17 +13,17 @@ const waCatalogo = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Ho
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               Catálogo completo
             </span>
-            <h2 class="section-title">Elige tu inflable perfecto</h2>
-            <p class="section-subtitle">Explora el catálogo y encuentra una opción para tu tipo de evento.</p>
+            <h2 class="section-title">Inflables en renta por precio, medidas y edad</h2>
+            <p class="section-subtitle">Compara las edades recomendadas y el espacio que necesita cada modelo.</p>
           </div>
           <div class="section-header-split__right">
             <p class="section__seo-text">Cada ficha incluye precio publicado, medidas, edades, altura libre, interiores y tiempo de instalación para comparar opciones antes de cotizar. Consulta <a href="/blog/que-inflable-cabe-en-tu-casa/">qué inflable cabe en tu casa</a> para medir tu espacio.</p>
-            <p class="section__seo-text">¿Tienes una fecha en mente? Escríbenos por WhatsApp para confirmar disponibilidad y resolver dudas sobre tu espacio.</p>
+            <p class="section__seo-text">Si vas a instalar el inflable bajo techo, compara la altura libre con la distancia del piso a la lámpara o viga más baja. Confirma la disponibilidad para tu fecha por WhatsApp.</p>
           </div>
         </div>
 
         {inflables.length > 0 ? (
-          <div class="inflables-grid">
+          <div class="reticula">
             {inflables.map(i => (
               <InflableCard
                 title={i.data.title}
@@ -48,14 +46,12 @@ const waCatalogo = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Ho
           </div>
         ) : (
           <p style="text-align:center;color:var(--color-text-light);padding:3rem 0;">
-            Catálogo cargando... Contáctanos por WhatsApp para ver disponibilidad.
+            No hay modelos publicados en este momento. Contáctanos por WhatsApp para consultar disponibilidad.
           </p>
         )}
 
         <div style="text-align:center;margin-top:var(--spacing-2xl);">
-          <a href={waCatalogo} class="btn btn--outline" target="_blank" rel="noopener">
-            Ver todos los inflables por WhatsApp →
-          </a>
+          <a href="/inflables/" class="btn btn--outline">Catálogo de inflables por categoría →</a>
         </div>
 
       </div>

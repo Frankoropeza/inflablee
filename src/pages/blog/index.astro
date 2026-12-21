@@ -13,22 +13,22 @@ const lastPage = Math.ceil(allPosts.length / 9);
 ---
 
 <PageLayout
-  title="Blog — Consejos para Fiestas e Inflables | INFLABLEE"
-  description="Artículos, consejos y guías sobre fiestas infantiles, renta de inflables y organización de eventos."
+  title="Fiestas infantiles | Blog de inflables | INFLABLEE"
+  description="Planea fiestas infantiles con el blog de inflables de INFLABLEE. Compara medidas por edad, requisitos de instalación y costos de renta en CDMX."
   breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Blog" }]}
   pagination={{ next: lastPage > 1 ? "/blog/2/" : undefined }}
 >
   <main id="contenido-principal">
     <PageHero
       eyebrow="Blog INFLABLEE"
-      title="Consejos para fiestas y eventos"
+      title="Consejos para fiestas infantiles con inflables"
       desc="Guías, tips y todo lo que necesitas saber para organizar el mejor evento con inflables."
     />
 
     <section style="padding:var(--spacing-4xl) 0;">
       <div class="container">
         {posts.length > 0 ? (
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--spacing-xl);">
+          <div class="reticula">
             {posts.map(post => (
               <BlogCard
                 title={post.data.title}

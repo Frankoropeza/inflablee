@@ -33,7 +33,7 @@ const paquetes = await getPackageCards("escolares");
           title="Todo lo que necesitas para tu evento escolar"
           subtitle="Nos encargamos de toda la logística para que tú solo te preocupes por disfrutar."
         />
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;margin-top:var(--spacing-xl);">
+        <div class="reticula" style="margin-top:var(--spacing-xl);">
           {[
             { icon: "📋", title: "Evento personalizado", desc: "Para cinco o más inflables simultáneos, cotizamos la logística de acuerdo con tu evento." },
             { icon: "🔌", title: "Requisitos del lugar", desc: "Se requiere corriente de 110 V a menos de 20 m y superficie plana, despejada y sin objetos punzantes." },
@@ -56,7 +56,7 @@ const paquetes = await getPackageCards("escolares");
           title="Paquetes para eventos escolares"
           subtitle="Precios especiales para instituciones educativas. Sin compromiso al cotizar."
         />
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--spacing-xl);margin-top:var(--spacing-xl);">
+        <div class="reticula" style="margin-top:var(--spacing-xl);">
           {paquetes.map(p => (
             <PricingCard
               title={p.title}

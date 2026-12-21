@@ -1,0 +1,16 @@
+---
+import type { RenderResult } from "astro:content";
+import type { MDXContent } from "astro";
+import ImagenProsa from "./ImagenProsa.astro";
+
+interface Props {
+  contenido: RenderResult["Content"] | MDXContent;
+  medida?: boolean;
+}
+
+const { contenido: Contenido, medida = false } = Astro.props;
+---
+
+<div class:list={["prosa", { "prosa--medida": medida }]}>
+  <Contenido components={{ img: ImagenProsa }} />
+</div>

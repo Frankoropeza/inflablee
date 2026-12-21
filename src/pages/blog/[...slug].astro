@@ -1,4 +1,7 @@
 ---
+import ArticleSidebar from "@/components/ArticleSidebar.astro";
+import PageHero from "@/components/PageHero.astro";
+import Prosa from "@/components/Prosa.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 import "@/styles/blog.css";
 import { getCollection, render, type CollectionEntry } from "astro:content";
@@ -17,7 +20,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 // Mismo criterio que BlogCard: el pubDate no trae hora, se formatea en UTC para
 // que la fecha publicada no dependa de la zona horaria de la maquina que compila.
@@ -27,6 +30,11 @@ const formattedDate = post.data.pubDate.toLocaleDateString("es-MX", {
   year: "numeric",
   timeZone: "UTC",
 });
+
+const descRight = [
+  post.data.description,
+  `Publicado el ${formattedDate} por ${post.data.author}.`,
+];
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -44,7 +52,6 @@ const articleSchema = {
 <PageLayout
   title={`${post.data.seoTitle ?? post.data.title} | INFLABLEE`}
   description={post.data.description}
-  ogImage={post.data.image?.src}
   pageType="article"
   schema={articleSchema}
   breadcrumbs={[
@@ -54,18 +61,16 @@ const articleSchema = {
   ]}
 >
   <main id="contenido-principal">
-    <article class="blog-post">
-      <header class="blog-post__header">
-        {post.data.category && (
-          <span class="blog-post__category">{post.data.category}</span>
-        )}
-        <h1 class="blog-post__title">{post.data.title}</h1>
-        <p class="blog-post__meta">
-          Por {post.data.author} · {formattedDate}
-        </p>
-      </header>
-      <div class="blog-post__content">
-        <Content />
+    <article>
+      <PageHero
+        eyebrow={post.data.category ?? "Blog de inflables"}
+        title={post.data.title}
+        desc={post.data.tags.join(" · ")}
+        desc2={descRight.join("||")}
+      />
+      <div class="container blog-post">
+        <Prosa contenido={Content} />
+        <ArticleSidebar headings={headings} />
       </div>
     </article>
   </main>

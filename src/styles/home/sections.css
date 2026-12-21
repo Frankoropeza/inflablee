@@ -1,6 +1,5 @@
-/* ─── Smooth scroll ─── */
 @scope (.home-sections) {
-html { scroll-behavior: smooth; }
+
 
 /* ─── Animaciones globales ─── */
 @keyframes fadeInUp {
@@ -22,12 +21,12 @@ html { scroll-behavior: smooth; }
   overflow: hidden;
   background: #7C3AED;
   padding: 5rem 0 4rem;
-  min-height: 90vh;
+
   display: flex;
   align-items: center;
 }
 @media (min-width: 968px) {
-  .hero { min-height: 85vh; padding: 6rem 0 5rem; }
+  .hero { padding: 6rem 0 5rem; }
 }
 
 
@@ -40,7 +39,7 @@ html { scroll-behavior: smooth; }
   align-items: center;
 }
 @media (min-width: 968px) {
-  .hero__container { grid-template-columns: 1.1fr 1fr; }
+  .hero__container { grid-template-columns: 1fr 1fr; }
 }
 
 /* Badge */
@@ -69,22 +68,17 @@ html { scroll-behavior: smooth; }
 
 /* Title */
 .hero__title {
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-size: var(--text-fluid-36-56);
   font-weight: 900;
   color: #fff;
   line-height: 1.1;
   margin: 0 0 1.25rem;
   letter-spacing: -0.02em;
 }
-.hero__title-highlight {
-  background: linear-gradient(135deg, #FF4B1F 0%, #FFD700 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+.hero__title-highlight { color: var(--color-accent-gold); }
 
 .hero__desc {
-  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-size: var(--text-fluid-16-18);
   color: rgba(255,255,255,0.95);
   line-height: 1.7;
   margin: 0 0 2rem;
@@ -96,26 +90,26 @@ html { scroll-behavior: smooth; }
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 0;
 }
-.hero__btn-wa {
+.hero__btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   padding: 1rem 1.75rem;
-  background: var(--color-wa);
-  color: var(--color-wa-text);
+  background: var(--color-accent-gold);
+  color: var(--color-secondary);
   border-radius: 12px;
   font-size: 1.05rem;
   font-weight: 800;
   text-decoration: none;
   transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  box-shadow: 0 4px 20px rgba(26,26,46,0.16);
 }
-.hero__btn-wa:hover {
-  background: #1da851;
+.hero__btn-primary:hover {
+  background: var(--color-white);
   transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+  box-shadow: 0 8px 28px rgba(26,26,46,0.2);
 }
 .hero__btn-outline {
   display: inline-flex;
@@ -138,17 +132,11 @@ html { scroll-behavior: smooth; }
 }
 
 
-/* Imagen derecha */
-.hero__right {
-  display: none;
-}
-@media (min-width: 968px) {
-  .hero__right { display: flex; align-items: center; }
-}
+.hero__right { padding: var(--space-fluid-16-32); background: rgb(255 255 255 / 7%); border: 1px solid rgb(255 255 255 / 15%); border-radius: var(--border-radius-lg); }
 .hero__seo {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--spacing-xl);
 }
 .hero__seo-block {
   background: none;
@@ -157,72 +145,21 @@ html { scroll-behavior: smooth; }
   padding: 0;
 }
 .hero__seo-title {
-  font-size: var(--text-base);
+  font-size: var(--font-size-base);
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 var(--space-sm) 0;
+  margin: 0 0 var(--spacing-sm) 0;
   line-height: 1.4;
 }
 .hero__seo-text {
-  font-size: var(--text-sm);
-  color: rgba(255,255,255,0.82);
+  font-size: var(--font-size-sm);
+  color: #fff;
   line-height: 1.75;
   margin: 0;
 }
 .hero__seo-text strong {
   color: #ffffff;
   font-weight: 600;
-}
-/* legacy — kept for compatibility */
-.hero__img-badge {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1rem;
-  border-radius: 10px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  backdrop-filter: blur(12px);
-}
-.hero__img-badge--price {
-  bottom: 1.5rem;
-  left: -1.5rem;
-  background: rgba(255,75,31,0.9);
-  color: #fff;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-}
-.hero__img-badge--price span { font-size: 0.65rem; font-weight: 500; opacity: 0.85; }
-.hero__img-badge--price strong { font-size: 1.2rem; font-weight: 900; line-height: 1; }
-.hero__img-badge--avail {
-  top: 1.5rem;
-  right: -1rem;
-  background: rgba(255,255,255,0.95);
-  color: #1A1A2E;
-}
-.hero__img-badge--avail svg { color: #22C55E; }
-
-/* ─────────────────── SECCIONES GENÉRICAS ─────────────────── */
-.seccion {
-  padding: 5rem 0;
-}
-.seccion--alt {
-  background: var(--color-accent, #FFF8F5);
-}
-.seccion--dark {
-  background: var(--color-secondary, #1A1A2E);
-}
-@media (min-width: 968px) {
-  .seccion { padding: 6rem 0; }
-}
-
-.section-header-premium {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto var(--spacing-2xl, 3rem);
-  animation: fadeInUp 0.5s ease both;
 }
 .section-badge {
   display: inline-flex;
@@ -243,14 +180,14 @@ html { scroll-behavior: smooth; }
   color: #FF7B57;
 }
 .section-title {
-  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-size: var(--text-fluid-28-48);
   font-weight: 900;
   color: var(--color-secondary, #1A1A2E);
   line-height: 1.1;
   margin: 0 0 0.875rem;
   letter-spacing: -0.02em;
 }
-.section-title--white { color: #fff; }
+.section-title + .reticula { margin-top: var(--spacing-xl); }
 .section-subtitle {
   font-size: 1.05rem;
   color: var(--color-text-light, #718096);
@@ -294,43 +231,7 @@ html { scroll-behavior: smooth; }
   color: rgba(255,255,255,0.9);
 }
 
-/* ─────────────────── CATÁLOGO ─────────────────── */
-.inflables-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-@media (min-width: 640px) {
-  .inflables-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 1100px) {
-  .inflables-grid { grid-template-columns: repeat(4, 1fr); }
-}
-
-/* ─────────────────── CÓMO FUNCIONA ─────────────────── */
-.pasos {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  max-width: 900px;
-  margin: 0 auto;
-}
-@media (min-width: 768px) {
-  .pasos { grid-template-columns: repeat(3, 1fr); }
-  .pasos__conector {
-    display: block;
-    position: absolute;
-    top: 68px;
-    left: calc(33.33% + 1rem);
-    right: calc(33.33% + 1rem);
-    height: 2px;
-    border-top: 2px dashed rgba(255,75,31,0.3);
-    z-index: 0;
-  }
-}
-.pasos__conector { display: none; }
-
+/* ─────────────────── RESERVACIÓN ─────────────────── */
 .paso {
   position: relative;
   background: var(--color-white, #fff);
@@ -345,33 +246,6 @@ html { scroll-behavior: smooth; }
   transform: translateY(-6px);
   box-shadow: 0 12px 40px rgba(255,75,31,0.12);
   border-color: var(--color-primary, #FF4B1F);
-}
-.paso__num {
-  /* Marca de agua decorativa: el ordinal se dibuja con ::before para que no sea
-     texto del DOM. Como texto a 8 % de opacidad nunca llegaria a AA y solo le
-     daba ruido a los lectores de pantalla. */
-  font-size: 5rem;
-  font-weight: 900;
-  color: var(--color-primary-on-soft, #9E3115);
-  opacity: 0.08;
-  line-height: 1;
-  position: absolute;
-  top: 0.5rem;
-  right: 1rem;
-  letter-spacing: -0.04em;
-  pointer-events: none;
-  user-select: none;
-}
-.paso__num::before { content: attr(data-num); }
-.paso__icon-wrap {
-  width: 64px; height: 64px;
-  background: rgba(255,75,31,0.08);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1.25rem;
-  color: var(--color-primary-on-soft, #9E3115);
 }
 .paso__title {
   font-size: 1.1rem;
@@ -395,18 +269,6 @@ html { scroll-behavior: smooth; }
 .paso__link:hover { opacity: 0.75; }
 
 /* ─────────────────── POR QUÉ ─────────────────── */
-.razones-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-@media (min-width: 640px) {
-  .razones-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 968px) {
-  .razones-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
 .razon {
   display: flex;
   gap: 1rem;
@@ -428,6 +290,7 @@ html { scroll-behavior: smooth; }
   justify-content: center;
   flex-shrink: 0;
 }
+.razon__content a, .section-subtitle a, .section__seo-text a { color: var(--color-primary-text); text-decoration: underline; text-underline-offset: .18em; }
 .razon__content h3 {
   font-size: 1rem;
   font-weight: 800;
@@ -460,7 +323,7 @@ html { scroll-behavior: smooth; }
   font-weight: 600;
   color: var(--color-secondary, #1A1A2E);
   transition: border-color 0.15s, color 0.15s, background 0.15s;
-  cursor: default;
+  cursor: pointer;
 }
 .zona-chip:hover {
   border-color: var(--color-primary, #FF4B1F);

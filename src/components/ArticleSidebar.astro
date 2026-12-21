@@ -1,0 +1,19 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props { headings: MarkdownHeading[] }
+const secciones = Astro.props.headings.filter(({ depth }) => depth === 2);
+---
+
+<aside class="blog-post__sidebar">
+  {secciones.length > 0 && (
+    <nav aria-label="Secciones del artículo">
+      <strong>En esta guía</strong>
+      <ul>
+        {secciones.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+      </ul>
+    </nav>
+  )}
+  <a href="/precios/">Precios de renta de inflables</a>
+  <a href="/zonas/">Zonas de entrega de inflables</a>
+</aside>

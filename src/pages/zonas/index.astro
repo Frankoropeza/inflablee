@@ -6,7 +6,7 @@ import { ZONAS_GEO } from "@/data/zonas";
 import ZonaCard from "@/components/ZonaCard.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
-import { SITE } from "@/data/site";
+import { SITE, waUrl } from "@/config/site";
 
 const zonasCDMX = [
   { nombre: "Iztapalapa", colonias: ["Jardín Balbuena", "Cuatro Árboles", "Santa Cruz Meyehualco", "Pueblo de Los Reyes"] },
@@ -32,22 +32,18 @@ const zonasEdomex = [
 ---
 
 <PageLayout
-  title="Cobertura de Renta de Inflables en CDMX y Edomex | INFLABLEE"
-  description="INFLABLEE entrega inflables en CDMX y Estado de México. Consulta tu alcaldía o municipio y el costo de envío por zona."
+  title="Envío de inflables | CDMX y Edomex | INFLABLEE"
+  description="Consulta el envío de inflables de INFLABLEE en CDMX y Edomex. Revisa qué colonias tienen entrega sin costo y cotiza la instalación a domicilio."
   breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Zonas de Cobertura" }]}
 >
   <main id="contenido-principal">
     <PageHero
       eyebrow="Zonas de cobertura"
-      title="Llevamos inflables a\n<span>toda la zona metropolitana</span>"
+      title="Entrega de inflables en\n<span>CDMX y Estado de México</span>"
       desc="Entregamos en CDMX y Estado de México. Consulta tu zona y cotiza sin compromiso."
       ctas={[
-        { href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero verificar si tienen cobertura en mi zona.")}`, label: "Verificar mi zona", variant: "primary" },
+        { href: waUrl("Hola INFLABLEE, quiero verificar si tienen cobertura en mi zona."), label: "Verificar mi zona", variant: "primary" },
         { href: "#cdmx", label: "Zonas de cobertura", variant: "outline" },
-      ]}
-      stats={[
-        { value: "16", label: "Alcaldías CDMX" },
-        { value: "30+", label: "Municipios Edomex" },
       ]}
     />
 
@@ -55,11 +51,11 @@ const zonasEdomex = [
     <section class="zonas-section" id="cdmx">
       <div class="container">
         <SectionHeader
-          title="🏙️ Ciudad de México"
+          title="Entrega a domicilio en alcaldías de la Ciudad de México"
           subtitle="Consulta la cobertura disponible en las alcaldías de la Ciudad de México."
           link={{ text: "Detalle CDMX →", href: "/zonas/cdmx/" }}
         />
-        <div class="zonas-grid">
+        <div class="reticula">
           {zonasCDMX.map(z => (
             <ZonaCard
               nombre={z.nombre}
@@ -76,11 +72,11 @@ const zonasEdomex = [
     <section class="zonas-section zonas-section--alt" id="edomex">
       <div class="container">
         <SectionHeader
-          title="🏘️ Estado de México"
+          title="Renta de inflables en municipios del Estado de México"
           subtitle="Consulta la cobertura disponible en la zona metropolitana del Valle de México."
           link={{ text: "Detalle Edomex →", href: "/zonas/estado-de-mexico/" }}
         />
-        <div class="zonas-grid">
+        <div class="reticula">
           {zonasEdomex.map(z => (
             <ZonaCard
               nombre={z.nombre}
@@ -98,9 +94,9 @@ const zonasEdomex = [
       <div class="container">
         <SectionHeader
           title="Rutas de entrega"
-          subtitle="Agrupamos la Zona Metropolitana en cuatro rutas. Entra a la tuya para ver qué alcaldías y municipios cubre."
+          subtitle="Selecciona tu zona para revisar qué alcaldías y municipios cubre cada ruta."
         />
-        <div class="zonas-rutas">
+        <div class="reticula">
           {ZONAS_GEO.map(z => (
             <a href={`/zonas/${z.slug}/`} class="zonas-ruta">
               <span class="zonas-ruta__nombre">{z.nombre}</span>
@@ -117,14 +113,14 @@ const zonasEdomex = [
     <!-- Nota -->
     <section style="padding:var(--spacing-2xl) 0;border-top:1px solid var(--color-border);">
       <div class="container" style="max-width:720px;text-align:center;">
-        <h2 style="font-size:var(--font-size-xl);font-weight:800;color:var(--color-secondary);margin-bottom:var(--spacing-md);">*Política de entrega</h2>
+        <h2 style="font-size:var(--font-size-xl);font-weight:800;color:var(--color-secondary);margin-bottom:var(--spacing-md);">Costo de envío de inflables por zona</h2>
         <p style="color:var(--color-text-light);line-height:1.8;margin-bottom:1rem;">
           {SITE.comercial.envio.sinCosto} {SITE.comercial.envio.cdmx} {SITE.comercial.envio.edomex}
         </p>
         <p style="color:var(--color-text-light);line-height:1.8;">
           ¿Tu zona no aparece en la lista? Escríbenos para confirmar cobertura y costo de envío.
         </p>
-        <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero verificar si tienen cobertura en mi zona.")}`}
+        <a href={waUrl("Hola INFLABLEE, quiero verificar si tienen cobertura en mi zona.")}
           class="btn btn--primary" style="margin-top:var(--spacing-lg);display:inline-flex;" target="_blank" rel="noopener">
           Consultar mi zona por WhatsApp
         </a>
@@ -137,12 +133,6 @@ const zonasEdomex = [
 </PageLayout>
 
 <style>
-  .zonas-rutas {
-    display: grid;
-    gap: var(--spacing-md);
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    margin-top: var(--spacing-xl);
-  }
   .zonas-ruta {
     display: flex;
     flex-direction: column;
@@ -151,7 +141,7 @@ const zonasEdomex = [
     background: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius-lg);
-    transition: all var(--transition-fast);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
   }
   .zonas-ruta:hover { border-color: var(--color-primary); transform: translateY(-2px); }
   .zonas-ruta__nombre { font-weight: 800; color: var(--color-secondary); }

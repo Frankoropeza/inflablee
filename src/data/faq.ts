@@ -2,13 +2,15 @@ import { SITE } from "@/data/site";
 
 export interface Faq { id: string; question: string; answer: string; }
 
+const stripTags = (value: string) => value.replace(/<[^>]*>/g, "").trim();
+
 export const faqSchema = (faqs: Faq[]) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": faqs.map((faq) => ({
     "@type": "Question",
     "name": faq.question,
-    "acceptedAnswer": { "@type": "Answer", "text": faq.answer.trim() },
+    "acceptedAnswer": { "@type": "Answer", "text": stripTags(faq.answer) },
   })),
 });
 

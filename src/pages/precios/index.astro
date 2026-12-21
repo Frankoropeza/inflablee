@@ -8,7 +8,6 @@ import { getCollection } from "astro:content";
 import { getPackageCards } from "@/lib/packages";
 import { SITE } from "@/data/site";
 import { categoriaLabel } from "@/data/categorias";
-import { faqSchema, FAQS_GENERALES } from "@/data/faq";
 import "@/styles/precios.css";
 
 const inflables = (await getCollection("inflables")).sort(
@@ -52,7 +51,7 @@ const listaSchema = {
 <PageLayout
   title={`Precios de Inflables en CDMX — Desde ${mxn(precioMin)} | INFLABLEE`}
   description={`Lista de precios de renta de inflables en CDMX y Edomex: de ${mxn(precioMin)} a ${mxn(precioMax)} por modelo, con medidas, edades y altura libre.`}
-  schema={[listaSchema, faqSchema(FAQS_GENERALES)]}
+  schema={listaSchema}
   breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Precios" }]}
 >
   <main id="contenido-principal">
@@ -134,7 +133,7 @@ const listaSchema = {
           title="Paquetes"
           subtitle="Combinaciones armadas para los eventos que más nos piden."
         />
-        <div class="precios-paquetes">
+        <div class="reticula precios-paquetes">
           {paquetes.map(p => (
             <article class="precios-paquete">
               <h3 class="precios-paquete__title">{p.title}</h3>

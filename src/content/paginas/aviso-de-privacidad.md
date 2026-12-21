@@ -7,11 +7,11 @@ description: "Datos personales, finalidades y derechos ARCO de INFLABLEE."
 
 ## Responsable del tratamiento
 
-INFLABLEE (Inflablee), con operación en CDMX y Estado de México, es responsable del tratamiento de los datos personales que nos proporcionas. Para cualquier asunto relacionado con este aviso puedes escribir a [contacto@inflablee.com](mailto:contacto@inflablee.com) o llamar al [55 3904 8634](tel:+525539048634).
+INFLABLEE (Inflablee), con operación en CDMX y Estado de México, es responsable del tratamiento de los datos personales que nos proporcionas. Para cualquier asunto relacionado con este aviso puedes llamar al [55 3904 8634](tel:+525539048634).
 
 ## Datos que recabamos
 
-Recabamos únicamente los datos que tú nos das al pedir una cotización, ya sea por el formulario del sitio, por WhatsApp, por teléfono o por correo:
+Recabamos únicamente los datos que tú nos das al pedir una cotización, ya sea por el formulario del sitio, por WhatsApp o por teléfono:
 
 - Nombre.
 - Teléfono o número de WhatsApp.
@@ -47,7 +47,7 @@ Conservamos los datos de tu cotización mientras exista la posibilidad de concre
 
 Tienes derecho a acceder a tus datos personales, rectificarlos cuando sean inexactos, cancelarlos cuando consideres que no se requieren para alguna de las finalidades señaladas, así como a oponerte a su tratamiento. También puedes revocar el consentimiento que nos hayas otorgado.
 
-Para ejercer cualquiera de estos derechos envía tu solicitud a [contacto@inflablee.com](mailto:contacto@inflablee.com), indicando tu nombre, un medio para responderte y la descripción clara de lo que solicitas. Responderemos en un plazo máximo de 20 días hábiles.
+Para saber cómo presentar tu solicitud, llama al [55 3904 8634](tel:+525539048634). Incluye en tu solicitud tu nombre, un medio para responderte y la descripción clara de lo que solicitas. Responderemos en un plazo máximo de 20 días hábiles.
 
 ## Cambios a este aviso
 

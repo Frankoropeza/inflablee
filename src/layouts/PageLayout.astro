@@ -1,10 +1,12 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Topbar from "@/components/Topbar.astro";
+import TopBar from "@/components/TopBar.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import WaBubble from "@/components/WaBubble.astro";
-import { SITE } from "@/data/site";
+import WhatsAppFloat from "@/components/WhatsAppFloat.astro";
+import FAQWithContact from "@/components/FAQWithContact.astro";
+import { completarFaq } from "@/lib/faq";
+import { faqSchema } from "@/data/faq";
 import { buildPageMetadata, buildPageSchemas } from "@/lib/seo";
 
 export interface Props {
@@ -32,6 +34,8 @@ const {
 } = Astro.props;
 const metadata = buildPageMetadata({ title, description, canonical, pathname: Astro.url.pathname });
 const schemas = buildPageSchemas({ breadcrumbs, schema });
+const preguntas = completarFaq(Astro.url.pathname);
+schemas.push(faqSchema(preguntas));
 ---
 
 <BaseLayout
@@ -44,11 +48,25 @@ const schemas = buildPageSchemas({ breadcrumbs, schema });
   noindex={noindex}
   pagination={pagination}
 >
-  <Topbar phone={SITE.tel} whatsapp={SITE.whatsapp} />
-  <Header whatsapp={SITE.whatsapp} currentPath={Astro.url.pathname} />
-
+  <TopBar />
+  <Header currentPath={Astro.url.pathname} />
+  {breadcrumbs && (
+    <nav class="container ruta" aria-label="Migas de pan">
+      {breadcrumbs.map(({ href, name }, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true">›</span>}
+          {href ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}
+        </>
+      ))}
+    </nav>
+  )}
   <slot />
-
-  <Footer phone={SITE.tel} whatsapp={SITE.whatsapp} email={SITE.email} />
-  <WaBubble whatsapp={SITE.whatsapp} />
+  <section class="seccion" data-fwc-modulo><FAQWithContact items={preguntas} /></section>
+  <Footer />
+  <WhatsAppFloat />
 </BaseLayout>
+
+<style>
+  .ruta { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 0.75rem; font-size: var(--font-size-sm); }
+  .ruta a { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

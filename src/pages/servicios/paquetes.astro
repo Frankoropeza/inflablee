@@ -5,7 +5,7 @@ import SectionHeader from "@/components/SectionHeader.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
 import MarkdownSeo from "@/components/MarkdownSeo.astro";
-import { SITE } from "@/data/site";
+import { waUrl } from "@/config/site";
 import PricingCard from "@/components/PricingCard.astro";
 import { getPackageCards } from "@/lib/packages";
 
@@ -15,17 +15,17 @@ const paquetesEspeciales = paquetes.filter((paquete) => paquete.variant === "pri
 ---
 
 <PageLayout
-  title="Paquetes de renta de inflables | INFLABLEE"
-  description="Paquetes de renta de inflables para cumpleaños, posadas y eventos corporativos en CDMX y Edomex."
+  title="Paquetes de inflables | CDMX y Edomex | INFLABLEE"
+  description="Compara paquetes de inflables de INFLABLEE en CDMX y Edomex para fiestas infantiles con mesa, sillitas y pintacaritas. Cotiza la entrega a domicilio."
   breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Servicios", href: "/servicios/" }, { name: "Paquetes" }]}
 >
   <main id="contenido-principal">
     <PageHero
       eyebrow="Paquetes y combos"
-      title="Más diversión,\n<span>mejor precio</span>"
+      title="Paquetes de inflables\n<span>para fiestas infantiles</span>"
       desc="Conoce los dos paquetes publicados y la opción para eventos personalizados de cinco o más inflables."
       ctas={[
-        { href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero cotizar un paquete de inflables.")}`, label: "Disponibilidad y fechas", variant: "primary" },
+        { href: waUrl("Hola INFLABLEE, quiero cotizar un paquete de inflables."), label: "Disponibilidad y fechas", variant: "primary" },
         { href: "/inflables/", label: "Catálogo de inflables", variant: "outline" },
       ]}
     />
@@ -37,7 +37,7 @@ const paquetesEspeciales = paquetes.filter((paquete) => paquete.variant === "pri
             title="Paquetes estándar"
             subtitle="Paquetes para distintos tipos de evento."
           />
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--spacing-xl);margin-top:var(--spacing-xl);">
+          <div class="reticula" style="margin-top:var(--spacing-xl);">
             {paquetesEstandar.map((p) => (
               <div style="background:var(--color-white);border-radius:var(--border-radius-lg);padding:var(--spacing-xl);box-shadow:var(--shadow-sm);border:1.5px solid var(--color-border);">
                 <h3 style="font-size:var(--font-size-xl);font-weight:800;color:var(--color-secondary);margin-bottom:var(--spacing-xs);">{p.title}</h3>
@@ -52,7 +52,7 @@ const paquetesEspeciales = paquetes.filter((paquete) => paquete.variant === "pri
                     ))}
                   </ul>
                 )}
-                <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, me interesa el ${p.title}.`)}`}
+                <a href={waUrl(`Hola INFLABLEE, me interesa el ${p.title}.`)}
                   class="btn btn--primary" style="width:100%;text-align:center;" target="_blank" rel="noopener">
                   Cotizar paquete
                 </a>
@@ -66,8 +66,8 @@ const paquetesEspeciales = paquetes.filter((paquete) => paquete.variant === "pri
     {paquetesEspeciales.length > 0 && (
       <section style="background:var(--color-accent);padding:var(--spacing-3xl) 0;">
         <div class="container">
-          <SectionHeader title="Paquetes disponibles" subtitle="Combinaciones reales para distintos tipos de celebración." />
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--spacing-xl);margin-top:var(--spacing-xl);">
+          <SectionHeader title="Precios de paquetes con inflables y pintacaritas" subtitle="Compara el paquete para bebés y el paquete fiesta, o cotiza un evento con cinco o más inflables." />
+          <div class="reticula" style="margin-top:var(--spacing-xl);">
             {paquetesEspeciales.map((p) => (
               <PricingCard
                 title={p.title}
@@ -76,7 +76,7 @@ const paquetesEspeciales = paquetes.filter((paquete) => paquete.variant === "pri
                 includes={p.includes}
                 featured={p.featured}
                 badge={p.badge}
-                ctaHref={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, me interesa el paquete especial: ${p.title}.`)}`}
+                ctaHref={waUrl(`Hola INFLABLEE, me interesa el paquete especial: ${p.title}.`)}
               />
             ))}
           </div>

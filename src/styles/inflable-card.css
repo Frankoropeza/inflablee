@@ -179,7 +179,7 @@
   font-size: var(--font-size-sm);
   font-weight: 700;
   text-decoration: none;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 .inflable-card__btn-detail:hover {

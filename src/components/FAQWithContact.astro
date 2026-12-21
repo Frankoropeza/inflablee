@@ -1,0 +1,32 @@
+---
+import { waUrl } from "@/config/site";
+import { completarFaq } from "@/lib/faq";
+import FaqItem from "./FaqItem.astro";
+
+interface Props { items?: ReturnType<typeof completarFaq> }
+const preguntas = Astro.props.items ?? completarFaq(Astro.url.pathname);
+---
+
+<div class="container consultas">
+  <div>
+    <h2>Preguntas sobre la renta de inflables</h2>
+    {preguntas.map(faq => <FaqItem {...faq} />)}
+  </div>
+  <form action={waUrl()} method="get">
+    <label for="duda">¿Qué necesitas confirmar para tu fiesta?</label>
+    <p>Indica la fecha, la zona y el espacio disponible para el inflable.</p>
+    <textarea id="duda" name="text" rows="5" required maxlength="1000"></textarea>
+    <button class="btn btn--primary" type="submit">Preguntar por WhatsApp</button>
+  </form>
+</div>
+
+<style>
+  .consultas { display: grid; gap: var(--space-fluid-32-64); align-items: start; }
+  @media (min-width: 900px) {
+    .consultas { grid-template-columns: 3fr 2fr; }
+  }
+  form { padding: var(--space-fluid-16-32); background: var(--color-accent); border-radius: var(--border-radius-lg); }
+  label { font: 700 var(--text-fluid-22-30)/1.2 var(--font-display); }
+  p { margin-top: 1rem; }
+  textarea { field-sizing: content; min-height: 7rem; max-height: 18rem; display: block; width: 100%; margin: 1rem 0; padding: 0.75rem; resize: vertical; border: 1px solid var(--color-text-light); border-radius: var(--border-radius); font: inherit; }
+</style>

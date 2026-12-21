@@ -1,4 +1,5 @@
 ---
+import Prosa from "@/components/Prosa.astro";
 import { getCollection, render } from "astro:content";
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHero from "@/components/PageHero.astro";
@@ -11,7 +12,7 @@ const { Content } = await render(pagina);
 <PageLayout title={pagina.data.title} description={pagina.data.description} breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Nosotros" }]}>
   <main id="contenido-principal">
     <PageHero eyebrow="Sobre nosotros" title="Diversión segura para cada evento" desc="En INFLABLEE nos dedicamos a llevar alegría y entretenimiento a fiestas infantiles, eventos corporativos y celebraciones de todo tipo en México." />
-    <section style="padding:var(--spacing-4xl) 0;"><div class="container legal" style="max-width:800px;"><Content /></div></section>
+    <section style="padding:var(--spacing-4xl) 0;"><div class="container"><Prosa contenido={Content} medida /></div></section>
     <LeadCapture />
   </main>
 </PageLayout>

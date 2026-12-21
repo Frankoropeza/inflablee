@@ -1,0 +1,26 @@
+---
+import { SITE } from "@/data/site";
+const PROCESO = [
+  { title: "Cotización", desc: "Comparte la fecha, la colonia, las edades y las medidas del espacio.", href: "/contacto/", link: "Contacto para cotizar" },
+  { title: "Reservación", desc: SITE.comercial.anticipo, href: "/precios/", link: "Precios de renta" },
+  { title: "Instalación", desc: SITE.comercial.incluye[0], href: "/blog/que-inflable-cabe-en-tu-casa/", link: "Medidas del espacio" },
+  { title: "Uso y recolección", desc: SITE.comercial.requisitos[2] + " " + SITE.comercial.incluye[3], href: "/preguntas-frecuentes/", link: "Preguntas sobre la renta" },
+];
+---
+<section class="seccion seccion--alt">
+  <div class="container">
+    <h2 class="section-title">Cómo reservar un inflable para tu fiesta</h2>
+    <ol class="reticula" role="list">
+      {PROCESO.map(({ title, desc, href, link }) => (
+        <li class="paso">
+          <h3 class="paso__title">{title}</h3>
+          <p class="paso__desc">{desc}</p>
+          <a class="paso__link" href={href}>{link} →</a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  ol { list-style: none; padding: 0; }
+</style>

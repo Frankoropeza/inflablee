@@ -2,46 +2,56 @@
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
-import { SITE } from "@/data/site";
+import { SITE, telUrl, waUrl } from "@/config/site";
 ---
 
 <PageLayout
-  title="Contacto — INFLABLEE | Cotiza tu Evento"
-  description="Contáctanos para cotizar la renta de inflables para tu fiesta o evento. Respuesta inmediata por WhatsApp, teléfono o correo."
+  title="Contacto | Renta de inflables en CDMX | INFLABLEE"
+  description="Contacto de INFLABLEE para cotizar la renta de inflables en CDMX y Estado de México por teléfono o WhatsApp."
   breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Contacto" }]}
 >
   <main id="contenido-principal">
     <PageHero
       eyebrow="Contáctanos"
-      title="Estamos listos para hacer tu evento increíble"
-      desc="Cotiza sin compromiso. Respondemos de inmediato por WhatsApp o en menos de 2 horas por correo electrónico."
+      title="Contacto para cotizar la renta de inflables"
+      desc="Dinos la fecha de tu evento, la colonia y el espacio disponible para instalar el inflable."
       ctas={[
-        { href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hola INFLABLEE, quiero cotizar inflables para mi evento.")}`, label: "WhatsApp directo", variant: "primary" },
+        { href: waUrl("Hola INFLABLEE, quiero cotizar inflables para mi evento."), label: "WhatsApp directo", variant: "primary" },
       ]}
     />
 
-    <section style="padding:var(--spacing-4xl) 0;">
-      <div class="container" style="max-width:900px;">
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--spacing-xl);">
-          <div style="background:var(--color-accent);padding:var(--spacing-xl);border-radius:var(--border-radius-lg);text-align:center;">
-            <h3 style="font-size:var(--font-size-lg);margin-bottom:var(--spacing-sm);">WhatsApp</h3>
-            <p style="color:var(--color-text-light);font-size:var(--font-size-sm);margin-bottom:var(--spacing-md);">Respuesta inmediata</p>
-            <a href={`https://wa.me/${SITE.whatsapp}`} class="btn btn--primary btn--sm" target="_blank" rel="noopener">Escribir ahora</a>
-          </div>
-          <div style="background:var(--color-accent);padding:var(--spacing-xl);border-radius:var(--border-radius-lg);text-align:center;">
-            <h3 style="font-size:var(--font-size-lg);margin-bottom:var(--spacing-sm);">Teléfono</h3>
-            <p style="color:var(--color-text-light);font-size:var(--font-size-sm);margin-bottom:var(--spacing-md);">Llámanos directo</p>
-            <a href={`tel:${SITE.telHref}`} class="btn btn--outline btn--sm">{SITE.tel}</a>
-          </div>
-          <div style="background:var(--color-accent);padding:var(--spacing-xl);border-radius:var(--border-radius-lg);text-align:center;">
-            <h3 style="font-size:var(--font-size-lg);margin-bottom:var(--spacing-sm);">Email</h3>
-            <p style="color:var(--color-text-light);font-size:var(--font-size-sm);margin-bottom:var(--spacing-md);">Respuesta en 2 hrs</p>
-            <a href={`mailto:${SITE.email}`} class="btn btn--outline btn--sm">{SITE.email}</a>
-          </div>
-        </div>
+    <section class="seccion" aria-label="Medios de contacto">
+      <div class="container contacto">
+        <ul class="reticula">
+          <li>
+            <h2>WhatsApp</h2>
+            <p>Comparte los datos de tu evento</p>
+            <a href={waUrl()} class="btn btn--primary" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          </li>
+          <li>
+            <h2>Teléfono</h2>
+            <p>Llámanos para cotizar</p>
+            <a href={telUrl()} class="btn btn--outline">{SITE.tel}</a>
+          </li>
+        </ul>
       </div>
     </section>
 
     <LeadCapture title="O cotiza directamente aquí" />
   </main>
 </PageLayout>
+
+<style>
+  .contacto { max-width: 48rem; container: contenido / inline-size; }
+  .contacto li {
+    background: var(--color-accent);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+  .contacto h2 { font-size: var(--font-size-lg); }
+  .contacto p { color: var(--color-text-light); font-size: var(--font-size-sm); }
+  .contacto a { margin-top: auto; white-space: normal; }
+</style>

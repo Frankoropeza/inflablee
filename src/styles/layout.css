@@ -1,0 +1,38 @@
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+.seccion { padding: var(--space-fluid-48-80) 0; }
+.seccion--alt { background: var(--color-accent, #FFF8F5); }
+
+
+.reticula {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--spacing-lg);
+  grid-template-columns: minmax(0, 1fr);
+}
+.reticula > li { display: flex; flex-direction: column; }
+.reticula > :only-child { grid-column: 1 / -1; }
+/* Una tarjeta sola dentro del <li> estira a la altura de la fila. */
+.reticula > li > :only-child { flex: 1; }
+@media (min-width: 640px)  { .reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .reticula { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .reticula:where(:has(> :nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Filas equilibradas (DIS-18/DIS-33): evita tarjetas huérfanas cuando una
+     sección tiene exactamente 3, 5 o 6 elementos a todo el ancho. :where()
+     conserva especificidad (0,1,0) para que @container contenido gane siempre
+     en columnas con barra lateral. */
+  .reticula:where(:has(> :nth-child(3):last-child), :has(> :nth-child(5):last-child), :has(> :nth-child(6):last-child)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .reticula:where(:has(> :nth-child(5):last-child)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Las columnas laterales declaran un contenedor para medir el ancho útil. */
+@container contenido (width < 34rem) { .reticula { grid-template-columns: minmax(0, 1fr); } }
+@container contenido (min-width: 34rem) { .reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container contenido (min-width: 48rem) { .reticula { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

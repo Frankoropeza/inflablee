@@ -45,7 +45,7 @@ const formattedDate = pubDate.toLocaleDateString("es-MX", {
 <article class={`blog-card ${featured ? "blog-card--featured" : ""}`}>
  <a href={`/blog/${slug}/`} aria-label={title}>
  {image ? (
- <Image src={image} alt={imageAlt || title} class="blog-card__image" loading="lazy" decoding="async" />
+ <Image src={image} format="avif" widths={[320, 480, 720, 960]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt={imageAlt || title} class="blog-card__image" loading="lazy" decoding="async" />
  ) : (
  <div class={`blog-card__placeholder blog-card__placeholder--${categorySlug}`} aria-hidden="true"></div>
  )}
