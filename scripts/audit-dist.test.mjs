@@ -25,6 +25,10 @@ async function createDist(html) {
     .replace('href="https://inflablee.com/"', 'href="https://inflablee.com/contacto/"');
   await writeFile(join(directory, "contacto", "index.html"), contactHtml);
   await writeFile(join(directory, "img", "test.jpg"), "fixture");
+  await writeFile(join(directory, "sitemap-0.xml"), `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url><loc>https://inflablee.com/</loc></url>
+    <url><loc>https://inflablee.com/contacto/</loc></url>
+  </urlset>`);
   await writeFile(join(directory, "build-id.txt"), "0123456789abcdef0123456789abcdef01234567\n2026-11-19T00:00:00.000Z\n");
   return directory;
 }
@@ -54,4 +58,12 @@ test("detecta título largo e imagen sin texto alternativo", async () => {
   assert.notEqual(result.status, 0);
   assert.match(result.stdout, /Título: FALLO/);
   assert.match(result.stdout, /Imágenes: FALLO/);
+});
+
+test("rechaza una página noindex anunciada en el sitemap", async () => {
+  const directory = await createDist(validHtml.replace("</head>", '<meta name="robots" content="noindex, follow"></head>'));
+  const result = audit(directory);
+
+  assert.notEqual(result.status, 0);
+  assert.match(result.stdout, /Sitemap coherente: FALLO.*noindex/);
 });
