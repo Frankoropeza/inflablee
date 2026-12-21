@@ -67,7 +67,7 @@ Los precios publicados son netos. Cuando necesitas factura, se agrega 16 % de IV
 
 La superficie debe estar plana y despejada, sin vidrio ni objetos punzantes. Si es de cemento, indícalo junto con las demás condiciones del espacio al solicitar la cotización.
 
-### ¿Qué incluye la renta?
+### ¿La renta del inflable en Iztapalapa incluye el motor y la extensión?
 
 Incluye entrega a domicilio, instalación, motor inflador, extensión eléctrica, sanitización antes de cada evento y recolección al terminar.
 

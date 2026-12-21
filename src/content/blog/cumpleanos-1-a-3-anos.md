@@ -81,11 +81,11 @@ Castillo Baby está publicado para edades de 1 a 3 años. Mide 2.5 × 2 × 2 m, 
 
 Su ficha lo indica para interiores. Aun así, debes comprobar que el salón tiene las medidas de piso necesarias, 3.2 m de altura libre, una superficie plana y una toma de 110 V a menos de 20 m.
 
-### ¿Qué incluye la renta?
+### ¿Qué incluye la renta del Castillo Baby y cuánto tarda la instalación?
 
 Incluye entrega a domicilio, instalación, motor inflador, extensión eléctrica, sanitización antes de cada evento y recolección al terminar. La instalación publicada de Castillo Baby tarda 15 minutos.
 
-### ¿Cómo se aparta la fecha?
+### ¿Qué anticipo se necesita para reservar el Castillo Baby para un cumpleaños?
 
 Se deja un anticipo del 50 % para apartar y el resto se paga el día del evento. El envío depende de la zona; si requieres factura, se agrega 16 % de IVA a los precios netos.
 

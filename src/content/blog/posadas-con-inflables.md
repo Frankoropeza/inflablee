@@ -65,7 +65,7 @@ No. Cada paquete incluye un modelo con medidas, edades y condiciones propias. Mi
 
 No. La ficha lo indica para exterior. Si el sitio tiene una cubierta, comparte las medidas y condiciones al cotizar en vez de asumir que puede instalarse bajo techo.
 
-### ¿Qué incluye la renta?
+### ¿Quién instala el inflable y lo recoge al terminar la posada?
 
 Incluye entrega a domicilio, instalación, motor inflador, extensión eléctrica, sanitización antes de cada evento y recolección al terminar. El envío depende de la zona.
 
