@@ -37,7 +37,7 @@ Un error relacionado es convertir el precio neto de un modelo en el total de tu 
 
 ## No elijas un modelo antes de verificar edad y medidas
 
-La edad es un filtro, no una sustitución de las medidas. Castillo Baby está publicado para 1 a 3 años y mide 2.5 × 2 × 2 m, con 3.2 m de altura libre. Dragones Rojos está publicado para 3 a 8 años, mide 5 × 3 × 2.80 m y requiere 4.5 m de altura libre. Ninguno de los dos datos basta por sí solo: primero comprueba si el grupo y el sitio corresponden a la ficha completa.
+La edad es un filtro, no una sustitución de las medidas. Castillo Baby está publicado para 1 a 3 años y mide 2.5 × 2 × 2 m, con 3.2 m de altura libre. [Dragones Rojos](/inflables/dragones-rojos/) está publicado para 3 a 8 años, mide 5 × 3 × 2.80 m y requiere 4.5 m de altura libre. Ninguno de los dos datos basta por sí solo: primero comprueba si el grupo y el sitio corresponden a la ficha completa.
 
 Revisa esta lista antes de proponer un modelo:
 

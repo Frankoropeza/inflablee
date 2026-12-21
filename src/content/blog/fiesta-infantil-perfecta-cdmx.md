@@ -23,7 +23,7 @@ El área debe estar plana y despejada. Retira vidrio, objetos punzantes y mobili
 
 ## Define quién usará el inflable
 
-La edad de las niñas y los niños es el siguiente filtro. No conviene elegir solo por el aspecto del modelo. El catálogo indica rangos de edad y esos rangos deben guiar la elección. Por ejemplo, Castillo Baby es para 1 a 3 años, mientras que Dragones Rojos y Jungla son para 3 a 8 años. Para grupos con niñas y niños de edades distintas, comparte las edades al pedir cotización para revisar las opciones publicadas.
+La edad de las niñas y los niños es el siguiente filtro. No conviene elegir solo por el aspecto del modelo. El catálogo indica rangos de edad y esos rangos deben guiar la elección. Por ejemplo, [Castillo Baby](/inflables/mini-castillo/) es para 1 a 3 años, mientras que Dragones Rojos y Jungla son para 3 a 8 años. Para grupos con niñas y niños de edades distintas, comparte las edades al pedir cotización para revisar las opciones publicadas.
 
 La capacidad de cada inflable se confirma al cotizar. Depende del peso y la edad de quienes lo usarán. No hace falta adivinarla ni establecer un número de participantes en la invitación. Lo importante es que una persona adulta supervise durante todo el evento.
 

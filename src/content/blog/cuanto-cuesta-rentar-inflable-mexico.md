@@ -12,7 +12,7 @@ draft: false
 
 ## Precios publicados
 
-El [catálogo de INFLABLEE](/inflables/) va de $1,400 MXN para Castillo Baby a $2,600 MXN para Castillo Blanco. Entre ambos están Dragones Rojos, Jungla, Gusanitos, Castillo de Princesas, Barco Pirata y Extremo. La tabla de precios muestra las medidas, edades, altura libre e interiores de cada modelo.
+El [catálogo de INFLABLEE](/inflables/) va de $1,400 MXN para Castillo Baby a $2,600 MXN para [Castillo Blanco](/inflables/castillo-blanco/). Entre ambos están Dragones Rojos, Jungla, Gusanitos, Castillo de Princesas, Barco Pirata y Extremo. La tabla de precios muestra las medidas, edades, altura libre e interiores de cada modelo.
 
 ## Envío, IVA y reserva
 

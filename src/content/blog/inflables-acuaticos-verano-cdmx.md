@@ -12,7 +12,7 @@ draft: false
 
 ## Confirma el modelo publicado
 
-Revisa el [catálogo de inflables](/inflables/) antes de planear la actividad de tu evento. Cada ficha indica precio, medidas, edades, tiempo de instalación, altura libre e interiores. Si buscas un modelo distinto a los ocho publicados, consulta disponibilidad antes de anunciarlo.
+Revisa el [catálogo de inflables](/inflables/) antes de planear la actividad de tu evento. En las fichas de [inflables con tobogán](/inflables/toboganes-acuaticos/) puedes consultar precio, medidas, edades, tiempo de instalación, altura libre e interiores. Si buscas un modelo distinto a los ocho publicados, consulta disponibilidad antes de anunciarlo.
 
 ## Prepara el lugar
 

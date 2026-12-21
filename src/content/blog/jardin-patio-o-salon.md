@@ -48,7 +48,7 @@ Sigue esta secuencia para cada alternativa:
 5. Ubica la toma de 110 V y confirma que está a menos de 20 m del punto final.
 6. Anota si el espacio es exterior o si necesitas revisar un modelo indicado para interiores.
 
-Después compara el resultado con las fichas. Castillo Baby mide 2.5 × 2 × 2 m, requiere 3.2 m de altura libre y está indicado para interiores, para edades de 1 a 3 años. Gusanitos mide 5 × 3 × 2.80 m, está indicado para interiores y su altura libre se confirma al cotizar. Los demás modelos del catálogo no están indicados para interiores aunque encuentres un lugar cubierto que parezca amplio.
+Después compara el resultado con las fichas. Castillo Baby mide 2.5 × 2 × 2 m, requiere 3.2 m de altura libre y está indicado para interiores, para edades de 1 a 3 años. [Gusanitos](/inflables/gusanitos/) mide 5 × 3 × 2.80 m, está indicado para interiores y su altura libre se confirma al cotizar. Los demás modelos del catálogo no están indicados para interiores aunque encuentres un lugar cubierto que parezca amplio.
 
 | Modelo | Medidas | Altura libre | Edades | Interiores | Precio neto |
 | --- | --- | --- | --- | --- | ---: |

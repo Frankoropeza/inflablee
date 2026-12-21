@@ -11,7 +11,7 @@ draft: false
 
 ## Empieza por edad y espacio
 
-El [catálogo de INFLABLEE](/inflables/) indica las edades de cada modelo. Castillo Baby es para 1 a 3 años; Gusanitos para 2 a 8; Dragones Rojos y Jungla para 3 a 8; Castillo de Princesas para 2 a 10; y Barco Pirata, Extremo y Castillo Blanco para 3 a 12 años. Para comparar el grupo de 3 a 8 años, consulta la guía de [inflables para 3 a 8 años](/blog/inflables-3-a-8-anos/).
+El [catálogo de INFLABLEE](/inflables/) indica las edades de cada modelo. [Castillo Baby](/inflables/mini-castillo/) es para 1 a 3 años; Gusanitos para 2 a 8; Dragones Rojos y Jungla para 3 a 8; Castillo de Princesas para 2 a 10; y Barco Pirata, Extremo y Castillo Blanco para 3 a 12 años. Para comparar el grupo de 3 a 8 años, consulta la guía de [inflables para 3 a 8 años](/blog/inflables-3-a-8-anos/).
 
 ## Revisa medidas y altura libre
 

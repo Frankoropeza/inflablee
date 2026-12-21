@@ -20,4 +20,4 @@ Una persona adulta debe supervisar durante todo el evento. La capacidad se confi
 
 ## Elige por edad
 
-Respeta las edades indicadas en la ficha. Si tienes dudas sobre el modelo adecuado o el espacio disponible, comparte esos datos antes de reservar.
+Respeta las edades indicadas en la ficha de cada modelo, incluidos los [castillos inflables](/inflables/castillos-inflables/). Si tienes dudas sobre el modelo adecuado o el espacio disponible, comparte esos datos antes de reservar.
