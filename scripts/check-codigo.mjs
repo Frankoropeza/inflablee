@@ -153,6 +153,5 @@ if (total) {
     if (!TODO && lista.length > 8) console.error(`    … y ${lista.length - 8} más (--todo)`);
   }
   console.error(`  info: ${info}`);
-  process.exit(1);
-}
-console.log(`✓ check-codigo — ${html.length} páginas: una imagen prioritaria como máximo, sin JS inline, disclosures enlazados, dentro de presupuesto${tieneGit ? ', lastmod en todo el sitemap' : ''}. ${info}.`);
+  process.exitCode = 1;
+} else console.log(`✓ check-codigo — ${html.length} páginas: una imagen prioritaria como máximo, sin JS inline, disclosures enlazados, dentro de presupuesto${tieneGit ? ', lastmod en todo el sitemap' : ''}. ${info}.`);
