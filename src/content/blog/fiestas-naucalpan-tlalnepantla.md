@@ -72,7 +72,7 @@ No. La ficha de Jungla no la indica para interiores. Para cualquier área bajo t
 
 Comparte municipio, colonia y fecha. El envío en el Estado de México va de $150 a $600 según la zona y se confirma al cotizar.
 
-### ¿Qué incluye la renta?
+### ¿Qué equipo lleva el instalador y dónde debe estar la toma de corriente en mi evento en Naucalpan o Tlalnepantla?
 
 Incluye entrega a domicilio, instalación, motor inflador, extensión eléctrica, sanitización antes de cada evento y recolección al terminar. La toma de 110 V debe quedar a menos de 20 m del área.
 

@@ -72,11 +72,11 @@ La ficha indica que Gusanitos puede usarse en interiores. Aun así, la altura li
 
 Una superficie plana y despejada, sin vidrio ni objetos punzantes, además de una toma de corriente de 110 V a menos de 20 m. También informa si el acceso incluye puertas, pasillos o escaleras.
 
-### ¿Qué incluye la renta?
+### ¿La renta para mi fiesta en Gustavo A. Madero incluye instalación y supervisión?
 
 Incluye entrega a domicilio, instalación, motor inflador, extensión eléctrica, sanitización antes de cada evento y recolección al terminar. El supervisor del proveedor no se incluye por defecto.
 
-### ¿Cómo se aparta la fecha?
+### ¿Cómo se divide el pago de mi evento en Gustavo A. Madero si necesito factura?
 
 Se deja un anticipo del 50 % para apartar y el resto se paga el día del evento. Si solicitas factura, se agrega 16 % de IVA al precio neto.
 

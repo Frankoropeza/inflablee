@@ -73,7 +73,7 @@ Describe que hay escaleras y dónde están dentro del trayecto. También indica 
 
 Sí, el servicio incluye motor inflador y extensión eléctrica. Aun así, necesitas una toma de 110 V a menos de 20 m del área de instalación.
 
-### ¿Cómo se aparta la fecha?
+### ¿Cuánto pago al reservar el inflable en Coyoacán y cuándo liquido el resto?
 
 Se deja un anticipo del 50 % para apartar. El resto se paga el día del evento. El envío depende de la zona y se confirma al cotizar.
 
