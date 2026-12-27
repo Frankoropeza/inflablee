@@ -30,6 +30,7 @@ const waText = encodeURIComponent(`Hola INFLABLEE, me interesa rentar: ${inflabl
 const catColor = categoriaColorDeep(inflable.data.categoria);
 const catLabel = categoriaLabel(inflable.data.categoria);
 const imagenes = inflable.data.imagenes ?? [];
+const segundo = inflable.data.segundo_modelo;
 const mainImage = imagenes[0] ?? inflable.data.imagen;
 const anchos = [360, 540, 720, 960, 1200];
 const tamanos = "(min-width: 1280px) 600px, (min-width: 968px) 50vw, calc(100vw - 2rem)";
@@ -208,6 +209,39 @@ const schema = {
         )}
       </div>
     </section>
+    {segundo && (
+      <section class="segundo" id="segundo-modelo">
+        <div class="container">
+          <SectionHeader title={segundo.titulo} subtitle={segundo.descripcion} />
+          <ul class="reticula segundo__fotos">
+            {segundo.imagenes.map((foto) => (
+              <li>
+                <Image
+                  src={foto.src}
+                  alt={foto.alt}
+                  format="avif"
+                  widths={[360, 540, 720, 960]}
+                  sizes="(min-width: 1100px) 33vw, (min-width: 640px) 50vw, calc(100vw - 2.5rem)"
+                  loading="lazy"
+                  decoding="async"
+                  class="segundo__foto"
+                />
+              </li>
+            ))}
+          </ul>
+          <p class="segundo__cta">
+            <a
+              href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, me interesa rentar el ${segundo.titulo.toLowerCase()} (torres de colores, sin rampa).`)}`}
+              class="btn btn--success"
+              target="_blank"
+              rel="noopener"
+            >
+              Cotizar {segundo.titulo.toLowerCase()}
+            </a>
+          </p>
+        </div>
+      </section>
+    )}
     {relacionados.length > 0 && (
       <section style="padding:var(--spacing-3xl) 0;background:var(--color-accent);">
         <div class="container">

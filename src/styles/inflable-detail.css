@@ -221,3 +221,9 @@
   border-top: 1px solid var(--color-border);
   max-width: 720px;
 }
+
+/* Segundo modelo de la misma ficha (mini castillo con pelotas) */
+.segundo { padding: var(--spacing-3xl) 0; }
+.segundo__fotos { margin-top: var(--spacing-xl); }
+.segundo__foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--border-radius-lg); }
+.segundo__cta { margin-top: var(--spacing-xl); text-align: center; }
