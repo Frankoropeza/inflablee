@@ -55,7 +55,7 @@ La entrega e instalación tardan de 15 a 30 minutos, según el modelo. INFLABLEE
 
 ## Considera el presupuesto completo
 
-El precio publicado del inflable es neto. Si necesitas factura, se agrega 16 % de IVA. El envío depende de la zona, así que conviene pedirlo junto con la cotización, no después. La [página de precios](/precios/) reúne los modelos, sus precios y la información comercial para comparar antes de reservar.
+El precio publicado del inflable es neto. Si necesitas factura, se agrega 16 % de IVA. El envío depende de la zona, así que conviene pedirlo junto con la cotización, no después. La [tabla de precios de renta de inflables](/precios/) reúne los modelos, sus precios y la información comercial para comparar antes de reservar.
 
 También puedes revisar los [servicios para fiestas infantiles](/servicios/fiestas-infantiles/) si quieres considerar el inflable dentro del plan general del evento. Si requieres cinco o más inflables simultáneos, existe un evento personalizado que se cotiza según las condiciones del evento. Para una fiesta de bebés, el paquete fiesta bebés incluye Castillo Baby, mesa con sillitas y pintacaritas. El paquete fiesta incluye Jungla o Dragones Rojos, mesa con sillitas y pintacaritas.
 

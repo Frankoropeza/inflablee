@@ -22,26 +22,11 @@ interface Props {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 
-// Mismo criterio que BlogCard: el pubDate no trae hora, se formatea en UTC para
-// que la fecha publicada no dependa de la zona horaria de la maquina que compila.
-const formattedDate = post.data.pubDate.toLocaleDateString("es-MX", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-const descRight = [
-  post.data.description,
-  post.data.mostrarFecha ? `Publicado el ${formattedDate} por ${post.data.author}.` : post.data.author,
-];
-
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": post.data.title,
   "description": post.data.description,
-  "datePublished": post.data.pubDate.toISOString(),
   "author": { "@type": "Organization", "name": post.data.author },
   "publisher": { "@type": "Organization", "name": SITE.name, "url": SITE.url },
   "mainEntityOfPage": { "@type": "WebPage", "@id": new URL(`/blog/${post.id}/`, SITE.url).href },
@@ -66,7 +51,7 @@ const articleSchema = {
         eyebrow={post.data.category ?? "Blog de inflables"}
         title={post.data.title}
         desc={post.data.tags.join(" · ")}
-        desc2={descRight.join("||")}
+        desc2={[post.data.description, post.data.author].join("||")}
       />
       <div class="container blog-post">
         <Prosa contenido={Content} />

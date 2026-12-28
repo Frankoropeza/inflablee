@@ -34,7 +34,6 @@ const lastPage = Math.ceil(allPosts.length / 9);
                 title={post.data.title}
                 slug={post.id}
                 description={post.data.cardDescription ?? post.data.description}
-                pubDate={post.data.mostrarFecha ? post.data.pubDate : undefined}
                 category={post.data.category || "General"}
               />
             ))}

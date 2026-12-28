@@ -402,7 +402,7 @@ pre, code {
   padding: var(--spacing-xl);
 }
 .page-hero-std__right p {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   color: rgba(255,255,255,0.82);
   line-height: var(--line-height-relaxed);
   margin-bottom: 1rem;
@@ -621,7 +621,7 @@ pre, code {
   letter-spacing: -0.01em;
 }
 .section__seo-text {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   color: var(--color-text-light);
   line-height: 1.8;
   margin: 0;

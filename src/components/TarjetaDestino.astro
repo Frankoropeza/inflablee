@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props {
+  titulo: string;
+  href: string;
+  foto?: { image: ImageMetadata; imageAlt: string };
+}
+const { titulo, href, foto } = Astro.props;
+---
+<article class:list={["destino", { "sin-foto": !foto }]}>
+  {foto && <Image src={foto.image} alt={foto.imageAlt} widths={[320, 480, 720]} sizes="(max-width: 640px) 90vw, 33vw" format="avif" loading="lazy" />}
+  <div>
+    <h3><a href={href}>{titulo}</a></h3>
+    <slot />
+  </div>
+</article>
+<style>
+  .destino { position: relative; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); background: white; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+  .destino > div { padding: var(--spacing-md); }
+  h3 { margin: 0 0 .4em; }
+  a { color: var(--color-primary-text); }
+  a::after { content: ""; position: absolute; inset: 0; }
+  .destino:focus-within { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+  .destino :global(p) { font-size: 1rem; color: var(--color-text-light); margin: .25rem 0; }
+</style>

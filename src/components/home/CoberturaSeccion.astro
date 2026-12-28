@@ -13,23 +13,21 @@ import { SITE } from "@/config/site";
             </span>
             <h2 class="section-title">Envío de inflables en CDMX y Estado de México</h2>
             <p class="section-subtitle">Consulta el costo de envío según tu zona antes de confirmar.</p>
+            <div class="zonas-chips">
+              {ZONAS_GEO.map(z => (
+                <a href={`/zonas/${z.slug}/`} class="zona-chip">{z.nombre}</a>
+              ))}
+              <a href="/zonas/" class="zona-chip zona-chip--more">Zonas de entrega</a>
+            </div>
+
+            <p class="cobertura-contacto">
+              ¿Tu colonia no aparece? <a href="/contacto/" style="color:var(--color-primary-text);font-weight:700;">Contacto para confirmar la cobertura</a>.
+            </p>
           </div>
           <div class="section-header-split__right">
             <p class="section__seo-text">{SITE.comercial.envio.sinCosto} {SITE.comercial.envio.cdmx} {SITE.comercial.envio.edomex}</p>
             <p class="section__seo-text">Selecciona la zona de tu evento para consultar las alcaldías y municipios de cada ruta. Al cotizar, indica la colonia, la fecha y el modelo que te interesa para confirmar el costo del envío a domicilio.</p>
           </div>
         </div>
-
-        <div class="zonas-chips">
-          {ZONAS_GEO.map(z => (
-            <a href={`/zonas/${z.slug}/`} class="zona-chip">{z.nombre}</a>
-          ))}
-          <a href="/zonas/" class="zona-chip zona-chip--more">Zonas de entrega</a>
-        </div>
-
-        <p style="text-align:center;margin-top:var(--spacing-xl);color:var(--color-text-light);font-size:var(--font-size-sm);">
-          ¿Tu colonia no aparece? <a href="/contacto/" style="color:var(--color-primary-text);font-weight:700;">Contacto para confirmar la cobertura</a>.
-        </p>
-
       </div>
     </section>

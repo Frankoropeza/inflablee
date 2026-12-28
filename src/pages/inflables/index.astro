@@ -1,13 +1,14 @@
 ---
+import InflableBanners from "@/components/InflableBanners.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
-import InflableCard from "@/components/InflableCard.astro";
+import GrillaInflables from "@/components/GrillaInflables.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
 import { SITE, waUrl } from "@/config/site";
 import { getCollection } from "astro:content";
-import { CATEGORIAS, categoriaGradient } from "@/data/categorias";
+import { CATEGORIAS } from "@/data/categorias";
 
 const inflables = (await getCollection("inflables")).sort((a, b) => a.data.order - b.data.order);
 
@@ -69,28 +70,7 @@ const schema = inflables.map(i => ({
           title="Precios y medidas de los inflables en renta"
           subtitle="Haz clic en cualquier inflable para ver detalles o cotizar directamente por WhatsApp."
         />
-        <div class="reticula" id="todos">
-          {inflables.map(i => (
-            <InflableCard
-              title={i.data.title}
-              descripcion={i.data.descripcion}
-              categoria={i.data.categoria}
-              precio_desde={i.data.precio_desde}
-              tamano={i.data.tamano}
-              capacidad={i.data.capacidad}
-              medidas={i.data.medidas}
-              edades={i.data.edades}
-              tiempo_instalacion={i.data.tiempo_instalacion}
-              altura_libre={i.data.altura_libre}
-              interiores={i.data.interiores}
-              slug={i.id}
-              imagen={i.data.imagen}
-              disponible={i.data.disponible}
-              featured={i.data.featured}
-              gradient={categoriaGradient(i.data.categoria)}
-            />
-          ))}
-        </div>
+        <GrillaInflables modelos={inflables} id="todos" />
       </div>
     </section>
 
@@ -133,6 +113,7 @@ const schema = inflables.map(i => ({
       </div>
     </section>
 
+    <div class="container"><InflableBanners /></div>
     <CTABanner />
     <LeadCapture />
   </main>

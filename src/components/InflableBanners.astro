@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import blanco from "@/assets/carteles/castillo-blanco-2.webp";
+import extremo from "@/assets/carteles/circuito-extremo-2.webp";
+import pirata from "@/assets/carteles/pirata-naranja-2.webp";
+import dragones from "@/assets/carteles/dragones-4.webp";
+import gusanitos from "@/assets/carteles/gusanitos-4.webp";
+import baby from "@/assets/carteles/mini-castillo-3.webp";
+import jungla from "@/assets/carteles/mini-jungla-3.webp";
+import princesas from "@/assets/carteles/castillo-princesas-6.webp";
+
+interface Props {
+  excluir?: string;
+  lateral?: boolean;
+}
+const { excluir, lateral = false } = Astro.props;
+const masRentados = ["castillo-blanco", "pista-extremo", "barco-pirata"];
+const destacados = [
+  { slug: "castillo-blanco", nombre: "Castillo Blanco", arte: blanco, frase: "Fiesta de etiqueta" },
+  { slug: "pista-extremo", nombre: "Circuito Extremo", arte: extremo, frase: "Reto aceptado" },
+  { slug: "barco-pirata", nombre: "Barco Pirata", arte: pirata, frase: "Mar de carcajadas" },
+  { slug: "dragones-rojos", nombre: "inflable Dragones Rojos", arte: dragones, frase: "Despierta al dragón" },
+  { slug: "gusanitos", nombre: "inflable Gusanitos", arte: gusanitos, frase: "Diversión que se arrastra" },
+  { slug: "mini-castillo", nombre: "Castillo Baby", arte: baby, frase: "Chiquito y poderoso" },
+  { slug: "mini-jungla", nombre: "inflable Jungla", arte: jungla, frase: "Hora de explorar" },
+  { slug: "castillo-princesas", nombre: "Castillo de Princesas", arte: princesas, frase: "Reinado de risas" },
+];
+---
+<div class:list={["carteles", { lateral }]}>
+  {destacados.filter(modelo => modelo.slug !== excluir).map(modelo => (
+    <div class="cartel">
+      <Image src={modelo.arte} widths={[320, 600]} sizes="(max-width: 47.99rem) 78vw, 320px" format="webp"
+        alt={`Cartel del ${modelo.nombre}: «${modelo.frase}»`} loading="lazy" decoding="async" />
+      <div class="pie">
+        {masRentados.includes(modelo.slug) && <span>De los más rentados</span>}
+        <a href={`/inflables/${modelo.slug}/`}>Renta del {modelo.nombre}</a>
+      </div>
+    </div>
+  ))}
+</div>
+<style>
+  .carteles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-md); margin-block: var(--spacing-lg); }
+  .cartel { position: relative; min-width: 0; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--border-radius-lg); background: var(--color-secondary); }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 2/3; object-fit: contain; }
+  .pie { display: grid; align-content: center; gap: .25rem; text-align: center; padding: .65rem; color: white; }
+  span { font-size: .8rem; color: var(--color-accent-gold); }
+  .pie a { color: white; font-weight: 700; }
+  a::after { content: ""; position: absolute; inset: 0; }
+  .cartel:focus-within { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+  .lateral { margin-block: 0; }
+  @media (min-width: 62rem) { .lateral { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 47.99rem) {
+    .carteles { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: .25rem .5rem; }
+    .cartel { scroll-snap-align: start; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .cartel { transition: transform .18s ease; }
+    .cartel:hover { transform: translateY(-3px); }
+  }
+</style>

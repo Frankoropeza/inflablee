@@ -1,18 +1,22 @@
 ---
+import TarjetaDestino from "@/components/TarjetaDestino.astro";
+import { fotos } from "@/data/fotosDeArticulos";
 import { getCollection } from "astro:content";
 const eventos = (await getCollection("tiposEvento")).sort((a, b) => a.data.order - b.data.order);
+const imagenes: Record<string, typeof fotos.baby> = {
+  "fiestas-infantiles": fotos.dragones, "eventos-escolares": fotos.extremo,
+  "eventos-corporativos": fotos.barco, "posadas-y-festivales": fotos.baby,
+  "quinceaneras-y-xv-anos": fotos.blanco, graduaciones: fotos.gusanitos,
+};
 ---
 <section class="seccion seccion--alt">
   <div class="container">
     <h2 class="section-title">Inflables para fiestas infantiles, escuelas y empresas</h2>
     <div class="reticula">
-      {eventos.map(({ data }) => (
-        <div class="razon">
-          <div class="razon__content">
-            <h3><a href={data.href}>{data.title}</a></h3>
-            <p>{data.tags.join(" · ")}</p>
-          </div>
-        </div>
+      {eventos.map(({ id, data }) => (
+        <TarjetaDestino titulo={data.title} href={data.href} foto={imagenes[id]}>
+          <p>{data.tags.join(" · ")}</p>
+        </TarjetaDestino>
       ))}
     </div>
   </div>

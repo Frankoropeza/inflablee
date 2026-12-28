@@ -94,6 +94,7 @@
 }
 .idetail__strip-item svg { color: rgba(255,255,255,0.4); }
 .idetail__strip-value {
+  margin: 0;
   font-size: var(--font-size-base);
   font-weight: 800;
   color: #fff;
@@ -155,7 +156,7 @@
   font-weight: 700;
 }
 .idetail__price-note {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-base);
   color: var(--color-text-light);
 }
 

@@ -1,5 +1,6 @@
 /* ── Blog Cards ── */
 .blog-card {
+  position: relative;
   background: var(--color-white);
   border-radius: var(--border-radius-lg);
   overflow: hidden;
@@ -19,18 +20,6 @@
   width: 100%;
   height: 200px;
   object-fit: cover;
-}
-.blog-card__placeholder::before { content: "INFLABLEE"; }
-.blog-card__placeholder {
-  width: 100%;
-  height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-accent);
-  color: var(--color-primary-on-soft, #9E3115);
-  font-weight: 700;
-  font-size: var(--font-size-xl);
 }
 .blog-card__body {
   padding: var(--spacing-lg);
@@ -69,20 +58,12 @@
 }
 .blog-card__desc {
   color: var(--color-text-light);
-  font-size: var(--font-size-sm);
+  font-size: 1rem;
   line-height: var(--line-height-base);
   flex: 1;
 }
-.blog-card__link {
-  color: var(--color-primary-text);
-  font-weight: 600;
-  font-size: var(--font-size-sm);
-  text-decoration: none;
-  margin-top: var(--spacing-md);
-}
-.blog-card__link:hover {
-  text-decoration: underline;
-}
+.blog-card__title a::after { content: ""; position: absolute; inset: 0; }
+.blog-card:focus-within { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
 
 .blog-post {
   display: grid;
@@ -93,6 +74,7 @@
 @media (min-width: 62rem) {
   .blog-post { grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem); }
 }
+.blog-post > * { min-width: 0; }
 .blog-post__sidebar {
   display: grid;
   gap: var(--spacing-md);

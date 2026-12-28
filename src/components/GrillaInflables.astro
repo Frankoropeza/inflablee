@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import InflableCard from "./InflableCard.astro";
+import { categoriaGradient } from "@/data/categorias";
+
+interface Props {
+  modelos: CollectionEntry<"inflables">[];
+  id?: string;
+}
+const { modelos, id } = Astro.props;
+const capacidadComun = modelos[0]?.data.capacidad;
+const compartir = modelos.length > 0 && modelos.every(({ data }) => data.capacidad === capacidadComun);
+---
+<div class="reticula" id={id}>
+  {modelos.map(({ id, data }) => (
+    <InflableCard {...data} slug={id} gradient={categoriaGradient(data.categoria)}
+      capacidad={compartir ? undefined : data.capacidad} />
+  ))}
+</div>
+{compartir && <p class="capacidad-comun"><strong>Capacidad:</strong> {capacidadComun}.</p>}

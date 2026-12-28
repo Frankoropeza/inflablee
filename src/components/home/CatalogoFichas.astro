@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import InflableCard from "@/components/InflableCard.astro";
+import GrillaInflables from "@/components/GrillaInflables.astro";
 
 const inflables = (await getCollection("inflables")).filter((inflable) => inflable.data.disponible).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -23,27 +23,7 @@ const inflables = (await getCollection("inflables")).filter((inflable) => inflab
         </div>
 
         {inflables.length > 0 ? (
-          <div class="reticula">
-            {inflables.map(i => (
-              <InflableCard
-                title={i.data.title}
-                descripcion={i.data.descripcion}
-                categoria={i.data.categoria}
-                precio_desde={i.data.precio_desde}
-                tamano={i.data.tamano}
-                capacidad={i.data.capacidad}
-                medidas={i.data.medidas}
-                edades={i.data.edades}
-                tiempo_instalacion={i.data.tiempo_instalacion}
-                altura_libre={i.data.altura_libre}
-                interiores={i.data.interiores}
-                slug={i.id}
-                imagen={i.data.imagen}
-                disponible={i.data.disponible}
-                featured={i.data.featured}
-              />
-            ))}
-          </div>
+          <GrillaInflables modelos={inflables} />
         ) : (
           <p style="text-align:center;color:var(--color-text-light);padding:3rem 0;">
             No hay modelos publicados en este momento. Contáctanos por WhatsApp para consultar disponibilidad.

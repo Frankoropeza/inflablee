@@ -46,7 +46,6 @@ const next = pageUrl(page.url.next);
               title={post.data.title}
               slug={post.id}
               description={post.data.cardDescription ?? post.data.description}
-              pubDate={post.data.mostrarFecha ? post.data.pubDate : undefined}
               category={post.data.category || "General"}
             />
           ))}

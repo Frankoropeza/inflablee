@@ -1,17 +1,14 @@
 ---
 import "@/styles/blog.css";
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { fotosDeArticulos } from "@/data/fotosDeArticulos";
 
 export interface Props {
  title: string;
  slug: string;
  description: string;
- pubDate?: Date;
  category: string;
  readingTime?: number;
- image?: ImageMetadata;
- imageAlt?: string;
  featured?: boolean;
 }
 
@@ -19,11 +16,8 @@ const {
  title,
  slug,
  description,
- pubDate,
  category,
  readingTime,
- image,
- imageAlt,
  featured = false,
 } = Astro.props;
 
@@ -31,37 +25,19 @@ const categorySlug = category.toLowerCase()
  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
  .replace(/\s+/g, "-");
 
-// El pubDate viene sin hora, asi que Zod lo deja en medianoche UTC. Hay que
-// formatearlo en UTC o la fecha se corre un dia segun la zona de quien compila:
-// en CDMX salia 18 de noviembre y en el runner de CI 19.
-const formattedDate = pubDate?.toLocaleDateString("es-MX", {
- day: "numeric",
- month: "long",
- year: "numeric",
- timeZone: "UTC",
-});
+const { image, imageAlt } = fotosDeArticulos[slug];
 ---
 
 <article class={`blog-card ${featured ? "blog-card--featured" : ""}`}>
- <a href={`/blog/${slug}/`} aria-label={title}>
- {image ? (
- <Image src={image} format="avif" widths={[320, 480, 720, 960]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt={imageAlt || title} class="blog-card__image" loading="lazy" decoding="async" />
- ) : (
- <div class={`blog-card__placeholder blog-card__placeholder--${categorySlug}`} aria-hidden="true"></div>
- )}
- </a>
+ <Image src={image} format="avif" widths={[320, 480, 720, 960]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt={imageAlt} class="blog-card__image" loading="lazy" decoding="async" />
  <div class="blog-card__body">
  <div class="blog-card__meta">
  <span class={`blog-card__category blog-card__category--${categorySlug}`}>{category}</span>
- {formattedDate && <span class="blog-card__date">{formattedDate}</span>}
  {readingTime && <span class="blog-card__reading">· {readingTime} min de lectura</span>}
  </div>
  <h3 class="blog-card__title">
  <a href={`/blog/${slug}/`}>{title}</a>
  </h3>
  <p class="blog-card__desc">{description}</p>
- <a href={`/blog/${slug}/`} class="blog-card__link">
- Artículo completo <span aria-hidden="true">→</span>
- </a>
  </div>
 </article>

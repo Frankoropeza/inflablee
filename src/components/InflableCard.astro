@@ -8,7 +8,7 @@ export interface Props {
   categoria: string;
   precio_desde: number;
   tamano: "chico" | "mediano" | "grande";
-  capacidad: string;
+  capacidad?: string;
   medidas: string;
   edades: string;
   tiempo_instalacion: string;
@@ -84,32 +84,14 @@ const waText = encodeURIComponent(`Hola INFLABLEE, me interesa rentar: ${title}.
       <span class="inflable-card__price">${precio_desde.toLocaleString()} <small>MXN</small></span>
     </div>
 
-    <div class="inflable-card__specs">
-      <div class="inflable-card__spec">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-        <span>{capacidad}</span>
-      </div>
-      <div class="inflable-card__spec">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3H3v18h18V3z"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
-        <span>{medidas}</span>
-      </div>
-      <div class="inflable-card__spec">
-        <span>Tamaño: {tamano}</span>
-      </div>
-      <div class="inflable-card__spec">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>{tiempo_instalacion}</span>
-      </div>
-      <div class="inflable-card__spec">
-        <span>Altura libre: {altura_libre}</span>
-      </div>
-      <div class="inflable-card__spec">
-        <span>{interiores ? "Interiores: sí" : "Interiores: no"}</span>
-      </div>
-      <div class="inflable-card__spec">
-        <span>Edades: {edades}</span>
-      </div>
-    </div>
+    <dl class="inflable-card__specs">
+      {[
+        ["Medidas", medidas], ["Edades", edades],
+        ["Altura libre", altura_libre], ["Tamaño", tamano],
+        ["Instalación", tiempo_instalacion], ["Interiores", interiores ? "Sí" : "No"],
+        ...(capacidad ? [["Capacidad", capacidad]] : []),
+      ].map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
 
     <div class="inflable-card__actions">
       <a

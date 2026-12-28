@@ -3,7 +3,7 @@
   margin: 0 auto;
   padding: 0 var(--container-pad);
 }
-.seccion { padding: var(--space-fluid-48-80) 0; }
+.seccion { padding: var(--space-fluid-32-64) 0; }
 .seccion--alt { background: var(--color-accent, #FFF8F5); }
 
 

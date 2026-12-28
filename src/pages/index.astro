@@ -1,6 +1,8 @@
 ---
 import "@/styles/home/sections.css";
 import PageLayout from "@/layouts/PageLayout.astro";
+import InflableBanners from "@/components/InflableBanners.astro";
+import { SITE } from "@/config/site";
 import HomeHero from "@/components/home/HomeHero.astro";
 import SectionMenu from "@/components/home/SectionMenu.astro";
 import CatalogoFichas from "@/components/home/CatalogoFichas.astro";
@@ -21,6 +23,25 @@ import { NAV } from "@/config/site";
 >
   <main id="contenido-principal" class="home-sections">
     <HomeHero />
+    <section class="container home-promos" aria-label="Inflables destacados">
+      <InflableBanners />
+      <div class="hero__right">
+        <div class="hero__seo">
+          <div class="hero__seo-block">
+            <p class="hero__seo-title"><strong>Brincolines desde $1,400 MXN</strong></p>
+            <p class="hero__seo-text">
+              El Castillo Baby es para niñas y niños de 1 a 3 años. Mide 2.5 × 2 m y necesita 3.2 m de altura libre. Si tu fiesta es en un salón, mide desde el piso hasta la lámpara o viga más baja.
+            </p>
+          </div>
+          <div class="hero__seo-block">
+            <p class="hero__seo-title"><strong>Entrega e instalación a domicilio</strong></p>
+            <p class="hero__seo-text">
+              La instalación toma de 15 a 30 minutos. Comparte tu colonia y la fecha de la fiesta para confirmar si el envío a tu domicilio está incluido. {SITE.comercial.anticipo}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
     <SectionMenu items={NAV.filter(item => !item.mobileOnly && item.href !== "/" && item.href !== "/contacto/")} />
     <CatalogoFichas />
     <CatalogoDetalle />

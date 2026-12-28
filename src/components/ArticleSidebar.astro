@@ -1,4 +1,5 @@
 ---
+import InflableBanners from "@/components/InflableBanners.astro";
 import type { MarkdownHeading } from "astro";
 
 interface Props { headings: MarkdownHeading[] }
@@ -16,4 +17,5 @@ const secciones = Astro.props.headings.filter(({ depth }) => depth === 2);
   )}
   <a href="/precios/">Precios de renta de inflables</a>
   <a href="/zonas/">Zonas de entrega de inflables</a>
+  <InflableBanners lateral />
 </aside>
