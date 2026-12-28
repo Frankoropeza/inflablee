@@ -5,6 +5,7 @@ description: "Paquetes reales para fiestas y una opción de evento personalizado
 pubDate: 2026-02-10
 author: "Equipo INFLABLEE"
 category: "Eventos Escolares"
+image: "../../assets/inflables/pista-extremo/extremo-en-area-verde-de-condominio.avif"
 tags: ["eventos escolares", "kermés", "día del niño", "paquetes", "inflables"]
 draft: false
 ---
@@ -16,6 +17,13 @@ Paquete fiesta bebés cuesta $2,100 MXN e incluye un Castillo Baby, una mesa con
 ## Evento personalizado
 
 Para cinco o más inflables simultáneos existe Evento personalizado. Incluye un coordinador logístico dedicado y facturación disponible; se cotiza de acuerdo con el evento. La guía de [kermés escolar con inflables](/blog/kermes-escolar-con-inflables/) ayuda a ordenar los datos del plantel antes de cotizar.
+
+<figure>
+
+![Pista Extremo con dos túneles y resbaladilla en un área verde](../../assets/inflables/pista-extremo/extremo-en-area-verde-de-condominio.avif)
+
+<figcaption>Recreación de la pista Extremo sobre el pasto de un condominio.</figcaption>
+</figure>
 
 ## Antes de cotizar
 

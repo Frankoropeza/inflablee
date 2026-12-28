@@ -65,6 +65,8 @@ La página de [servicios y paquetes](/servicios/paquetes/) te ayuda a revisar qu
 
 Para el orden general del evento, consulta la guía para [organizar una fiesta infantil en CDMX](/blog/fiesta-infantil-perfecta-cdmx/). Ahí puedes revisar cómo encajan el espacio, el envío, el anticipo y la preparación del domicilio antes de cerrar la reserva.
 
+Si ya recibiste dos propuestas, la tabla para [comparar cotizaciones de inflables](/blog/comparar-cotizaciones-de-inflables/) te ayuda a revisar qué cubre cada total.
+
 ## Usa una lista que no mezcle conceptos
 
 Una lista sencilla sirve más que un total provisional. Registra primero los datos que ya están definidos y deja separados los que necesitan confirmación.

@@ -65,6 +65,8 @@ En CDMX el envío puede no tener costo en Roma, Polanco, Narvarte, Doctores, San
 
 Los precios publicados son netos. Si necesitas factura, se agrega 16 % de IVA. Para apartar la fecha se deja un anticipo del 50 % y el resto se paga el día del evento. Estas condiciones no son detalles finales: conviene revisarlas cuando ya tienes modelo, fecha y ubicación para pedir un total entendible.
 
+Antes de apartar, puedes [comparar cotizaciones de inflables](/blog/comparar-cotizaciones-de-inflables/) con los horarios y las condiciones de pago por escrito.
+
 ## Preguntas frecuentes
 
 ### ¿Qué pasa si mi patio parece amplio pero tiene una cubierta?

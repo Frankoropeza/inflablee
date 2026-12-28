@@ -5,6 +5,7 @@ description: "Guía para comparar edades, medidas, altura libre, interiores y re
 pubDate: 2026-03-01
 author: "Equipo INFLABLEE"
 category: "Consejos"
+image: "../../assets/inflables/gusanitos/gusanitos-en-area-verde-de-condominio.avif"
 tags: ["fiestas infantiles", "inflables", "consejos", "cumpleaños"]
 draft: false
 ---
@@ -12,6 +13,13 @@ draft: false
 ## Empieza por edad y espacio
 
 El [catálogo de INFLABLEE](/inflables/) indica las edades de cada modelo. [Castillo Baby](/inflables/mini-castillo/) es para 1 a 3 años; Gusanitos para 2 a 8; Dragones Rojos y Jungla para 3 a 8; Castillo de Princesas para 2 a 10; y Barco Pirata, Extremo y Castillo Blanco para 3 a 12 años. Para comparar el grupo de 3 a 8 años, consulta la guía de [inflables para 3 a 8 años](/blog/inflables-3-a-8-anos/).
+
+<figure>
+
+![Gusanitos con arco morado y resbaladilla amarilla en un jardín](../../assets/inflables/gusanitos/gusanitos-en-area-verde-de-condominio.avif)
+
+<figcaption>Recreación de Gusanitos visto de lado en el área verde de un condominio.</figcaption>
+</figure>
 
 ## Revisa medidas y altura libre
 

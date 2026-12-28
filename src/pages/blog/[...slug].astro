@@ -33,7 +33,7 @@ const formattedDate = post.data.pubDate.toLocaleDateString("es-MX", {
 
 const descRight = [
   post.data.description,
-  `Publicado el ${formattedDate} por ${post.data.author}.`,
+  post.data.mostrarFecha ? `Publicado el ${formattedDate} por ${post.data.author}.` : post.data.author,
 ];
 
 const articleSchema = {

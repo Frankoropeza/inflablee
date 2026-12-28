@@ -11,6 +11,7 @@ const blog = defineCollection({
     description: z.string().max(155),
     cardDescription: z.string().optional(),
     pubDate: z.date(),
+    mostrarFecha: z.boolean().default(true),
     author: z.string().default("Equipo INFLABLEE"),
     category: z.string().optional(),
     image: image().optional(),
@@ -72,7 +73,10 @@ const inflables = defineCollection({
     interiores: z.boolean(),
     descripcion: z.string(),
     imagen: image().optional(),
-    imagenes: z.array(image()).default([]),
+    imagenes: z.array(z.union([
+      z.object({ src: image(), alt: z.string().min(1), pie: z.string().min(1) }).strict(),
+      image(),
+    ])).default([]),
     segundo_modelo: z.object({
       titulo: z.string(),
       descripcion: z.string(),

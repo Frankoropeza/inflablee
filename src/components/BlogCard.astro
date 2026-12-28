@@ -7,7 +7,7 @@ export interface Props {
  title: string;
  slug: string;
  description: string;
- pubDate: Date;
+ pubDate?: Date;
  category: string;
  readingTime?: number;
  image?: ImageMetadata;
@@ -34,7 +34,7 @@ const categorySlug = category.toLowerCase()
 // El pubDate viene sin hora, asi que Zod lo deja en medianoche UTC. Hay que
 // formatearlo en UTC o la fecha se corre un dia segun la zona de quien compila:
 // en CDMX salia 18 de noviembre y en el runner de CI 19.
-const formattedDate = pubDate.toLocaleDateString("es-MX", {
+const formattedDate = pubDate?.toLocaleDateString("es-MX", {
  day: "numeric",
  month: "long",
  year: "numeric",
@@ -53,7 +53,7 @@ const formattedDate = pubDate.toLocaleDateString("es-MX", {
  <div class="blog-card__body">
  <div class="blog-card__meta">
  <span class={`blog-card__category blog-card__category--${categorySlug}`}>{category}</span>
- <span class="blog-card__date">{formattedDate}</span>
+ {formattedDate && <span class="blog-card__date">{formattedDate}</span>}
  {readingTime && <span class="blog-card__reading">· {readingTime} min de lectura</span>}
  </div>
  <h3 class="blog-card__title">
