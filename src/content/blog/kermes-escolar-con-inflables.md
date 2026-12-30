@@ -17,7 +17,7 @@ Una kermés escolar con inflables se organiza mejor cuando la actividad tiene un
 
 Los [servicios para eventos escolares](/servicios/eventos-escolares/) ayudan a ubicar la renta dentro del tipo de celebración. Para pedir una cotización concreta, reúne datos del plantel o sede sin inventar un escenario: fecha, área disponible, recorrido de acceso, piso, toma de corriente y edades de las niñas y los niños que lo usarán.
 
-Define el área antes de distribuir puestos, mesas o juegos. La superficie debe ser plana y estar despejada, sin vidrio ni objetos punzantes. Si el punto es de pasto o cemento, anótalo. Después camina desde el acceso hasta el área para identificar puertas, pasillos, escaleras, cambios de nivel y mobiliario que pueda interferir en el montaje.
+Define el área antes de distribuir puestos, mesas o juegos. La superficie debe ser plana y estar despejada, sin vidrio ni objetos punzantes. Si el punto es de pasto o cemento, anótalo. Después camina desde el acceso hasta el área para identificar puertas, pasillos, escaleras, cambios de nivel y mobiliario que pueda interferir en el montaje. Para planear el acomodo de toldos, taquilla y mesa de canje, revisa la guía de [puestos, boletos y premios para una kermés escolar](/blog/kermes-escolar-puestos-boletos-y-premios/).
 
 ![Pista Extremo montada para una actividad infantil al aire libre](../../assets/inflables/pista-extremo/alquiler-circuito-extremo-fiestas-mexico.avif)
 

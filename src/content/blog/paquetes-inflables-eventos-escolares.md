@@ -16,7 +16,7 @@ Paquete fiesta bebés cuesta $2,100 MXN e incluye un Castillo Baby, una mesa con
 
 ## Evento personalizado
 
-Para cinco o más inflables simultáneos existe Evento personalizado. Incluye un coordinador logístico dedicado y facturación disponible; se cotiza de acuerdo con el evento. La guía de [kermés escolar con inflables](/blog/kermes-escolar-con-inflables/) ayuda a ordenar los datos del plantel antes de cotizar.
+Para cinco o más inflables simultáneos existe Evento personalizado. Incluye un coordinador logístico dedicado y facturación disponible; se cotiza de acuerdo con el evento. La guía de [kermés escolar con inflables](/blog/kermes-escolar-con-inflables/) ayuda a ordenar los datos del plantel antes de cotizar. Si además coordinas la taquilla y los recuerdos del plantel, te sirve la guía de [puestos, boletos y premios en kermés escolar](/blog/kermes-escolar-puestos-boletos-y-premios/).
 
 <figure>
 
