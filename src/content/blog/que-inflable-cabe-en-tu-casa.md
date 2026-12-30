@@ -27,7 +27,7 @@ Las fichas de INFLABLEE publican medidas, edades, tiempo de instalación e indic
 
 | Modelo | Medidas | Altura libre | Edades | Interiores | Precio neto |
 | --- | --- | --- | --- | --- | ---: |
-| Castillo Baby | 2.5 × 2 × 2 m | 3.2 m | 1 a 3 años | Sí | $1,400 |
+| Castillo Baby | 2.5 × 2 × 2 m | 2.5 m | 1 a 3 años | Sí | $1,400 |
 | Jungla | 5 × 3 × 2.50 m | 4.2 m | 3 a 8 años | No | $1,600 |
 | Dragones Rojos | 5 × 3 × 2.80 m | 4.5 m | 3 a 8 años | No | $1,600 |
 | Gusanitos | 5 × 3 × 2.80 m | Se confirma al cotizar | 2 a 8 años | Sí | $1,600 |
@@ -40,7 +40,7 @@ La tabla sirve para descartar modelos que no corresponden al área o al grupo de
 
 ## Elige según el punto que sí tienes disponible
 
-Si cuentas con un área de 2.5 × 2 m y 3.2 m de altura libre, revisa la ficha de [Castillo Baby](/inflables/mini-castillo/). Es para edades de 1 a 3 años y está indicado para interiores. Esa indicación no elimina la necesidad de verificar el acceso, la superficie y la toma eléctrica; solo te da un dato adicional para comparar una zona bajo techo.
+Si cuentas con un área de 2.5 × 2 m y 2.5 m de altura libre, revisa la ficha de [Castillo Baby](/inflables/mini-castillo/). Es para edades de 1 a 3 años y está indicado para interiores. Esa indicación no elimina la necesidad de verificar el acceso, la superficie y la toma eléctrica; solo te da un dato adicional para comparar una zona bajo techo.
 
 Para edades de 3 a 8 años, [Jungla](/inflables/mini-jungla/) y [Dragones Rojos](/inflables/dragones-rojos/) tienen medidas distintas en altura y la misma base de 5 × 3 m. Jungla requiere 4.2 m de altura libre y Dragones Rojos 4.5 m. Ambos no están indicados para interiores. Si el grupo es de 2 a 8 años y el espacio se evaluará bajo techo, consulta [Gusanitos](/inflables/gusanitos/); sus medidas son 5 × 3 × 2.80 m, está indicado para interiores y la altura libre se confirma al cotizar.
 

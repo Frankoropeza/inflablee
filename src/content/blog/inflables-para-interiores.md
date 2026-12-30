@@ -27,12 +27,12 @@ La indicación de interiores es un dato de cada ficha, no una conclusión basada
 
 | Modelo | Medidas | Altura libre | Edades publicadas | Instalación | Indicado para interiores |
 | --- | --- | --- | --- | --- | --- |
-| Castillo Baby | 2.5 × 2 × 2 m | 3.2 m | 1 a 3 años | 15 minutos | Sí |
+| Castillo Baby | 2.5 × 2 × 2 m | 2.5 m | 1 a 3 años | 15 minutos | Sí |
 | Gusanitos | 5 × 3 × 2.80 m | Se confirma al cotizar | 2 a 8 años | 20 minutos | Sí |
 | Dragones Rojos | 5 × 3 × 2.80 m | 4.5 m | 3 a 8 años | 20 minutos | No |
 | Castillo de Princesas | 5 × 3.30 × 3 m | 4.2 m | 2 a 10 años | 20 minutos | No |
 
-Si el grupo tiene de 1 a 3 años y el área mide lo necesario, revisa los datos de [Castillo Baby](/inflables/mini-castillo/). Su ficha publica una base de 2.5 × 2 m, 3.2 m de altura libre y una instalación de 15 minutos. El espacio todavía debe cumplir las condiciones del montaje; que un modelo esté indicado para interiores no cambia los requisitos del lugar.
+Si el grupo tiene de 1 a 3 años y el área mide lo necesario, revisa los datos de [Castillo Baby](/inflables/mini-castillo/). Su ficha publica una base de 2.5 × 2 m, 2.5 m de altura libre y una instalación de 15 minutos. El espacio todavía debe cumplir las condiciones del montaje; que un modelo esté indicado para interiores no cambia los requisitos del lugar.
 
 Para edades de 2 a 8 años, [Gusanitos](/inflables/gusanitos/) publica una base de 5 × 3 m y una altura de 2.80 m. La altura libre de este modelo se confirma al cotizar. Cuando escribas para solicitarlo, comparte la medida de tu techo, no solo la altura del inflable. Así se puede revisar la condición que falta sin convertirla en una estimación.
 

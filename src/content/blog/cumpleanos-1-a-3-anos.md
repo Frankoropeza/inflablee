@@ -15,7 +15,7 @@ draft: false
 
 En un cumpleaños de 1 a 3 años, el rango de edad es el primer filtro. Castillo Baby está publicado para niñas y niños de 1 a 3 años. Esa coincidencia te permite comenzar por una ficha que corresponde a la edad del festejo, pero todavía hay que revisar el espacio donde se instalaría.
 
-No tomes la decisión con la edad como único dato. El modelo mide 2.5 × 2 × 2 m y requiere 3.2 m de altura libre. Si la fiesta será en una habitación, salón, patio o terraza, mide el punto exacto donde quieres colocarlo. La altura se toma desde el piso hasta el elemento más bajo que quede sobre esa zona, como una lámpara, viga, techo o ventilador.
+No tomes la decisión con la edad como único dato. El modelo mide 2.5 × 2 × 2 m y requiere 2.5 m de altura libre. Si la fiesta será en una habitación, salón, patio o terraza, mide el punto exacto donde quieres colocarlo. La altura se toma desde el piso hasta el elemento más bajo que quede sobre esa zona, como una lámpara, viga, techo o ventilador.
 
 El nombre de un área no dice si funciona. Dos patios de la misma casa pueden tener dimensiones distintas; un salón puede verse amplio y tener una estructura baja justo donde pensabas poner el inflable. Mide el largo, el ancho y la altura libre antes de confirmar la invitación, la distribución de mesas o la decoración.
 
@@ -27,7 +27,7 @@ La tabla no es una recomendación automática para todos los grupos. Sirve para 
 
 | Modelo | Edades publicadas | Medidas | Altura libre | Interiores | Precio neto |
 | --- | --- | --- | --- | --- | ---: |
-| Castillo Baby | 1 a 3 años | 2.5 × 2 × 2 m | 3.2 m | Sí | $1,400 |
+| Castillo Baby | 1 a 3 años | 2.5 × 2 × 2 m | 2.5 m | Sí | $1,400 |
 | Gusanitos | 2 a 8 años | 5 × 3 × 2.80 m | Se confirma al cotizar | Sí | $1,600 |
 | Castillo de Princesas | 2 a 10 años | 5 × 3.30 × 3 m | 4.2 m | No | $1,800 |
 | Dragones Rojos | 3 a 8 años | 5 × 3 × 2.80 m | 4.5 m | No | $1,600 |
@@ -55,7 +55,7 @@ La entrega a domicilio, la instalación, la sanitización antes de cada evento y
 
 ## Si la fiesta es bajo techo, revisa una condición adicional
 
-Castillo Baby está indicado para interiores. Esto abre la posibilidad de considerarlo en un área bajo techo, pero no convierte cualquier habitación o salón en un lugar apto. La altura libre de 3.2 m debe compararse con el punto más bajo del techo. Las medidas de piso deben caber sin usar zonas de paso como parte del área.
+Castillo Baby está indicado para interiores. Esto abre la posibilidad de considerarlo en un área bajo techo, pero no convierte cualquier habitación o salón en un lugar apto. La altura libre de 2.5 m debe compararse con el punto más bajo del techo. Las medidas de piso deben caber sin usar zonas de paso como parte del área.
 
 Si estás revisando opciones de salón, la guía de [inflables para interiores](/blog/inflables-para-interiores/) te ayuda a ordenar altura libre, accesos y toma eléctrica. Úsala junto con tus propias medidas. No basta con ver que un inflable aparece en una imagen de interior: el lugar de tu fiesta puede tener otra distribución.
 
@@ -75,11 +75,11 @@ La sección de precios de renta concentra los importes publicados y la informaci
 
 ### ¿Qué modelo está publicado para 1 a 3 años?
 
-Castillo Baby está publicado para edades de 1 a 3 años. Mide 2.5 × 2 × 2 m, requiere 3.2 m de altura libre y está indicado para interiores.
+Castillo Baby está publicado para edades de 1 a 3 años. Mide 2.5 × 2 × 2 m, requiere 2.5 m de altura libre y está indicado para interiores.
 
 ### ¿Puedo instalar Castillo Baby dentro de un salón?
 
-Su ficha lo indica para interiores. Aun así, debes comprobar que el salón tiene las medidas de piso necesarias, 3.2 m de altura libre, una superficie plana y una toma de 110 V a menos de 20 m.
+Su ficha lo indica para interiores. Aun así, debes comprobar que el salón tiene las medidas de piso necesarias, 2.5 m de altura libre, una superficie plana y una toma de 110 V a menos de 20 m.
 
 ### ¿Qué incluye la renta del Castillo Baby y cuánto tarda la instalación?
 

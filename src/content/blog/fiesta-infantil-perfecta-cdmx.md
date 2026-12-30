@@ -29,7 +29,7 @@ La capacidad de cada inflable se confirma al cotizar. Depende del peso y la edad
 
 | Modelo | Precio neto | Medidas | Altura libre | Edades | Interiores |
 | --- | ---: | --- | --- | --- | --- |
-| Castillo Baby | $1,400 | 2.5 × 2 × 2 m | 3.2 m | 1 a 3 años | Sí |
+| Castillo Baby | $1,400 | 2.5 × 2 × 2 m | 2.5 m | 1 a 3 años | Sí |
 | Dragones Rojos | $1,600 | 5 × 3 × 2.80 m | 4.5 m | 3 a 8 años | No |
 | Jungla | $1,600 | 5 × 3 × 2.50 m | 4.2 m | 3 a 8 años | No |
 | Castillo de Princesas | $1,800 | 5 × 3.30 × 3 m | 4.2 m | 2 a 10 años | No |

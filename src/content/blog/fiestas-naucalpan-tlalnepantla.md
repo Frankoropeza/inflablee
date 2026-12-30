@@ -29,7 +29,7 @@ La tabla no sustituye la cotización, pero te permite separar modelos que no cor
 
 | Modelo | Precio neto | Medidas | Altura libre | Edades | Instalación |
 | --- | ---: | --- | --- | --- | --- |
-| Castillo Baby | $1,400 | 2.5 × 2 × 2 m | 3.2 m | 1 a 3 años | 15 minutos |
+| Castillo Baby | $1,400 | 2.5 × 2 × 2 m | 2.5 m | 1 a 3 años | 15 minutos |
 | Jungla | $1,600 | 5 × 3 × 2.50 m | 4.2 m | 3 a 8 años | 15 minutos |
 | Dragones Rojos | $1,600 | 5 × 3 × 2.80 m | 4.5 m | 3 a 8 años | 20 minutos |
 | Barco Pirata | $2,300 | 6 × 3.5 × 3.80 m | 5.2 m | 3 a 12 años | 30 minutos |

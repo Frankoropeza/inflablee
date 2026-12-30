@@ -25,7 +25,7 @@ No todos los planes para una posada requieren lo mismo. Puedes comparar un model
 
 | Opción | Precio neto publicado | Incluye o corresponde a | Edades publicadas | Dato de espacio |
 | --- | ---: | --- | --- | --- |
-| Paquete fiesta bebés | $2,100 | Castillo Baby, mesa con sillitas y pintacaritas | Castillo Baby: 1 a 3 años | Castillo Baby: 2.5 × 2 × 2 m y 3.2 m de altura libre |
+| Paquete fiesta bebés | $2,100 | Castillo Baby, mesa con sillitas y pintacaritas | Castillo Baby: 1 a 3 años | Castillo Baby: 2.5 × 2 × 2 m y 2.5 m de altura libre |
 | Paquete fiesta | $2,800 | Jungla o Dragones Rojos, mesa con sillitas y pintacaritas | Jungla y Dragones Rojos: 3 a 8 años | Ambos: base de 5 × 3 m; revisa su altura libre propia |
 | Castillo Blanco | $2,600 | Modelo individual | 3 a 12 años | 5 × 7 × 4 m y 4.7 m de altura libre |
 | Evento personalizado | Cotización | Cinco o más inflables simultáneos | Se confirma al cotizar | Se confirma según las condiciones del evento |

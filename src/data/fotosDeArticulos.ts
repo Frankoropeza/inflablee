@@ -1,6 +1,6 @@
 import type { ImageMetadata } from "astro";
 import blanco from "@/assets/inflables/castillo-blanco/alquiler-castillo-blanco-bodas-decoracion.avif";
-import princesas from "@/assets/inflables/castillo-princesas/castillo-princesas-renta-cdmx.avif";
+import princesas from "@/assets/inflables/castillo-princesas/castillo-princesas-resbaladilla-patio.avif";
 import barco from "@/assets/inflables/barco-pirata/barco-pirata-en-area-verde-de-condominio.avif";
 import baby from "@/assets/inflables/mini-castillo/mini-castillo-torres-de-colores-en-salon.avif";
 import jungla from "@/assets/inflables/mini-jungla/mini-jungla-frontal-jardin.avif";
@@ -10,7 +10,7 @@ import gusanitos from "@/assets/inflables/gusanitos/gusanitos-en-area-verde-de-c
 
 export const fotos = {
   blanco: { image: blanco, imageAlt: "Castillo Blanco con cuatro torres sobre el pasto" },
-  princesas: { image: princesas, imageAlt: "Castillo de Princesas rosa y azul con resbaladilla lateral" },
+  princesas: { image: princesas, imageAlt: "Castillo de Princesas de torres azules con resbaladilla al frente" },
   barco: { image: barco, imageAlt: "Barco Pirata inflable con mástiles de colores en un jardín" },
   baby: { image: baby, imageAlt: "Castillo Baby con torres de colores instalado dentro de un salón" },
   jungla: { image: jungla, imageAlt: "Inflable Jungla con palmeras y resbaladilla en forma de dinosaurio" },

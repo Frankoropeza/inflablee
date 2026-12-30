@@ -25,7 +25,7 @@ export const FAQS_GENERALES: Faq[] = [
 ];
 
 export const FAQS_CASTILLOS: Faq[] = [
-  { id: "c1", question: "¿Qué castillo es adecuado para bebés?", answer: "Castillo Baby está recomendado para edades de 1 a 3 años. Mide 2.5 × 2 × 2 m, requiere 3.2 m de altura libre y puede instalarse en interiores si las condiciones del lugar lo permiten." },
+  { id: "c1", question: "¿Qué castillo es adecuado para bebés?", answer: "Castillo Baby está recomendado para edades de 1 a 3 años. Mide 2.5 × 2 × 2 m, requiere 2.5 m de altura libre y puede instalarse en interiores si las condiciones del lugar lo permiten." },
   { id: "c2", question: "¿Cómo sé si un inflable cabe bajo techo?", answer: "Revisa la altura libre de cada ficha. Dragones Rojos requiere 4.5 m, Castillo de Princesas 4.2 m y Castillo Blanco 4.7 m; los modelos marcados para interiores son Castillo Baby y Gusanitos, cuya altura libre se confirma al cotizar." },
   { id: "c3", question: "¿Cuánta capacidad tiene cada inflable?", answer: "La capacidad se confirma al cotizar porque depende del peso y la edad de las niñas y niños." },
   { id: "c4", question: "¿Cuánto tarda la instalación?", answer: "El tiempo indicado por modelo va de 15 a 30 minutos. Consulta la ficha del inflable que te interesa." },

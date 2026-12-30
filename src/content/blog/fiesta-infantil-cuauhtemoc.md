@@ -23,13 +23,13 @@ Observa el trayecto desde la entrada hasta ese punto. Señala puertas, pasillos,
 
 ## Usa las medidas para filtrar opciones
 
-Castillo Baby mide 2.5 × 2 × 2 m, necesita 3.2 m de altura libre y está indicado para edades de 1 a 3 años. La ficha señala que puede usarse en interiores. Eso no convierte cualquier salón en un punto apto: compara las medidas publicadas con las del espacio que mediste y confirma que la superficie, el acceso y la toma eléctrica cumplen los requisitos.
+Castillo Baby mide 2.5 × 2 × 2 m, necesita 2.5 m de altura libre y está indicado para edades de 1 a 3 años. La ficha señala que puede usarse en interiores. Eso no convierte cualquier salón en un punto apto: compara las medidas publicadas con las del espacio que mediste y confirma que la superficie, el acceso y la toma eléctrica cumplen los requisitos.
 
 Esta tabla permite comparar modelos de distintas dimensiones antes de pedir una cotización. La capacidad no se estima con la tabla; se confirma al cotizar porque depende del peso y la edad de quienes usarán el inflable.
 
 | Modelo | Medidas | Altura libre | Edades | Precio neto | Interiores |
 | --- | --- | --- | --- | ---: | --- |
-| Castillo Baby | 2.5 × 2 × 2 m | 3.2 m | 1 a 3 años | $1,400 | Sí |
+| Castillo Baby | 2.5 × 2 × 2 m | 2.5 m | 1 a 3 años | $1,400 | Sí |
 | Gusanitos | 5 × 3 × 2.80 m | Se confirma al cotizar | 2 a 8 años | $1,600 | Sí |
 | Jungla | 5 × 3 × 2.50 m | 4.2 m | 3 a 8 años | $1,600 | No |
 | Castillo de Princesas | 5 × 3.30 × 3 m | 4.2 m | 2 a 10 años | $1,800 | No |
@@ -66,7 +66,7 @@ Cuando el área es para bebés, consulta la ficha de [Castillo Baby](/inflables/
 
 ### ¿Castillo Baby cabe en cualquier salón?
 
-No se debe asumir. Mide un área de 2.5 × 2 m y una altura libre de 3.2 m, además de comprobar la superficie plana, el acceso y la toma de corriente a menos de 20 m.
+No se debe asumir. Mide un área de 2.5 × 2 m y una altura libre de 2.5 m, además de comprobar la superficie plana, el acceso y la toma de corriente a menos de 20 m.
 
 ### ¿Puedo instalar sobre cemento?
 

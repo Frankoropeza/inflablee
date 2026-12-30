@@ -23,7 +23,7 @@ El [catálogo de INFLABLEE](/inflables/) indica las edades de cada modelo. [Cast
 
 ## Revisa medidas y altura libre
 
-Las medidas se publican como largo × ancho × alto. Además, revisa la altura libre: es el espacio necesario sobre el piso para instalar el inflable. Castillo Baby requiere 3.2 m; Gusanitos se confirma al cotizar; y los demás modelos publicados son para exteriores. La guía [qué inflable cabe en tu casa](/blog/que-inflable-cabe-en-tu-casa/) explica cómo tomar estas medidas.
+Las medidas se publican como largo × ancho × alto. Además, revisa la altura libre: es el espacio necesario sobre el piso para instalar el inflable. Castillo Baby requiere 2.5 m; Gusanitos se confirma al cotizar; y los demás modelos publicados son para exteriores. La guía [qué inflable cabe en tu casa](/blog/que-inflable-cabe-en-tu-casa/) explica cómo tomar estas medidas.
 
 ## Confirma requisitos antes de reservar
 

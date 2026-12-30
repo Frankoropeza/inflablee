@@ -6,7 +6,7 @@ cardDescription: "Planea la instalación de un inflable en Coyoacán con medidas
 pubDate: 2026-08-18
 author: "Equipo INFLABLEE"
 category: "Zonas"
-image: "../../assets/inflables/castillo-princesas/castillo-princesas-exterior-jardin.avif"
+image: "../../assets/inflables/castillo-princesas/castillo-princesas-pasto-resbaladilla.avif"
 tags: ["Coyoacán", "fiesta infantil", "inflables", "zona sur", "logística"]
 draft: false
 ---
@@ -19,7 +19,7 @@ Para una instalación segura, el área debe estar plana y despejada. Retira vidr
 
 La toma de corriente también es parte del recorrido. Debe ser de 110 V y quedar a menos de 20 m del área de instalación. Ubícala antes de elegir el punto para mesas, sillas o decoración. Así el espacio del inflable no compite con elementos que podrías mover después.
 
-![Castillo de Princesas instalado en un jardín para fiesta infantil](../../assets/inflables/castillo-princesas/castillo-princesas-exterior-jardin.avif)
+![Castillo de Princesas instalado en un jardín para fiesta infantil](../../assets/inflables/castillo-princesas/castillo-princesas-pasto-resbaladilla.avif)
 
 ## Compara medidas, altura y edades
 
@@ -27,7 +27,7 @@ El catálogo publica las medidas como largo por ancho por alto, además de la al
 
 | Modelo | Precio neto | Medidas | Altura libre | Edades | Interiores |
 | --- | ---: | --- | --- | --- | --- |
-| Castillo Baby | $1,400 | 2.5 × 2 × 2 m | 3.2 m | 1 a 3 años | Sí |
+| Castillo Baby | $1,400 | 2.5 × 2 × 2 m | 2.5 m | 1 a 3 años | Sí |
 | Gusanitos | $1,600 | 5 × 3 × 2.80 m | Se confirma al cotizar | 2 a 8 años | Sí |
 | Castillo de Princesas | $1,800 | 5 × 3.30 × 3 m | 4.2 m | 2 a 10 años | No |
 | Barco Pirata | $2,300 | 6 × 3.5 × 3.80 m | 5.2 m | 3 a 12 años | No |
