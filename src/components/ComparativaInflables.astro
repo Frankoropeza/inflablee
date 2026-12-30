@@ -1,0 +1,44 @@
+---
+// Tabla de los datos que deciden: los mismos de la ficha, uno junto a otro.
+import type { CollectionEntry } from "astro:content";
+import { medidasTexto } from "@/lib/medidas";
+interface Props {
+  modelos: CollectionEntry<"inflables">[];
+  titulo: string;
+  /** Modelo de la ficha abierta: se marca y no se enlaza a sí mismo. */
+  actual?: string;
+}
+const { modelos, titulo, actual } = Astro.props;
+---
+<div class="cmpi" role="region" aria-label={titulo} tabindex="0">
+  <table>
+    <caption>{titulo}</caption>
+    <thead><tr>
+      {["Modelo", "Medidas", "Altura libre", "Edades", "Bajo techo", "Instalación", "Desde"].map((t) => <th scope="col">{t}</th>)}
+    </tr></thead>
+    <tbody>
+      {modelos.map(({ id, data }) => (
+        <tr class:list={{ actual: id === actual }}>
+          <th scope="row">{id === actual ? <>{data.title} <small>(este modelo)</small></> : <a href={`/inflables/${id}/`}>{data.title}</a>}</th>
+          <td>{medidasTexto(data.medidas)}</td>
+          <td>{data.altura_libre}</td>
+          <td>{data.edades}</td>
+          <td>{data.interiores ? "Sí" : "No"}</td>
+          <td>{data.tiempo_instalacion}</td>
+          <td>${data.precio_desde.toLocaleString("en-US")} MXN</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .cmpi { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); background: var(--color-white); }
+  .cmpi:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 2px; }
+  table { width: 100%; min-width: 46rem; border-collapse: collapse; font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+  caption { padding: 1rem; text-align: left; font-size: var(--font-size-lg); font-weight: 800; color: var(--color-secondary); }
+  th, td { padding: .75rem 1rem; border-top: 1px solid var(--color-border); text-align: left; }
+  thead th { color: var(--color-text-light); white-space: nowrap; }
+  tbody th { position: sticky; left: 0; background: var(--color-white); }
+  .actual :is(th, td) { background: var(--color-accent-warm); }
+  a { color: var(--color-primary-text); }
+</style>

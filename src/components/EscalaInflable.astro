@@ -1,0 +1,40 @@
+---
+// Dibujo a escala: el inflable de lado, junto a una persona de 1.70 m. Las medidas
+// salen de la ficha; el contorno es un rectángulo, no la silueta del modelo.
+import { leerMedidas } from "@/lib/medidas";
+interface Props { nombre: string; medidas: string; alturaLibre: string }
+const { nombre, medidas, alturaLibre } = Astro.props;
+const m = leerMedidas(medidas);
+const libre = Number(alturaLibre.match(/^\d+(?:\.\d+)?/)?.[0]) || null;
+const PX = 40, PERSONA = 1.7;
+const izq = 62, der = 74, arriba = 26, piso = 34;
+const techo = Math.max(libre ?? 0, m.alto) * PX;
+const y0 = arriba + techo;
+const ancho = Math.max(izq + m.mayor * PX + der, 320);
+const alto = y0 + piso;
+const x = (v: number) => izq + v * PX;
+const y = (v: number) => y0 - v * PX;
+---
+<figure class="escala">
+  <svg viewBox={`0 0 ${ancho} ${alto}`} role="img" aria-label={`${nombre} junto a una persona de 1.70 m: ${m.mayor} m por su lado mayor y ${m.alto} m de alto${libre ? `; pide ${libre} m de altura libre` : ""}.`}>
+    {libre && <><line x1="8" x2={x(m.mayor) + 8} y1={y(libre)} y2={y(libre)} class="libre" /><text x="8" y={y(libre) - 8}>Altura libre: {libre} m</text></>}
+    <rect x={x(0)} y={y(m.alto)} width={m.mayor * PX} height={m.alto * PX} rx="8" class="cuerpo" />
+    <text x={x(m.mayor / 2)} y={y(m.alto / 2)} text-anchor="middle" class="nombre">{nombre}</text>
+    <g class="persona" transform={`translate(16 ${y(PERSONA)}) scale(${(PERSONA * PX) / 170})`}><circle cx="30" cy="12" r="12" /><path d="M18 28h24c8 0 12 5 12 12v44a5 5 0 0 1-10 0V46h-2v118a6 6 0 0 1-11 0V98h-2v66a6 6 0 0 1-11 0V46h-2v38a5 5 0 0 1-10 0V40c0-7 4-12 12-12z" /></g>
+    <line x1="8" x2={x(m.mayor) + 8} y1={y0} y2={y0} class="piso" />
+    <text x="6" y={y0 + 20}>1.70 m</text>
+    <text x={x(m.mayor / 2)} y={y0 + 20} text-anchor="middle">{m.mayor} m</text>
+    <text x={x(m.mayor) + 10} y={y(m.alto / 2) + 5}>{m.alto} m</text>
+  </svg>
+  <figcaption>Dibujo a escala con las medidas de la ficha. El otro lado mide {m.menor} m.</figcaption>
+</figure>
+<style>
+  .escala { margin: 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); background: var(--color-white); }
+  svg { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; }
+  text { font-size: 14px; font-weight: 600; fill: var(--color-secondary); }
+  .cuerpo { fill: var(--color-accent-warm); stroke: var(--color-primary-deep); stroke-width: 2; }
+  .persona { fill: var(--color-secondary); }
+  .libre { stroke: var(--color-text-light); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .piso { stroke: var(--color-secondary); stroke-width: 2; }
+  figcaption { margin-top: .75rem; font-size: var(--font-size-sm); color: var(--color-text-light); }
+</style>

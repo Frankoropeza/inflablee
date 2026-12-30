@@ -1,20 +1,36 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import FiltroCatalogo from "./FiltroCatalogo.astro";
 import InflableCard from "./InflableCard.astro";
 import { categoriaGradient } from "@/data/categorias";
+import { ESPACIOS, espaciosDonde } from "@/lib/medidas";
 
 interface Props {
   modelos: CollectionEntry<"inflables">[];
   id?: string;
+  /** Conteo y pregunta «¿Cuánto espacio tienes?». Solo en páginas de catálogo. */
+  filtro?: boolean;
 }
-const { modelos, id } = Astro.props;
+const { modelos, id, filtro = false } = Astro.props;
 const capacidadComun = modelos[0]?.data.capacidad;
 const compartir = modelos.length > 0 && modelos.every(({ data }) => data.capacidad === capacidadComun);
+const espacios = ESPACIOS.map((e) => ({
+  valor: e.clave, etiqueta: e.etiqueta,
+  n: modelos.filter(({ data }) => espaciosDonde(data.medidas).includes(e.clave)).length,
+// Una opción que no muestra nada, o que muestra lo mismo que «Todos», no ayuda a elegir.
+})).filter((e, i, a) => e.n > 0 && e.n < modelos.length && e.n !== a[i - 1]?.n);
+const facetas = filtro && espacios.length > 0
+  ? [{ clave: "espacio", etiqueta: "¿Cuánto espacio tienes?", todos: "Todos", opciones: espacios }]
+  : [];
+const nota = facetas.length > 0
+  ? "El filtro compara el largo y el ancho del inflable. Deja espacio alrededor y revisa la altura libre en la ficha."
+  : undefined;
+const Marco = filtro && modelos.length > 0 ? FiltroCatalogo : "div";
+const marco = Marco === "div" ? {} : { id: "catalogo-modelos", total: modelos.length, facetas, nota };
 ---
-<div class="reticula" id={id}>
-  {modelos.map(({ id, data }) => (
-    <InflableCard {...data} slug={id} gradient={categoriaGradient(data.categoria)}
-      capacidad={compartir ? undefined : data.capacidad} />
-  ))}
-</div>
-{compartir && <p class="capacidad-comun"><strong>Capacidad:</strong> {capacidadComun}.</p>}
+<Marco {...(marco as any)}>
+  <div class="reticula reticula--modelos" id={id}>
+    {modelos.map(({ id, data }) => <InflableCard {...data} slug={id} gradient={categoriaGradient(data.categoria)} />)}
+  </div>
+  {compartir && <p class="capacidad-comun"><strong>Capacidad:</strong> {capacidadComun}.</p>}
+</Marco>

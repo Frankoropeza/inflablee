@@ -3,8 +3,8 @@ import Prosa from "@/components/Prosa.astro";
 import { getCollection, render } from "astro:content";
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHero from "@/components/PageHero.astro";
+import ComparativaInflables from "@/components/ComparativaInflables.astro";
 import GrillaInflables from "@/components/GrillaInflables.astro";
-import SectionHeader from "@/components/SectionHeader.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
 import { CATEGORIAS } from "@/data/categorias";
@@ -24,8 +24,19 @@ const schema = { "@context": "https://schema.org", "@type": "ItemList", name: ca
 
 <PageLayout title={pagina.data.title} description={pagina.data.description} schema={schema} noindex={inflables.length === 0} breadcrumbs={[{ name: "Inicio", href: "/" }, { name: "Inflables", href: "/inflables/" }, { name: categoria.label }]}>
   <main id="contenido-principal">
-    <PageHero eyebrow={pagina.data.eyebrow} title={pagina.data.heroTitle} desc={pagina.data.heroDescription} stats={pagina.data.heroStats} ctas={[{ href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, quiero cotizar ${categoria.label}.`)}`, label: pagina.data.primaryCta, variant: "primary" }, { href: "/inflables/", label: "Catálogo de inflables", variant: "outline" }]} />
-    <section class="prod-catalog"><div class="container"><SectionHeader title={pagina.data.catalogTitle} subtitle={pagina.data.catalogDescription} />{categoria.slug === "juegos-interactivos" && inflables.length === 0 && <p class="prod-catalog__vacio">Todavía no tenemos juegos interactivos publicados en el catálogo. Escríbenos por WhatsApp y te decimos qué hay disponible para la fecha de tu evento.</p>}<GrillaInflables modelos={inflables} /></div></section>
+    <PageHero eyebrow={pagina.data.eyebrow} title={pagina.data.heroTitle} desc={pagina.data.heroDescription} compacto />
+    <section class="prod-catalog prod-catalog--primero"><div class="container">
+      <h2 class="prod-catalog__titulo">{pagina.data.catalogTitle}</h2>
+      {inflables.length === 0 && <p class="prod-catalog__vacio">Todavía no tenemos juegos interactivos publicados en el catálogo. Escríbenos por WhatsApp y te decimos qué hay disponible para la fecha de tu evento.</p>}
+      <GrillaInflables modelos={inflables} filtro />
+      {inflables.length > 1 && <div class="prod-catalog__comparar"><ComparativaInflables modelos={inflables} titulo={`${categoria.label}, comparados`} /></div>}
+      <p>{pagina.data.catalogDescription}</p>
+      {pagina.data.heroStats && <ul class="prod-catalog__acciones">{pagina.data.heroStats.map((d) => <li><strong>{d.value}</strong> {d.label}</li>)}</ul>}
+      <p class="prod-catalog__acciones">
+        <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, quiero cotizar ${categoria.label}.`)}`} class="btn btn--primary">{pagina.data.primaryCta}</a>
+        <a href="/inflables/" class="btn btn--outline">Catálogo de inflables</a>
+      </p>
+    </div></section>
     {pagina.data.faq === "castillos" && (
       <div class="container">
         <h2>¿Qué castillo cabe en tu salón?</h2>

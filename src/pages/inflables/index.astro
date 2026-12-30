@@ -3,6 +3,7 @@ import InflableBanners from "@/components/InflableBanners.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
+import ComparativaInflables from "@/components/ComparativaInflables.astro";
 import GrillaInflables from "@/components/GrillaInflables.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
@@ -41,14 +42,7 @@ const schema = inflables.map(i => ({
       eyebrow="Catálogo de inflables"
       title={`Renta de inflables en\n<span>CDMX y Edomex</span>`}
       desc="Consulta medidas, edades, altura libre e instalación de cada modelo antes de cotizar."
-      ctas={[
-        { href: waUrl("Hola INFLABLEE, quiero cotizar inflables para mi evento."), label: "Cotizar ahora", variant: "primary" },
-        { href: "#categorias", label: "Categorías de inflables", variant: "outline" },
-      ]}
-      stats={[
-        { value: String(categorias.length), label: "Categorías" },
-        { value: String(inflables.length), label: "Modelos publicados" },
-      ]}
+      compacto
     />
 
     <!-- Filtro por categorías -->
@@ -64,13 +58,12 @@ const schema = inflables.map(i => ({
     </nav>
 
     <!-- Catálogo -->
-    <section class="prod-catalog">
+    <section class="prod-catalog prod-catalog--primero">
       <div class="container">
-        <SectionHeader
-          title="Precios y medidas de los inflables en renta"
-          subtitle="Haz clic en cualquier inflable para ver detalles o cotizar directamente por WhatsApp."
-        />
-        <GrillaInflables modelos={inflables} id="todos" />
+        <h2 class="prod-catalog__titulo">Precios y medidas de los inflables en renta</h2>
+        <GrillaInflables modelos={inflables} id="todos" filtro />
+        <div class="prod-catalog__comparar"><ComparativaInflables modelos={inflables} titulo="Todos los modelos, comparados" /></div>
+        <p class="prod-catalog__acciones"><a href={waUrl("Hola INFLABLEE, quiero cotizar inflables para mi evento.")} class="btn btn--primary">Cotizar por WhatsApp</a></p>
       </div>
     </section>
 

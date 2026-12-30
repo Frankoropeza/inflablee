@@ -17,6 +17,8 @@ export interface Props {
  stats?:  StatItem[];
  ctas?:  Cta[];
  size?:  "normal" | "lg";
+ /** Páginas de catálogo: título y una línea, para que los productos se vean al abrir. */
+ compacto?:  boolean;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
  stats,
  ctas,
  size = "normal",
+ compacto = false,
 } = Astro.props;
 
 // El título admite "\n" como salto de línea y <span>…</span> para la palabra acentuada.
@@ -44,7 +47,7 @@ const metrics = (stats && stats.length > 0)
  : [];
 ---
 
-<section class={`page-hero-std${size === "lg" ? " page-hero-std--lg" : ""}`}>
+<section class={`page-hero-std${size === "lg" ? " page-hero-std--lg" : ""}${compacto ? " page-hero-std--compacto" : ""}`}>
  <div class="container">
  <div class={`page-hero-std__inner${desc2 ? "" : " page-hero-std__inner--solo"}`}>
 

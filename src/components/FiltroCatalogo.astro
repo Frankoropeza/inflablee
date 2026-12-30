@@ -1,0 +1,95 @@
+---
+// ============================================================================
+// FiltroCatalogo.astro — Conteo y filtros de un catálogo, sin JavaScript.
+// ----------------------------------------------------------------------------
+// La lista completa siempre está en el HTML, con enlaces normales (CAT-03). Cada
+// producto lleva `data-item` y un atributo `data-<clave>` con sus valores separados
+// por espacios. El navegador esconde los que no coinciden con :has() y cuenta los
+// visibles con un contador CSS: no hay direcciones nuevas ni código que cargar.
+// Un navegador sin :has() no pinta los controles y muestra todo.
+// ============================================================================
+export interface OpcionFiltro { valor: string; etiqueta: string; n: number }
+export interface Faceta {
+  clave: string;
+  etiqueta: string;
+  /** Texto de la opción que muestra todo. */
+  todos: string;
+  opciones: OpcionFiltro[];
+  /** `botones` para una sola pregunta; `lista` cuando hay varias. */
+  forma?: "botones" | "lista";
+}
+interface Props {
+  id: string;
+  total: number;
+  /** Plural de lo que se cuenta: «Modelos». */
+  nombre?: string;
+  facetas?: Faceta[];
+  nota?: string;
+}
+const { id, total, nombre = "Modelos", facetas = [], nota } = Astro.props;
+const seguro = (t: string) => {
+  if (!/^[a-z0-9-]+$/.test(t)) throw new Error(`FiltroCatalogo: valor no válido «${t}»`);
+  return t;
+};
+const reglas = facetas
+  .flatMap((f) => f.opciones.map((o) => {
+    const [k, v] = [seguro(f.clave), seguro(o.valor)];
+    return `#${id}:has(#${id}-${k}-${v}:checked) [data-${k}]:not([data-${k}~="${v}"]){display:none}`;
+  }))
+  .join("");
+---
+<div class="fc" id={id}>
+  {reglas && <style is:inline set:html={reglas}></style>}
+  {facetas.length > 0 && (
+    <form class="fc__barra" autocomplete="off" aria-label={`Filtrar ${nombre.toLowerCase()}`}>
+      {facetas.map((f) => f.forma === "lista" ? (
+        <label class="fc__campo">
+          <span>{f.etiqueta}</span>
+          <select>
+            <option value="" selected>{f.todos}</option>
+            {f.opciones.map((o) => <option id={`${id}-${f.clave}-${o.valor}`} value={o.valor}>{o.etiqueta} ({o.n})</option>)}
+          </select>
+        </label>
+      ) : (
+        <fieldset class="fc__grupo">
+          <legend>{f.etiqueta}</legend>
+          <label class="fc__boton"><input type="radio" name={`${id}-${f.clave}`} value="" checked /><span>{f.todos}</span></label>
+          {f.opciones.map((o) => (
+            <label class="fc__boton">
+              <input type="radio" id={`${id}-${f.clave}-${o.valor}`} name={`${id}-${f.clave}`} value={o.valor} />
+              <span>{o.etiqueta} <small>({o.n})</small></span>
+            </label>
+          ))}
+        </fieldset>
+      ))}
+      <button type="reset" class="fc__quitar">Quitar filtros</button>
+    </form>
+  )}
+  <div class="fc__lista"><slot /></div>
+  <p class="fc__conteo">{nombre} a la vista: <b class="fc__n" data-total={total}></b> de {total}</p>
+  {nota && <p class="fc__nota">{nota}</p>}
+</div>
+
+<style>
+  .fc { display: grid; gap: var(--spacing-md); counter-reset: visibles; }
+  .fc__lista { order: 3; min-width: 0; }
+  .fc__lista :global([data-item]) { counter-increment: visibles; }
+  .fc__conteo { order: 2; margin: 0; font-size: var(--font-size-base); color: var(--color-text-light); }
+  .fc__n { color: var(--color-secondary); }
+  .fc__n::before { content: counter(visibles); }
+  .fc__nota { order: 4; margin: 0; font-size: var(--font-size-sm); color: var(--color-text-light); }
+  .fc__barra { order: 1; display: none; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin: 0; }
+  @supports selector(:has(*)) { .fc__barra { display: flex; } }
+  .fc__grupo { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .fc__grupo legend { margin-bottom: .5rem; padding: 0; font-weight: 700; color: var(--color-secondary); }
+  .fc__boton { position: relative; cursor: pointer; }
+  .fc__boton input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .fc__boton span { display: flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 .9rem; border: 1.5px solid var(--color-border); border-radius: 999px; background: var(--color-white); font-size: var(--font-size-sm); font-weight: 600; color: var(--color-secondary); }
+  .fc__boton input:checked + span { border-color: var(--color-secondary); background: var(--color-secondary); color: #fff; }
+  .fc__boton input:focus-visible + span { outline: 3px solid var(--color-primary-dark); outline-offset: 2px; }
+  .fc__campo { display: grid; gap: .3rem; font-size: var(--font-size-sm); font-weight: 700; color: var(--color-secondary); }
+  .fc__campo select { min-height: 44px; padding: 0 .75rem; border: 1.5px solid var(--color-border); border-radius: var(--border-radius); background: var(--color-white); color: inherit; font: inherit; font-size: 1rem; }
+  .fc__quitar { display: none; min-height: 44px; padding: 0 .5rem; border: 0; background: none; color: var(--color-primary-text); font: inherit; font-size: var(--font-size-sm); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .fc__barra:has(input:not([value=""]):checked, option:not([value=""]):checked) .fc__quitar { display: block; }
+  @media (max-width: 640px) { .fc__grupo { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--container-pad) * -1); padding: 3px var(--container-pad); } .fc__grupo legend { position: sticky; left: 0; } .fc__boton { flex: none; } }
+</style>

@@ -5,11 +5,15 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
+import BarraFicha from "@/components/BarraFicha.astro";
+import ComparativaInflables from "@/components/ComparativaInflables.astro";
+import EscalaInflable from "@/components/EscalaInflable.astro";
 import GrillaInflables from "@/components/GrillaInflables.astro";
 import { SITE } from "@/data/site";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { Image, getImage } from "astro:assets";
 import { categoriaColorDeep, categoriaLabel } from "@/data/categorias";
+import { leerMedidas, medidasTexto } from "@/lib/medidas";
 import "@/styles/inflable-detail.css";
 export async function getStaticPaths() {
   const inflables = await getCollection("inflables");
@@ -24,10 +28,19 @@ interface Props {
 const { inflable } = Astro.props;
 const { Content } = await render(inflable);
 const todosInflables = await getCollection("inflables");
+// Los más parecidos primero: misma familia y, después, superficie más cercana.
+const area = (i: CollectionEntry<"inflables">) => { const m = leerMedidas(i.data.medidas); return m.mayor * m.menor; };
 const relacionados = todosInflables
-  .filter(i => i.data.categoria === inflable.data.categoria && i.id !== inflable.id)
+  .filter(i => i.id !== inflable.id)
+  .sort((a, b) =>
+    Number(b.data.categoria === inflable.data.categoria) - Number(a.data.categoria === inflable.data.categoria)
+    || Math.abs(area(a) - area(inflable)) - Math.abs(area(b) - area(inflable))
+    || a.data.order - b.data.order)
   .slice(0, 3);
 const waText = encodeURIComponent(`Hola INFLABLEE, me interesa rentar: ${inflable.data.title}. ¿Cuál es la disponibilidad y precio exacto?`);
+const waHref = `https://wa.me/${SITE.whatsapp}?text=${waText}`;
+const precio = `$${inflable.data.precio_desde.toLocaleString("en-US")} MXN`;
+const d = inflable.data;
 const catColor = categoriaColorDeep(inflable.data.categoria);
 const catLabel = categoriaLabel(inflable.data.categoria);
 const imagenes = inflable.data.imagenes.map(foto =>
@@ -74,6 +87,10 @@ const schema = {
     <section class="idetail">
       <div class="container">
         <div class="idetail__inner">
+          <header class="idetail__cabeza">
+            <span class="idetail__cat" style={`color:${catColor};`}>{catLabel}</span>
+            <h1 class="idetail__title">Renta de {d.title} en CDMX</h1>
+          </header>
           <div class="idetail__gallery">
             {mainImage ? (
               <div class="idetail__main-img-wrap">
@@ -126,72 +143,69 @@ const schema = {
                 ))}
               </div>
             )}
-            <dl class="idetail__strip">
-              {[
-                ["Medidas", inflable.data.medidas], ["Edades", inflable.data.edades],
-                ["Altura libre", inflable.data.altura_libre], ["Tamaño", inflable.data.tamano],
-                ["Instalación", inflable.data.tiempo_instalacion], ["Interiores", inflable.data.interiores ? "Sí" : "No"],
-                ["Capacidad", inflable.data.capacidad], ["Desde", `$${inflable.data.precio_desde.toLocaleString()} MXN`],
-              ].map(([etiqueta, valor]) => (
-                <div class="idetail__strip-item"><dt class="idetail__strip-label">{etiqueta}</dt><dd class="idetail__strip-value">{valor}</dd></div>
-              ))}
-            </dl>
           </div>
           <div class="idetail__content">
-            <span class="idetail__cat" style={`color:${catColor};`}>
-              {catLabel}
-            </span>
-            <h1 class="idetail__title">Renta de {inflable.data.title} en CDMX</h1>
-            <p class="idetail__desc">{inflable.data.descripcion}</p>
-            <div class="idetail__price-box">
-              <span class="idetail__price-from">Precio desde</span>
-              <span class="idetail__price">${inflable.data.precio_desde.toLocaleString()} <small>MXN</small></span>
-              <span class="idetail__price-note">{SITE.comercial.iva}</span>
-            </div>
-            <div class="idetail__includes">
-              <h2 class="idetail__includes-title">¿Qué incluye tu renta?</h2>
-              <ul class="idetail__includes-list">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  {SITE.comercial.incluye[0]}
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  {SITE.comercial.incluye[1]}
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  {SITE.comercial.incluye[2]}
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  {SITE.comercial.incluye[3]}
-                </li>
-              </ul>
-              <h2 class="idetail__includes-title">Envío y supervisión</h2>
-              <p class="idetail__price-note">{SITE.comercial.envio.sinCosto} {SITE.comercial.envio.cdmx} {SITE.comercial.envio.edomex}</p>
-              <p class="idetail__price-note">{SITE.comercial.supervisor}</p>
-            </div>
-            <div class="idetail__actions">
-              <a
-                href={`https://wa.me/${SITE.whatsapp}?text=${waText}`}
-                class="btn btn--success idetail__cta"
-                target="_blank"
-                rel="noopener"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                Cotizar por WhatsApp
-              </a>
-              <a href="/cotizar/" class="btn btn--outline">Cotizar por formulario</a>
-              <a href="/inflables/" class="btn btn--outline">← Catálogo</a>
-            </div>
+            <p class="idetail__precio"><span>Desde</span> <span class="idetail__price">{precio}</span> <span>por evento</span></p>
+            <p class="idetail__desc">{d.descripcion}</p>
+            <dl class="idetail__datos">
+              {[
+                ["Medidas", medidasTexto(d.medidas)], ["Altura libre", d.altura_libre],
+                ["Edades", d.edades], ["Bajo techo", d.interiores ? "Sí" : "No"],
+              ].map(([etiqueta, valor]) => <div><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}
+            </dl>
+            <a href={waHref} class="btn btn--success idetail__cta" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Cotizar por WhatsApp
+            </a>
+            <p class="idetail__otros"><a href="/cotizar/">Formulario de cotización</a> <a href="/inflables/">Catálogo de inflables</a></p>
+            <p class="idetail__price-note">El precio final depende de la zona de entrega. {SITE.comercial.iva}</p>
           </div>
         </div>
-        {Content && (
-          <div class="idetail__prose">
-            <Prosa contenido={Content} />
-          </div>
-        )}
+      </div>
+    </section>
+
+    <section class="idetail-bloque">
+      <div class="container idetail-bloque__dos">
+        <div>
+          <h2>¿Cabe en tu espacio?</h2>
+          <EscalaInflable nombre={d.title} medidas={d.medidas} alturaLibre={d.altura_libre} />
+        </div>
+        <div>
+          <h2>Datos técnicos</h2>
+          <table class="idetail__tabla"><tbody>
+            {[
+              ["Medidas (largo, ancho y alto)", medidasTexto(d.medidas)], ["Altura libre necesaria", d.altura_libre],
+              ["Tamaño", d.tamano], ["Edades recomendadas", d.edades], ["Capacidad", d.capacidad],
+              ["Instalación bajo techo", d.interiores ? "Sí" : "No"], ["Tiempo de instalación", d.tiempo_instalacion],
+              ["Precio", `Desde ${precio} por evento`],
+            ].map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="idetail-bloque idetail-bloque--alt">
+      <div class="container idetail-bloque__dos">
+        <div>
+          <h2>¿Qué incluye tu renta?</h2>
+          <ul class="idetail__lista">{SITE.comercial.incluye.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div>
+          <h2>Qué debes confirmar</h2>
+          <ul class="idetail__lista idetail__lista--confirmar">
+            {SITE.comercial.requisitos.map((x) => <li>{x}</li>)}
+            <li>{SITE.comercial.supervisor}</li>
+          </ul>
+          <h3>Costo de envío</h3>
+          <p>{SITE.comercial.envio.sinCosto} {SITE.comercial.envio.cdmx} {SITE.comercial.envio.edomex}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="idetail-bloque">
+      <div class="container">
+        <ComparativaInflables modelos={[inflable, ...relacionados]} actual={inflable.id} titulo={`${d.title} frente a los modelos más parecidos`} />
+        {Content && <div class="idetail__prose"><Prosa contenido={Content} /></div>}
       </div>
     </section>
     {segundo && (
@@ -243,6 +257,7 @@ const schema = {
     <div class="container"><InflableBanners excluir={inflable.id} /></div>
     <CTABanner />
     <LeadCapture />
+    <BarraFicha nombre={d.title} precio={`Desde ${precio}`} href={waHref} />
   </main>
 </PageLayout>
 

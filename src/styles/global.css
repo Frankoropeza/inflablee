@@ -312,6 +312,11 @@ pre, code {
 }
 .page-hero-std--lg { padding: calc(var(--spacing-3xl) * 1.35) 0; }
 
+/* Catálogos: solo título y una línea, para que el primer producto se vea al abrir. */
+.page-hero-std--compacto { padding: var(--spacing-xl) 0; }
+.page-hero-std--compacto .page-hero-std__eyebrow { display: none; }
+.page-hero-std--compacto .page-hero-std__desc { margin: 0; font-size: var(--font-size-base); line-height: 1.5; }
+
 /* Grid 2 columnas: igual que hero__inner del index */
 .page-hero-std__inner {
   display: grid;
@@ -513,6 +518,12 @@ pre, code {
 
 /* ── Catálogo grid ────────────────────────── */
 .prod-catalog { padding: var(--spacing-3xl) 0; background: var(--color-accent); }
+
+.prod-catalog--primero { padding-top: var(--spacing-lg); }
+.prod-catalog__titulo { margin: 0 0 var(--spacing-md); font-size: var(--font-size-xl); font-weight: 800; color: var(--color-secondary); }
+.prod-catalog__comparar { margin-top: var(--spacing-2xl); }
+.prod-catalog__acciones { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: var(--spacing-xl); }
+@media (max-width: 640px) { .page-hero-std--compacto { padding: var(--spacing-md) 0; } .prod-catalog--primero { padding-top: var(--spacing-md); } }
 
 /* ── Grid de servicios ── */
 .svc-list {
