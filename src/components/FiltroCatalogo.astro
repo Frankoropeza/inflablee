@@ -45,13 +45,13 @@ const reglas = facetas
       {facetas.map((f) => f.forma === "lista" ? (
         <label class="fc__campo">
           <span>{f.etiqueta}</span>
-          <select>
+          <select data-filtro={f.clave}>
             <option value="" selected>{f.todos}</option>
             {f.opciones.map((o) => <option id={`${id}-${f.clave}-${o.valor}`} value={o.valor}>{o.etiqueta} ({o.n})</option>)}
           </select>
         </label>
       ) : (
-        <fieldset class="fc__grupo">
+        <fieldset class="fc__grupo" data-filtro={f.clave}>
           <legend>{f.etiqueta}</legend>
           <label class="fc__boton"><input type="radio" name={`${id}-${f.clave}`} value="" checked /><span>{f.todos}</span></label>
           {f.opciones.map((o) => (
