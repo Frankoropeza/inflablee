@@ -1,0 +1,20 @@
+---
+// Qué es cada modelo, en una frase. La tarjeta lleva los datos que se comparan; la descripción va aquí.
+import type { CollectionEntry } from "astro:content";
+interface Props { modelos: CollectionEntry<"inflables">[] }
+const { modelos } = Astro.props;
+---
+<dl class="desci">
+  {modelos.map(({ id, data }) => (
+    <div>
+      <dt><a href={`/inflables/${id}/`}>{data.title}</a></dt>
+      <dd>{data.descripcion}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  .desci { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem 2rem; margin: 2rem 0; }
+  dt { font-weight: 700; }
+  dt a { color: var(--color-primary-text); }
+  dd { margin: .25rem 0 0; line-height: 1.55; }
+</style>

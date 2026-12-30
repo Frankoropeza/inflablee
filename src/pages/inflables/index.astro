@@ -4,6 +4,7 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import ComparativaInflables from "@/components/ComparativaInflables.astro";
+import DescripcionesInflables from "@/components/DescripcionesInflables.astro";
 import GrillaInflables from "@/components/GrillaInflables.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
@@ -63,6 +64,7 @@ const schema = inflables.map(i => ({
         <h2 class="prod-catalog__titulo">Precios y medidas de los inflables en renta</h2>
         <GrillaInflables modelos={inflables} id="todos" filtro />
         <div class="prod-catalog__comparar"><ComparativaInflables modelos={inflables} titulo="Todos los modelos, comparados" /></div>
+        <DescripcionesInflables modelos={inflables} />
       </div>
     </section>
 

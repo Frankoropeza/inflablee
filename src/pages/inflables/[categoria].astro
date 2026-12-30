@@ -4,6 +4,7 @@ import { getCollection, render } from "astro:content";
 import PageLayout from "@/layouts/PageLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import ComparativaInflables from "@/components/ComparativaInflables.astro";
+import DescripcionesInflables from "@/components/DescripcionesInflables.astro";
 import GrillaInflables from "@/components/GrillaInflables.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
@@ -30,6 +31,7 @@ const schema = { "@context": "https://schema.org", "@type": "ItemList", name: ca
       {inflables.length === 0 && <p class="prod-catalog__vacio">Todavía no tenemos juegos interactivos publicados en el catálogo. Escríbenos por WhatsApp y te decimos qué hay disponible para la fecha de tu evento.</p>}
       <GrillaInflables modelos={inflables} filtro />
       {inflables.length > 1 && <div class="prod-catalog__comparar"><ComparativaInflables modelos={inflables} titulo={`${categoria.label}, comparados`} /></div>}
+      {inflables.length > 0 && <DescripcionesInflables modelos={inflables} />}
       <p>{pagina.data.catalogDescription}</p>
       {pagina.data.heroStats && <ul class="prod-catalog__acciones">{pagina.data.heroStats.map((d) => <li><strong>{d.value}</strong> {d.label}</li>)}</ul>}
       <p class="prod-catalog__acciones">
