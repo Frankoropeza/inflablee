@@ -5,14 +5,13 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
-import BarraFicha from "@/components/BarraFicha.astro";
 import ComparativaInflables from "@/components/ComparativaInflables.astro";
 import EscalaInflable from "@/components/EscalaInflable.astro";
 import GrillaInflables from "@/components/GrillaInflables.astro";
 import { SITE } from "@/data/site";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { Image, getImage } from "astro:assets";
-import { categoriaColorDeep, categoriaLabel } from "@/data/categorias";
+import { categoriaColorDeep, categoriaLabel, getCategoria } from "@/data/categorias";
 import { leerMedidas, medidasTexto } from "@/lib/medidas";
 import "@/styles/inflable-detail.css";
 export async function getStaticPaths() {
@@ -41,6 +40,7 @@ const waText = encodeURIComponent(`Hola INFLABLEE, me interesa rentar: ${inflabl
 const waHref = `https://wa.me/${SITE.whatsapp}?text=${waText}`;
 const precio = `$${inflable.data.precio_desde.toLocaleString("en-US")} MXN`;
 const d = inflable.data;
+const familia = getCategoria(d.categoria);
 const catColor = categoriaColorDeep(inflable.data.categoria);
 const catLabel = categoriaLabel(inflable.data.categoria);
 const imagenes = inflable.data.imagenes.map(foto =>
@@ -153,11 +153,13 @@ const schema = {
                 ["Edades", d.edades], ["Bajo techo", d.interiores ? "Sí" : "No"],
               ].map(([etiqueta, valor]) => <div><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}
             </dl>
-            <a href={waHref} class="btn btn--success idetail__cta" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Cotizar por WhatsApp
-            </a>
-            <p class="idetail__otros"><a href="/cotizar/">Formulario de cotización</a> <a href="/inflables/">Catálogo de inflables</a></p>
+            {/* Caminos para seguir viendo el catálogo; el contacto va al final de la ficha. */}
+            <ul class="idetail__caminos">
+              {relacionados.length > 0 && <li><a href="#comparativa">Comparativa con modelos parecidos</a></li>}
+              {familia && <li><a href={`/inflables/${familia.slug}/`}>{familia.label}</a></li>}
+              <li><a href="/blog/que-inflable-cabe-en-tu-casa/">Qué inflable cabe en tu casa</a></li>
+              <li><a href="/inflables/">Catálogo de inflables</a></li>
+            </ul>
             <p class="idetail__price-note">El precio final depende de la zona de entrega. {SITE.comercial.iva}</p>
           </div>
         </div>
@@ -202,7 +204,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="idetail-bloque">
+    <section class="idetail-bloque" id="comparativa">
       <div class="container">
         <ComparativaInflables modelos={[inflable, ...relacionados]} actual={inflable.id} titulo={`${d.title} frente a los modelos más parecidos`} />
         {Content && <div class="idetail__prose"><Prosa contenido={Content} /></div>}
@@ -229,16 +231,6 @@ const schema = {
               </li>
             ))}
           </ul>
-          <p class="segundo__cta">
-            <a
-              href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, me interesa rentar el ${segundo.titulo.toLowerCase()}${segundo.detalle_whatsapp ? ` ${segundo.detalle_whatsapp}` : ""}.`)}`}
-              class="btn btn--success"
-              target="_blank"
-              rel="noopener"
-            >
-              Cotizar {segundo.titulo.toLowerCase()}
-            </a>
-          </p>
         </div>
       </section>
     )}
@@ -255,9 +247,15 @@ const schema = {
     )}
 
     <div class="container"><InflableBanners excluir={inflable.id} /></div>
-    <CTABanner />
+    <CTABanner
+      eyebrow=""
+      title={`Cotización de ${d.title}`}
+      subtitle={`Desde ${precio} por evento. El precio final depende de la zona de entrega.`}
+      primaryHref={waHref}
+      secondaryText="Formulario de cotización"
+      secondaryHref="/cotizar/"
+    />
     <LeadCapture />
-    <BarraFicha nombre={d.title} precio={`Desde ${precio}`} href={waHref} />
   </main>
 </PageLayout>
 

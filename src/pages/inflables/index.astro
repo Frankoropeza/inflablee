@@ -7,7 +7,7 @@ import ComparativaInflables from "@/components/ComparativaInflables.astro";
 import GrillaInflables from "@/components/GrillaInflables.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import LeadCapture from "@/components/LeadCapture.astro";
-import { SITE, waUrl } from "@/config/site";
+import { SITE } from "@/config/site";
 import { getCollection } from "astro:content";
 import { CATEGORIAS } from "@/data/categorias";
 
@@ -63,7 +63,6 @@ const schema = inflables.map(i => ({
         <h2 class="prod-catalog__titulo">Precios y medidas de los inflables en renta</h2>
         <GrillaInflables modelos={inflables} id="todos" filtro />
         <div class="prod-catalog__comparar"><ComparativaInflables modelos={inflables} titulo="Todos los modelos, comparados" /></div>
-        <p class="prod-catalog__acciones"><a href={waUrl("Hola INFLABLEE, quiero cotizar inflables para mi evento.")} class="btn btn--primary">Cotizar por WhatsApp</a></p>
       </div>
     </section>
 

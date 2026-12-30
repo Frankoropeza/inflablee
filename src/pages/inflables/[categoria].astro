@@ -33,7 +33,6 @@ const schema = { "@context": "https://schema.org", "@type": "ItemList", name: ca
       <p>{pagina.data.catalogDescription}</p>
       {pagina.data.heroStats && <ul class="prod-catalog__acciones">{pagina.data.heroStats.map((d) => <li><strong>{d.value}</strong> {d.label}</li>)}</ul>}
       <p class="prod-catalog__acciones">
-        <a href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, quiero cotizar ${categoria.label}.`)}`} class="btn btn--primary">{pagina.data.primaryCta}</a>
         <a href="/inflables/" class="btn btn--outline">Catálogo de inflables</a>
       </p>
     </div></section>

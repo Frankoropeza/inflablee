@@ -132,26 +132,9 @@
   gap: 0.625rem;
   margin-top: auto;
 }
-.inflable-card__btn-wa {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.75rem 1rem;
-  background: var(--color-wa);
-  color: var(--color-wa-text);
-  border-radius: var(--border-radius);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  text-decoration: none;
-  transition: background var(--transition-fast), transform var(--transition-fast);
-}
-.inflable-card__btn-wa:hover {
-  background: #1da851;
-  transform: translateY(-1px);
-}
 .inflable-card__btn-detail {
+  flex: 1;
+  text-align: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;
