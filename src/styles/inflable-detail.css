@@ -227,4 +227,5 @@
 .segundo { padding: var(--spacing-3xl) 0; }
 .segundo__fotos { margin-top: var(--spacing-xl); }
 .segundo__foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--border-radius-lg); }
+.segundo__pie { margin: 0.4rem 0 0; font-size: 0.875rem; }
 .segundo__cta { margin-top: var(--spacing-xl); text-align: center; }

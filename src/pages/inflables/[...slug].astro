@@ -211,12 +211,13 @@ const schema = {
                   decoding="async"
                   class="segundo__foto"
                 />
+                {foto.pie && <p class="segundo__pie">{foto.pie}</p>}
               </li>
             ))}
           </ul>
           <p class="segundo__cta">
             <a
-              href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, me interesa rentar el ${segundo.titulo.toLowerCase()} (torres de colores, sin rampa).`)}`}
+              href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, me interesa rentar el ${segundo.titulo.toLowerCase()}${segundo.detalle_whatsapp ? ` ${segundo.detalle_whatsapp}` : ""}.`)}`}
               class="btn btn--success"
               target="_blank"
               rel="noopener"

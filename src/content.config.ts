@@ -80,7 +80,8 @@ const inflables = defineCollection({
     segundo_modelo: z.object({
       titulo: z.string(),
       descripcion: z.string(),
-      imagenes: z.array(z.object({ src: image(), alt: z.string() })).min(1),
+      detalle_whatsapp: z.string().optional(),
+      imagenes: z.array(z.object({ src: image(), alt: z.string(), pie: z.string().optional() })).min(1),
     }).optional(),
     disponible: z.boolean().default(true),
     featured: z.boolean().default(false),
