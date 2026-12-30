@@ -41,7 +41,7 @@ const reglas = facetas
 <div class="fc" id={id}>
   {reglas && <style is:inline set:html={reglas}></style>}
   {facetas.length > 0 && (
-    <form class="fc__barra" autocomplete="off" aria-label={`Filtrar ${nombre.toLowerCase()}`}>
+    <form class="fc__barra" aria-label={`Filtrar ${nombre.toLowerCase()}`}>
       {facetas.map((f) => f.forma === "lista" ? (
         <label class="fc__campo">
           <span>{f.etiqueta}</span>

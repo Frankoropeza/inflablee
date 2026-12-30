@@ -1,8 +1,11 @@
 ---
 import { getCollection } from "astro:content";
-import GrillaInflables from "@/components/GrillaInflables.astro";
+import TarjetaPortada from "./TarjetaPortada.astro";
+import { categoriaGradient } from "@/data/categorias";
 
 const inflables = (await getCollection("inflables")).filter((inflable) => inflable.data.disponible).sort((a, b) => a.data.order - b.data.order);
+const capacidadComun = inflables[0]?.data.capacidad;
+const compartir = inflables.every(({ data }) => data.capacidad === capacidadComun);
 ---
 
     <section class="seccion seccion--alt" id="catalogo">
@@ -23,7 +26,14 @@ const inflables = (await getCollection("inflables")).filter((inflable) => inflab
         </div>
 
         {inflables.length > 0 ? (
-          <GrillaInflables modelos={inflables} />
+          <>
+            <div class="reticula">
+              {inflables.map(({ id, data }) => (
+                <TarjetaPortada {...data} slug={id} gradient={categoriaGradient(data.categoria)} capacidad={compartir ? undefined : data.capacidad} />
+              ))}
+            </div>
+            {compartir && <p class="capacidad-comun"><strong>Capacidad:</strong> {capacidadComun}.</p>}
+          </>
         ) : (
           <p style="text-align:center;color:var(--color-text-light);padding:3rem 0;">
             No hay modelos publicados en este momento. Contáctanos por WhatsApp para consultar disponibilidad.
