@@ -253,8 +253,8 @@ const schema = {
       subtitle={`Desde ${precio} por evento. El precio final depende de la zona de entrega.`}
       primaryHref={waHref}
       extra={segundo && {
-        texto: `Cotizar ${segundo.titulo} por WhatsApp`,
-        href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, me interesa rentar el ${segundo.titulo}${segundo.detalle_whatsapp ? ` ${segundo.detalle_whatsapp}` : ""}.`)}`,
+        texto: `Cotizar ${segundo.titulo.charAt(0).toLowerCase()}${segundo.titulo.slice(1)} por WhatsApp`,
+        href: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola INFLABLEE, me interesa rentar: ${segundo.titulo}${segundo.detalle_whatsapp ? ` ${segundo.detalle_whatsapp}` : ""}.`)}`,
       }}
       secondaryText="Formulario de cotización"
       secondaryHref="/cotizar/"
