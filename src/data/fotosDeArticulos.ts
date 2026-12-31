@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import patioEscolar from "@/assets/blog/patio-escolar-puestos-kermes-sin-inflables.avif";
 import blanco from "@/assets/inflables/castillo-blanco/alquiler-castillo-blanco-bodas-decoracion.avif";
 import princesas from "@/assets/inflables/castillo-princesas/castillo-princesas-resbaladilla-patio.avif";
 import barco from "@/assets/inflables/barco-pirata/barco-pirata-en-area-verde-de-condominio.avif";
@@ -41,6 +42,10 @@ export const fotosDeArticulos: Record<string, { image: ImageMetadata; imageAlt: 
   "inflables-para-interiores": fotos.baby,
   "jardin-patio-o-salon": fotos.jungla,
   "kermes-escolar-con-inflables": fotos.extremo,
+  "kermes-escolar-puestos-boletos-y-premios": {
+    image: patioEscolar,
+    imageAlt: "Patio escolar vacío con toldos de colores, mesas cubiertas con manteles lisos y banderines listos antes de iniciar una kermés",
+  },
   "paquetes-inflables-eventos-escolares": fotos.extremo,
   "posadas-con-inflables": fotos.blanco,
   "presupuesto-fiesta-infantil": fotos.blanco,

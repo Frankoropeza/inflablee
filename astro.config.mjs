@@ -24,16 +24,6 @@ const rutasVacias = new Set(
     .filter(([key]) => !categoriasConFicha.has(key))
     .map(([, slug]) => `/inflables/${slug}/`)
 );
-const blogLastmod = new Map(
-  readdirSync("./src/content/blog", { withFileTypes: true })
-    .filter(entry => entry.isFile() && /\.mdx?$/.test(entry.name))
-    .map(entry => {
-      const source = readFileSync(join("./src/content/blog", entry.name), "utf8");
-      const pubDate = source.match(/^pubDate:\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
-      const slug = entry.name.replace(/\.mdx?$/, "");
-      return [`/blog/${slug}/`, pubDate ? new Date(`${pubDate}T00:00:00.000Z`).toISOString() : buildDate.toISOString()];
-    })
-);
 
 export default defineConfig({
   // Astro 7 cambió el default a 'jsx' (quita espacios entre texto y elementos en
@@ -65,10 +55,6 @@ export default defineConfig({
     sitemap({
       lastmod: buildDate,
       filter: url => !rutasVacias.has(new URL(url).pathname),
-      serialize(item) {
-        const pathname = new URL(item.url).pathname;
-        return { ...item, lastmod: blogLastmod.get(pathname) ?? buildDate.toISOString() };
-      },
     }),
   ],
 });
